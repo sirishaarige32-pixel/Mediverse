@@ -8,7 +8,8 @@ export interface ModalProps {
   title?: string;
   description?: string;
   children: React.ReactNode;
-  maxWidth?: 'sm' | 'md' | 'lg' | 'xl';
+  maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+  size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 }
 
 export const Modal: React.FC<ModalProps> = ({
@@ -17,7 +18,8 @@ export const Modal: React.FC<ModalProps> = ({
   title,
   description,
   children,
-  maxWidth = 'md',
+  maxWidth,
+  size = 'md',
 }) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -35,42 +37,45 @@ export const Modal: React.FC<ModalProps> = ({
 
   if (!isOpen) return null;
 
+  const effectiveSize = maxWidth || size;
+
   const maxW = {
     sm: 'max-w-sm',
     md: 'max-w-md',
     lg: 'max-w-lg',
     xl: 'max-w-xl',
-  }[maxWidth];
+    '2xl': 'max-w-2xl',
+  }[effectiveSize] || 'max-w-md';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-navy-950/85 backdrop-blur-md transition-opacity"
         onClick={onClose}
       />
 
       {/* Modal Dialog */}
       <div
         className={twMerge(
-          'relative w-full rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl z-10 transition-all duration-200 transform scale-100',
+          'relative w-full rounded-2xl border border-navy-700 bg-navy-900 p-6 shadow-2xl z-10 transition-all duration-200 transform scale-100 max-h-[90vh] overflow-y-auto custom-scrollbar',
           maxW
         )}
       >
-        <div className="flex items-start justify-between pb-3">
+        <div className="flex items-start justify-between pb-3 border-b border-navy-800">
           <div>
-            {title && <h3 className="text-lg font-bold text-slate-100">{title}</h3>}
+            {title && <h3 className="text-base font-bold text-white">{title}</h3>}
             {description && <p className="text-xs text-slate-400 mt-1">{description}</p>}
           </div>
           <button
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition"
+            className="rounded-lg p-1.5 text-slate-400 hover:text-white hover:bg-navy-800 transition"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="mt-3">{children}</div>
+        <div className="mt-4">{children}</div>
       </div>
     </div>
   );

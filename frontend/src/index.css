@@ -3,40 +3,56 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --font-scale: 1;
+  }
+
   body {
-    @apply bg-slate-950 text-slate-100 antialiased font-sans;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply bg-navy-950 text-slate-100 antialiased font-sans transition-colors duration-200;
+    font-size: calc(1rem * var(--font-scale));
+    min-height: 100vh;
+  }
+
+  /* High Contrast Mode */
+  .high-contrast {
+    --tw-border-opacity: 1 !important;
+  }
+  .high-contrast * {
+    border-color: rgba(255, 255, 255, 0.35) !important;
+  }
+  .high-contrast button {
+    outline: 2px solid white !important;
   }
 }
 
-/* Glassmorphism utility */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.75);
+/* Glassmorphism & Card Styles matching reference screenshot */
+.navy-card {
+  background: rgba(19, 27, 46, 0.85);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.glass-card {
-  background: rgba(30, 41, 59, 0.6);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+.navy-card:hover {
+  border-color: rgba(6, 182, 212, 0.3);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
 }
 
-.glass-card:hover {
-  background: rgba(30, 41, 59, 0.85);
-  border-color: rgba(16, 185, 129, 0.3);
+.active-nav-pill {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.15) 0%, rgba(6, 182, 212, 0.08) 100%);
+  border-left: 3px solid #10b981;
+  color: #34d399;
 }
 
-/* Custom scrollbars */
+/* Custom Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #020617;
+  background: #040711;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #1e2942;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {

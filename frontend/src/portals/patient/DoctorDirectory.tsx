@@ -1,10 +1,23 @@
 import React, { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search, ShieldCheck, Calendar, Clock, DollarSign, Award, ArrowRight } from 'lucide-react';
+import {
+  Search,
+  ShieldCheck,
+  Calendar,
+  Clock,
+  DollarSign,
+  Award,
+  ArrowRight,
+  Filter,
+  UserCheck,
+  Building2,
+  Globe,
+  CheckCircle2
+} from 'lucide-react';
 import { Card } from '../../components/ui/Card.js';
-import { Input } from '../../components/ui/Input.js';
 import { Button } from '../../components/ui/Button.js';
 import { Badge } from '../../components/ui/Badge.js';
+import { DoctorProfileModal } from './DoctorProfileModal.js';
 import { Doctor } from '../../types/index.js';
 
 export const DoctorDirectory: React.FC = () => {
@@ -13,8 +26,18 @@ export const DoctorDirectory: React.FC = () => {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSpecialty, setSelectedSpecialty] = useState('ALL');
+  const [maxFee, setMaxFee] = useState<number>(1000);
+  const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
 
-  const specialties = ['ALL', 'Cardiology', 'Pediatrics', 'General Medicine', 'Neurology', 'Orthopedics'];
+  const specialties = [
+    'ALL',
+    'Cardiology',
+    'Pediatrics',
+    'General Medicine',
+    'Neurology',
+    'Orthopedics',
+    'Obstetrics & Gynecology'
+  ];
 
   const doctors: Doctor[] = [
     {
@@ -28,7 +51,7 @@ export const DoctorDirectory: React.FC = () => {
       consultationFee: 600,
       verificationStatus: 'VERIFIED',
       languagesSpoken: ['English', 'Telugu', 'Kannada'],
-      hospitalName: 'Apollo City Hospital & Trauma Center',
+      hospitalName: 'Apollo Speciality Hospital & Heart Institute',
       hospitalId: 'hosp-001',
       nextAvailableSlot: 'Today, 04:30 PM',
     },
@@ -73,112 +96,219 @@ export const DoctorDirectory: React.FC = () => {
       consultationFee: 750,
       verificationStatus: 'VERIFIED',
       languagesSpoken: ['English', 'Telugu', 'Hindi'],
-      hospitalName: 'Apollo City Hospital & Trauma Center',
+      hospitalName: 'Apollo Speciality Hospital & Heart Institute',
       hospitalId: 'hosp-001',
       nextAvailableSlot: 'Friday, 11:15 AM',
     },
+    {
+      id: 'doc-005',
+      userId: 'user-doc-5',
+      fullName: 'Dr. Vikram Patel',
+      specialty: 'Orthopedics',
+      qualifications: 'MBBS, MS (Orthopedics), MCh (Joint Replacement)',
+      medicalCouncilRegistration: 'KMC-67310',
+      yearsOfExperience: 16,
+      consultationFee: 700,
+      verificationStatus: 'VERIFIED',
+      languagesSpoken: ['English', 'Hindi', 'Gujarati'],
+      hospitalName: 'Narayana Multispeciality Hospital',
+      hospitalId: 'hosp-003',
+      nextAvailableSlot: 'Tomorrow, 03:00 PM',
+    },
+    {
+      id: 'doc-006',
+      userId: 'user-doc-6',
+      fullName: 'Dr. Kavitha Menon',
+      specialty: 'Obstetrics & Gynecology',
+      qualifications: 'MBBS, MS (OBG), Fellowship in Fetal Medicine',
+      medicalCouncilRegistration: 'KMC-41299',
+      yearsOfExperience: 12,
+      consultationFee: 500,
+      verificationStatus: 'VERIFIED',
+      languagesSpoken: ['English', 'Malayalam', 'Tamil', 'Telugu'],
+      hospitalName: 'Manipal Community Care Hospital',
+      hospitalId: 'hosp-002',
+      nextAvailableSlot: 'Today, 05:30 PM',
+    },
   ];
 
-  const filtered = doctors.filter((doc) => {
+  const filteredDoctors = doctors.filter((doc) => {
+    const q = searchQuery.toLowerCase().trim();
     const matchesSearch =
-      doc.fullName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      doc.specialty.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      doc.hospitalName?.toLowerCase().includes(searchQuery.toLowerCase());
+      !q ||
+      doc.fullName.toLowerCase().includes(q) ||
+      doc.specialty.toLowerCase().includes(q) ||
+      doc.hospitalName?.toLowerCase().includes(q) ||
+      doc.languagesSpoken.some((l) => l.toLowerCase().includes(q));
 
     const matchesSpecialty = selectedSpecialty === 'ALL' || doc.specialty === selectedSpecialty;
+    const matchesFee = doc.consultationFee <= maxFee;
+    const matchesHospital = !initialHospital || doc.hospitalId === initialHospital;
 
-    return matchesSearch && matchesSpecialty;
+    return matchesSearch && matchesSpecialty && matchesFee && matchesHospital;
   });
 
   return (
     <div className="space-y-6 pb-20 md:pb-8">
       {/* Header */}
-      <div className="space-y-2">
-        <h1 className="text-xl sm:text-2xl font-extrabold text-white">Find Verified Doctors</h1>
-        <p className="text-xs sm:text-sm text-slate-400">
-          Book appointments with verified medical practitioners. Transparent OPD consultation fees with zero hidden charges.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-white">Find Verified Specialists</h1>
+            <span className="px-2.5 py-0.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-semibold">
+              MCI/SMC Verified
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+            Book appointments with accredited doctors. Transparent OPD fees and immediate queue tokens.
+          </p>
+        </div>
       </div>
 
-      {/* Search & Specialty Pills */}
+      {/* Search & Specialty Filters */}
       <div className="space-y-3">
-        <Input
-          placeholder="Search doctor by name, specialty, or affiliated hospital..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          leftIcon={<Search className="h-4 w-4" />}
-        />
+        <div className="relative">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
+          <input
+            type="text"
+            placeholder="Search by doctor name, specialty, hospital, or language (e.g. Telugu, English)..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-navy-900 border border-navy-700 text-white placeholder-slate-400 focus:outline-none focus:border-cyanAccent-400 focus:ring-2 focus:ring-cyanAccent-400/20 text-sm transition"
+          />
+        </div>
 
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+        {/* Specialty Filter Pills */}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-slate-400 flex items-center gap-1">
+            <Filter className="h-3.5 w-3.5" />
+            <span>Specialty:</span>
+          </span>
           {specialties.map((spec) => (
             <button
               key={spec}
               onClick={() => setSelectedSpecialty(spec)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition border ${
+              className={`px-3 py-1 rounded-xl text-xs font-semibold transition border ${
                 selectedSpecialty === spec
-                  ? 'bg-brand-500 text-slate-950 border-brand-400 shadow-md shadow-brand-500/20'
-                  : 'bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                  ? 'bg-cyanAccent-500/20 border-cyanAccent-400 text-cyanAccent-300'
+                  : 'bg-navy-900 border-navy-700 text-slate-400 hover:text-slate-200 hover:border-navy-600'
               }`}
             >
               {spec}
             </button>
           ))}
         </div>
+
+        {/* Fee Filter Slider */}
+        <div className="flex items-center gap-4 bg-navy-900/60 border border-navy-700/80 p-3 rounded-2xl max-w-md">
+          <span className="text-xs font-semibold text-slate-300 whitespace-nowrap">
+            Max Fee: <span className="text-emerald-400 font-bold">₹{maxFee}</span>
+          </span>
+          <input
+            type="range"
+            min="300"
+            max="1000"
+            step="50"
+            value={maxFee}
+            onChange={(e) => setMaxFee(Number(e.target.value))}
+            className="w-full accent-cyanAccent-400 cursor-pointer"
+          />
+        </div>
       </div>
 
       {/* Doctors Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {filtered.map((doc) => (
-          <Card key={doc.id} className="border-slate-800 hover:border-slate-700 bg-slate-900/60 p-5 space-y-4">
-            <div className="flex items-start justify-between gap-3">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-base font-bold text-white">{doc.fullName}</h3>
-                  <Badge variant="verified">
-                    <ShieldCheck className="h-3 w-3 mr-1" />
-                    Verified
-                  </Badge>
+      <div className="space-y-4">
+        <div className="text-xs text-slate-400">
+          Showing {filteredDoctors.length} verified doctors matching criteria
+        </div>
+
+        {filteredDoctors.length === 0 ? (
+          <div className="rounded-2xl border border-navy-700 bg-navy-900/60 p-12 text-center space-y-3">
+            <UserCheck className="h-12 w-12 text-slate-500 mx-auto" />
+            <h3 className="text-base font-bold text-white">No doctors found</h3>
+            <p className="text-xs text-slate-400">Try adjusting your specialty filter or fee slider.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredDoctors.map((doc) => (
+              <div
+                key={doc.id}
+                className="rounded-2xl border border-navy-700 bg-navy-900/90 p-5 flex flex-col justify-between hover:border-navy-600 transition shadow-lg group"
+              >
+                <div className="space-y-3.5">
+                  {/* Doctor Profile Header */}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyanAccent-500/20 to-brand-500/20 border border-cyanAccent-500/30 flex items-center justify-center text-cyanAccent-400 font-bold text-lg shrink-0">
+                        {doc.fullName.replace('Dr. ', '').charAt(0)}
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-white text-base group-hover:text-cyanAccent-300 transition">
+                          {doc.fullName}
+                        </h3>
+                        <p className="text-xs text-cyanAccent-400 font-medium">{doc.specialty}</p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold flex items-center gap-1">
+                      <ShieldCheck className="h-3 w-3" />
+                      Verified
+                    </span>
+                  </div>
+
+                  {/* Hospital Affiliation & Registration */}
+                  <div className="space-y-1.5 text-xs text-slate-300">
+                    <div className="flex items-center gap-1.5 text-slate-400">
+                      <Building2 className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                      <span className="truncate">{doc.hospitalName}</span>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 text-slate-400">
+                      <Award className="h-3.5 w-3.5 text-brand-400 shrink-0" />
+                      <span className="font-mono text-slate-300 font-semibold">{doc.medicalCouncilRegistration}</span>
+                      <span className="text-slate-400">({doc.yearsOfExperience} yrs exp)</span>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 text-slate-400">
+                      <Globe className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                      <span className="truncate">{doc.languagesSpoken.join(', ')}</span>
+                    </div>
+                  </div>
+
+                  {/* Next Slot & Fee Pill */}
+                  <div className="p-2.5 rounded-xl bg-navy-800/80 border border-navy-700/80 flex items-center justify-between">
+                    <div className="flex items-center gap-1.5 text-xs text-cyanAccent-300">
+                      <Clock className="h-3.5 w-3.5 text-cyanAccent-400" />
+                      <span>{doc.nextAvailableSlot}</span>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-xs font-black text-emerald-400">₹{doc.consultationFee}</span>
+                      <span className="text-[10px] text-slate-400 ml-1">Fee</span>
+                    </div>
+                  </div>
                 </div>
-                <p className="text-xs font-semibold text-brand-400">{doc.specialty}</p>
-                <p className="text-[11px] text-slate-400">{doc.qualifications}</p>
-                <p className="text-[10px] text-slate-500 font-mono">Reg: {doc.medicalCouncilRegistration}</p>
-              </div>
 
-              <div className="text-right shrink-0">
-                <p className="text-[10px] text-slate-500 uppercase font-semibold">Consultation Fee</p>
-                <p className="text-lg font-bold text-white font-mono">₹{doc.consultationFee}</p>
+                {/* Bottom Action Button */}
+                <div className="pt-4 mt-4 border-t border-navy-800">
+                  <button
+                    onClick={() => setSelectedDoctor(doc)}
+                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyanAccent-500 to-brand-500 hover:opacity-90 text-navy-950 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-cyan-500/20"
+                  >
+                    <span>View Profile & Book Slot</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
               </div>
-            </div>
-
-            <div className="pt-2 border-t border-slate-800/80 space-y-2 text-xs text-slate-400">
-              <div className="flex items-center justify-between">
-                <span>Hospital:</span>
-                <span className="font-semibold text-slate-200">{doc.hospitalName}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span>Languages:</span>
-                <span className="text-slate-300">{doc.languagesSpoken.join(', ')}</span>
-              </div>
-              <div className="flex items-center justify-between text-emerald-400 font-medium">
-                <span className="flex items-center gap-1">
-                  <Clock className="h-3.5 w-3.5" />
-                  Next Slot:
-                </span>
-                <span>{doc.nextAvailableSlot}</span>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <Link to={`/patient/book?doctorId=${doc.id}`} className="w-full">
-                <Button variant="primary" size="sm" className="w-full">
-                  <span>Book Appointment</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Button>
-              </Link>
-            </div>
-          </Card>
-        ))}
+            ))}
+          </div>
+        )}
       </div>
+
+      {/* Doctor Profile & OPD Schedule Modal */}
+      <DoctorProfileModal
+        doctor={selectedDoctor}
+        isOpen={Boolean(selectedDoctor)}
+        onClose={() => setSelectedDoctor(null)}
+      />
     </div>
   );
 };

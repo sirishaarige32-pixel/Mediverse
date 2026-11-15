@@ -13,22 +13,27 @@ export interface User {
 export interface Hospital {
   id: string;
   name: string;
-  registrationNumber: string;
-  phone: string;
+  registrationNumber?: string;
+  phone?: string;
+  receptionPhone?: string;
   emergencyPhone?: string;
-  addressLine: string;
+  addressLine?: string;
+  address?: string;
   city: string;
-  district: string;
+  district?: string;
   state: string;
   pinCode: string;
   latitude?: number;
   longitude?: number;
   verificationStatus: 'PENDING' | 'VERIFIED' | 'SUSPENDED' | 'REJECTED';
   totalBeds?: number;
+  totalGeneralBeds?: number;
   availableGeneralBeds?: number;
+  totalIcuBeds?: number;
   availableIcuBeds?: number;
   departments?: string[];
   opdTimings?: string;
+  distanceKm?: number;
 }
 
 export interface Doctor {
