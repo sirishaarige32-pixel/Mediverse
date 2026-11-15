@@ -1,0 +1,27 @@
+{
+  "name": "database",
+  "version": "1.0.0",
+  "description": "MediVerse AI - PostgreSQL Schema and Migrations",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "migrate:up": "node-pg-migrate up"
+  },
+  "keywords": [],
+  "author": "MediVerse AI Architecture Team",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "node-pg-migrate": "^7.9.2",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.5",
+    "@types/pg": "^8.11.11",
+    "pg-mem": "^3.0.5",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.6"
+  }
+}

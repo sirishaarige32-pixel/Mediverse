@@ -1,0 +1,5209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediVerse AI - Next-Gen Healthcare Ecosystem</title>
+  
+  <!-- Premium Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Styles --><style>
+/* ==========================================================================
+   MEDIVERSE AI - SYSTEM DESIGN & CSS CORE
+   ========================================================================== */
+
+/* Color Palettes & Root Variables */
+:root {
+  --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  
+  /* Dark Mode Palette (Default) */
+  --bg-app: #080c14;
+  --bg-glass: rgba(13, 20, 35, 0.7);
+  --bg-glass-hover: rgba(22, 34, 58, 0.85);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-glass-focus: rgba(6, 182, 212, 0.4);
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary: #06b6d4;      /* Neon Cyan */
+  --primary-hover: #0891b2;
+  --secondary: #3b82f6;    /* Smart Blue */
+  --success: #10b981;      /* Medical Emerald */
+  --warning: #f59e0b;      /* Caution Orange */
+  --error: #ef4444;        /* Critical Crimson */
+  --accent: #8b5cf6;       /* Discovery Purple */
+  --shadow-lg: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  
+  --font-scale: 1;
+}
+
+/* Light Theme Variables */
+[data-theme="light"] {
+  --bg-app: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.75);
+  --bg-glass-hover: rgba(255, 255, 255, 0.9);
+  --border-glass: rgba(0, 0, 0, 0.08);
+  --border-glass-focus: rgba(6, 182, 212, 0.6);
+  --text-primary: #0f172a;
+  --text-muted: #64748b;
+  --primary: #0891b2;
+  --primary-hover: #0e7490;
+  --secondary: #2563eb;
+  --shadow-lg: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+}
+
+/* High Contrast / Colorblind Mode Options */
+.theme-contrast {
+  --bg-app: #000000 !important;
+  --bg-glass: #111111 !important;
+  --bg-glass-hover: #222222 !important;
+  --border-glass: #ffffff !important;
+  --text-primary: #ffff00 !important; /* High contrast yellow */
+  --text-muted: #ffffff !important;
+  --primary: #ffff00 !important;
+  --success: #00ff00 !important;
+  --error: #ff0000 !important;
+  --warning: #ffaa00 !important;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  height: 100vh;
+  font-size: calc(16px * var(--font-scale));
+}
+
+/* Glassmorphism Rule */
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Top Navbar Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  margin: 12px;
+  height: 80px;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-orb {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--primary) 0%, var(--secondary) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+}
+
+.logo-orb i {
+  color: white;
+  width: 22px;
+  height: 22px;
+}
+
+.brand-text h1 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-text p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Accessibility & Quick Buttons */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sos-pill {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(244, 63, 94, 0.4);
+}
+
+.sos-pill i {
+  width: 18px;
+  height: 18px;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.05);
+}
+
+.select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select-wrapper select {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  padding: 10px 12px 10px 34px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+}
+
+.select-icon {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--primary);
+  pointer-events: none;
+}
+
+/* User Profile Pill */
+.profile-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.profile-pill:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.avatar-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary);
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.profile-details span {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.profile-details .user-id {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.profile-pill i {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+}
+
+/* Sidebar & Workspace Layout */
+.app-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  padding: 0 12px 12px 12px;
+  gap: 12px;
+}
+
+.sidebar {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 14px;
+  height: 100%;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 12px 16px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.nav-item:hover, .nav-item.active {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-item.active {
+  border-left: 4px solid var(--primary);
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.15) 0%, transparent 100%);
+}
+
+.nav-item i {
+  width: 20px;
+  height: 20px;
+}
+
+.voice-assistant-prompt {
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.voice-assistant-prompt p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.voice-action-btn {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  width: 100%;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.voice-action-btn:hover {
+  transform: translateY(-2px);
+}
+
+.content-area {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+  border-radius: 16px;
+}
+
+/* Screens Controllers */
+.app-screen {
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.app-screen.active {
+  display: flex;
+}
+
+/* Dashboard Home */
+.health-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+}
+
+.health-score-container {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.circular-chart {
+  display: block;
+  width: 80px;
+  height: 80px;
+}
+
+.circle-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 3.8;
+}
+
+.circle {
+  fill: none;
+  stroke-width: 3.8;
+  stroke-linecap: round;
+  stroke: var(--success);
+}
+
+.percentage {
+  fill: var(--text-primary);
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.score-details h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.score-details p {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+
+.vitals-row {
+  display: flex;
+  gap: 10px;
+}
+
+.vital-badge {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vital-badge i {
+  width: 14px;
+  height: 14px;
+  color: var(--primary);
+}
+
+.dashboard-alerts {
+  max-width: 450px;
+  width: 100%;
+}
+
+.alert-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.alert-box.warning-alert {
+  color: var(--warning);
+}
+
+.alert-text h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.alert-text p {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.grid-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  min-height: 200px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.card-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-header h3 i {
+  color: var(--primary);
+  width: 20px;
+  height: 20px;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.badge-success { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+.badge-error { background: rgba(239, 68, 68, 0.15); color: var(--error); }
+.badge-primary { background: rgba(6, 182, 212, 0.15); color: var(--primary); }
+.badge-info { background: rgba(59, 130, 246, 0.15); color: var(--secondary); }
+.badge-accent { background: rgba(139, 92, 246, 0.15); color: var(--accent); }
+.badge-outline { border: 1px solid var(--border-glass); color: var(--text-muted); }
+
+.card-body {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.btn-full {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.btn-full:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.text-link {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* Map Screen Layout */
+.map-view-layout {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  overflow: hidden;
+}
+
+.map-container-wrapper {
+  flex: 1.5;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  min-height: 450px;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+}
+
+.hospitals-cards-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  max-height: calc(100vh - 200px);
+  padding-right: 4px;
+}
+
+.hospital-card {
+  padding: 16px;
+}
+
+.hospital-card h4 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.hospital-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.resource-availability-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.resource-pill {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  font-size: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.resource-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-green { background-color: var(--success); box-shadow: 0 0 8px var(--success); }
+.status-yellow { background-color: var(--warning); box-shadow: 0 0 8px var(--warning); }
+.status-red { background-color: var(--error); box-shadow: 0 0 8px var(--error); }
+
+.card-actions-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Doctor Selection & Booking Slots */
+.booking-flow-layout {
+  display: flex;
+  gap: 20px;
+}
+
+.doctor-profile-summary {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.doc-avatar-large {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+}
+
+.booking-slot-selector {
+  flex: 1.5;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.date-picker-row {
+  display: flex;
+  gap: 12px;
+}
+
+.date-option {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  text-align: center;
+  cursor: pointer;
+}
+
+.date-option.active {
+  border-color: var(--primary);
+  background: rgba(6, 182, 212, 0.1);
+}
+
+.date-option .day-lbl {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+.date-option .date-lbl {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+
+.time-slot-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.time-slot-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.time-slot-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.booking-checkout-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-glass);
+}
+
+/* Appointment Tickets */
+.appointment-ticket {
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.ticket-main {
+  display: flex;
+  gap: 20px;
+}
+
+.qr-code-box {
+  width: 90px;
+  height: 90px;
+  background: white;
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-code-img {
+  width: 100%;
+  height: 100%;
+}
+
+.ticket-details h4 {
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+.ticket-meta {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Pharmacy Screen */
+.pharmacy-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.medicine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.medicine-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 280px;
+}
+
+.medicine-card h4 {
+  font-size: 1.1rem;
+  margin-bottom: 2px;
+}
+
+.generic-alt-badge {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px dashed var(--success);
+  padding: 6px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  color: var(--success);
+  margin-top: 8px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.price-row strong {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+}
+
+.discount-lbl {
+  color: var(--error);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Search input design */
+.search-section {
+  padding: 14px;
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+}
+
+.search-input-wrapper input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  padding: 12px 14px 12px 42px;
+  border-radius: 12px;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.search-input-wrapper input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.25);
+}
+
+/* Medical Records Vault */
+.records-container-layout {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+}
+
+.records-vitals-analytics {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trend-chart-card {
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 120px;
+  padding-top: 20px;
+}
+
+.bar {
+  width: 40px;
+  background: var(--border-glass);
+  border-radius: 6px 6px 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  position: relative;
+}
+
+.bar::before {
+  content: attr(data-val);
+  position: absolute;
+  top: -20px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--text-primary);
+}
+
+.bar.active {
+  background: linear-gradient(to top, var(--secondary), var(--primary));
+}
+
+.bar span {
+  margin-bottom: -18px;
+}
+
+.bp-tracker-mock {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 10px;
+}
+
+.bp-reading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bp-reading strong {
+  font-size: 1.4rem;
+}
+
+.bp-reading span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.bp-reading.warning strong { color: var(--warning); }
+.bp-reading.safe strong { color: var(--success); }
+
+.records-history-box {
+  flex: 2;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.records-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  max-height: calc(100vh - 280px);
+}
+
+.record-card {
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.record-info h4 {
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+/* Discoveries Grid */
+.discoveries-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.discovery-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 320px;
+}
+
+/* DiseaseWiki List */
+.diseases-container-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.disease-card {
+  padding: 24px;
+}
+
+.disease-card h3 {
+  font-size: 1.25rem;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.disease-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+/* Medicine Reminders screen */
+.reminders-schedule-layout {
+  display: flex;
+  gap: 16px;
+  flex: 1;
+}
+
+.schedule-column {
+  flex: 1;
+  padding: 16px;
+  min-height: 380px;
+}
+
+.schedule-column h3 {
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.morning-icon { color: #f59e0b; }
+.afternoon-icon { color: #f97316; }
+.evening-icon { color: #8b5cf6; }
+
+.rem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rem-item {
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-glass);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rem-chk-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border-glass);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+}
+
+.rem-item.Taken .rem-chk-btn {
+  background: var(--success);
+  border-color: var(--success);
+  color: white;
+}
+
+.rem-item.Skipped .rem-chk-btn {
+  background: var(--warning);
+  border-color: var(--warning);
+  color: white;
+}
+
+.rem-item.Missed .rem-chk-btn {
+  background: var(--error);
+  border-color: var(--error);
+  color: white;
+}
+
+/* Labs and Diagnostics */
+.lab-booking-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.lab-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 240px;
+}
+
+.test-icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+}
+
+.test-icon.blood { color: var(--error); }
+.test-icon.diabetes { color: var(--warning); }
+.test-icon.mri { color: var(--accent); }
+.test-icon.check { color: var(--success); }
+
+.lab-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+}
+
+/* User profile layout */
+.profile-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 20px;
+}
+
+.profile-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-header-card {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#profile-pic-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--primary);
+  margin-bottom: 12px;
+}
+
+.donor-badge {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-block;
+  margin-top: 8px;
+}
+
+.profile-vitals-inputs {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.input-row span {
+  color: var(--text-muted);
+}
+
+.insurance-family-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.insurance-card-box {
+  padding: 20px;
+}
+
+.family-card-box {
+  padding: 20px;
+}
+
+.family-grid-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.family-member-pill {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-glass);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Admin Panel Central Command */
+.admin-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 20px;
+}
+
+.admin-panel {
+  padding: 20px;
+}
+
+.sos-active-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sos-alert-card {
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  animation: pulseSOS 2s infinite;
+}
+
+.analytics-metrics-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.metric-box {
+  flex: 1;
+  padding: 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  text-align: center;
+}
+
+.metric-box strong {
+  display: block;
+  font-size: 1.4rem;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.metric-box.warning strong {
+  color: var(--warning);
+}
+
+.metric-box span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Floating AI Chat Assistant panel */
+.ai-chat-bubble {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(6, 182, 212, 0.4);
+  z-index: 999;
+}
+
+.ai-chat-bubble i {
+  width: 28px;
+  height: 28px;
+}
+
+.ai-ping {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--success);
+  border: 2px solid var(--bg-app);
+}
+
+.ai-chat-panel {
+  position: fixed;
+  bottom: 96px;
+  right: 24px;
+  width: 380px;
+  height: 520px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.ai-chat-header {
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.ai-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-brand i {
+  width: 22px;
+  height: 22px;
+  color: var(--primary);
+}
+
+.ai-brand h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.online-indicator {
+  font-size: 0.65rem;
+  color: var(--success);
+}
+
+.ai-speech-control {
+  padding: 10px 16px;
+  margin: 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.speak-btn {
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.speak-btn i {
+  width: 16px;
+  height: 16px;
+}
+
+.speak-btn.active {
+  color: var(--error);
+  animation: pulseMic 1s infinite;
+}
+
+.ai-chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  padding: 10px 14px;
+  border-radius: 12px;
+  max-width: 85%;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.message.system {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  align-self: flex-start;
+}
+
+.message.user {
+  background: var(--primary);
+  color: white;
+  align-self: flex-end;
+  border-radius: 12px 12px 0 12px;
+}
+
+.ocr-simulator-bar {
+  padding: 8px 16px;
+  border-top: 1px solid var(--border-glass);
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.ocr-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-chat-footer {
+  padding: 12px;
+  display: flex;
+  gap: 8px;
+  border-top: 1px solid var(--border-glass);
+}
+
+.ai-chat-input {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  padding: 10px 14px;
+  border-radius: 20px;
+  outline: none;
+}
+
+.btn-primary-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Modals Overlay style */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 500px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.form-group input, .form-group select, .form-group textarea {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  padding: 10px;
+  border-radius: 8px;
+  outline: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Voice command visual indicator */
+#voice-indicator {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 35px rgba(6, 182, 212, 0.4);
+  z-index: 10000;
+}
+
+.pulse-ring {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--error);
+  animation: pulseMic 1.2s infinite;
+}
+
+/* Notifications popups */
+#notification-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10000;
+}
+
+.toast {
+  padding: 14px 20px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  animation: slideIn 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+.toast-success { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+.toast-info { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+.toast-error { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulseSOS {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+@keyframes pulseMic {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Responsive Rules */
+@media (max-width: 1024px) {
+  .sidebar { width: 80px; padding: 20px 8px; }
+  .sidebar nav button span, .voice-assistant-prompt { display: none; }
+  .profile-layout-grid { grid-template-columns: 1fr; }
+  .admin-grid-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .app-header { flex-direction: column; height: auto; gap: 10px; margin: 4px; padding: 10px; }
+  .header-controls { flex-wrap: wrap; justify-content: center; width: 100%; }
+  .app-layout { flex-direction: column-reverse; }
+  .sidebar { width: 100%; height: auto; flex-direction: row; justify-content: space-around; padding: 10px; }
+  .sidebar-nav { flex-direction: row; width: 100%; justify-content: space-around; }
+  .map-view-layout { flex-direction: column; }
+  .map-container-wrapper { min-height: 280px; }
+  .ai-chat-panel { width: calc(100% - 32px); right: 16px; bottom: 84px; }
+}
+
+/* Hospital Details Layout */
+.hosp-detail-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1.1fr;
+  gap: 20px;
+}
+
+.details-divider {
+  height: 1px;
+  background: var(--border-glass);
+  margin: 8px 0;
+}
+
+@media (max-width: 900px) {
+.hosp-detail-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Login screen styles */
+.login-page-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at center, #0f172a, #020617);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.login-card {
+  width: 90%;
+  max-width: 420px;
+  padding: 32px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Radar Sweep Fallback Animations */
+@keyframes radar-sweep-anim {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes pulse-green {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+@keyframes pulse-yellow {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+
+</style>
+</head>
+<body class="theme-default">
+
+  <!-- Full Screen Login Page Overlay -->
+  <div id="login-overlay" class="login-page-container">
+    <div class="login-card glass">
+      <div class="login-header" style="text-align: center;">
+        <h2 style="color:var(--primary); font-size:1.8rem; display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom: 4px;">
+          <i data-lucide="activity"></i> MediVerse AI
+        </h2>
+        <p style="color:var(--text-muted); font-size:0.85rem; line-height: 1.3;">Your Comprehensive Digital Health Portal</p>
+      </div>
+      
+      <!-- STEP 1: Enter Credentials -->
+      <div id="login-step-1" class="login-step">
+        <h3 style="margin-top:8px; font-size:1.15rem;">Welcome to MediVerse</h3>
+        <p style="color:var(--text-muted); font-size:0.8rem; line-height: 1.3;">Enter your registered email address or mobile number to begin.</p>
+        <div class="form-group" style="display:flex; flex-direction:column; gap:4px; margin-top:6px;">
+          <label style="font-size:0.75rem; font-weight:700;">Mobile Number or Email</label>
+          <input type="text" id="login-input-credential" placeholder="e.g. +91 98765 43210 or aarav@email.com" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-glass); background:rgba(0,0,0,0.2); color:white; outline:none;">
+        </div>
+        <button class="btn-primary btn-large" style="width:100%; justify-content:center; margin-top:10px; padding: 12px;" onclick="sendLoginOTP()">
+          Send Verification OTP <i data-lucide="send"></i>
+        </button>
+      </div>
+
+      <!-- STEP 2: Confirm OTP -->
+      <div id="login-step-2" class="login-step hidden">
+        <h3 style="margin-top:8px; font-size:1.15rem;">Confirm OTP Code</h3>
+        <p style="color:var(--text-muted); font-size:0.8rem; line-height: 1.3;" id="otp-sent-message">We've sent a 4-digit code to your contact address.</p>
+        <div class="form-group" style="display:flex; flex-direction:column; gap:4px; margin-top:6px;">
+          <label style="font-size:0.75rem; font-weight:700;">Enter 4-Digit OTP</label>
+          <input type="text" id="login-input-otp" placeholder="Enter code (use 1234 to verify)" maxlength="4" style="text-align:center; font-size:1.4rem; letter-spacing:8px; width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-glass); background:rgba(0,0,0,0.2); color:white; outline:none;">
+        </div>
+        <button class="btn-primary btn-large" style="width:100%; justify-content:center; margin-top:10px; padding: 12px;" onclick="verifyLoginOTP()">
+          Verify Code <i data-lucide="shield-check"></i>
+        </button>
+        <button class="btn-secondary" style="width:100%; justify-content:center; margin-top:6px; padding: 10px;" onclick="backToStep1()">
+          Back
+        </button>
+      </div>
+
+      <!-- STEP 3: Setup Profile Name -->
+      <div id="login-step-3" class="login-step hidden">
+        <h3 style="margin-top:8px; font-size:1.15rem;">Complete Your Profile</h3>
+        <p style="color:var(--text-muted); font-size:0.8rem; line-height: 1.3;">Please enter your name as you'd like it to appear on clinical prescriptions.</p>
+        <div class="form-group" style="display:flex; flex-direction:column; gap:4px; margin-top:6px;">
+          <label style="font-size:0.75rem; font-weight:700;">Your Full Name</label>
+          <input type="text" id="login-input-name" placeholder="e.g. Aarav Sharma" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-glass); background:rgba(0,0,0,0.2); color:white; outline:none;">
+        </div>
+        <button class="btn-primary btn-large" style="width:100%; justify-content:center; margin-top:10px; padding: 12px;" onclick="completeLoginFlow()">
+          Enter MediVerse AI <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voice Control Indicator -->
+  <div id="voice-indicator" class="hidden">
+    <div class="pulse-ring"></div>
+    <span id="voice-text">Listening for command...</span>
+  </div>
+
+  <!-- Notification Banner -->
+  <div id="notification-container"></div>
+
+  <!-- Main Application Wrapper -->
+  <div class="app-container">
+    
+    <!-- Top Action Navigation Bar -->
+    <header class="app-header glass">
+      <div class="brand">
+        <div class="logo-orb">
+          <i data-lucide="activity" class="pulse"></i>
+        </div>
+        <div class="brand-text">
+          <h1>MediVerse AI</h1>
+          <p>Digital Healthcare Ecosystem</p>
+        </div>
+      </div>
+
+      <!-- Quick Accessibility and Settings controls -->
+      <div class="header-controls">
+        <button id="sos-btn" class="sos-pill animate-pulse" onclick="triggerSOS()">
+          <i data-lucide="phone-call"></i>
+          <span>EMERGENCY SOS</span>
+        </button>
+
+        <div class="control-group">
+          <!-- Language Selector -->
+          <div class="select-wrapper">
+            <i data-lucide="languages" class="select-icon"></i>
+            <select id="lang-select" onchange="changeLanguage(this.value)">
+              <option value="en">English</option>
+              <option value="hi">à¤¹à¤¿à¤¨à¥à¤¦à¥€ (Hindi)</option>
+              <option value="te">à°¤à±†à°²à±à°—à± (Telugu)</option>
+              <option value="ta">à®¤à®®à®¿à®´à¯ (Tamil)</option>
+              <option value="kn">à²•à²¨à³à²¨à²¡ (Kannada)</option>
+            </select>
+          </div>
+
+          <!-- Text Size Toggle -->
+          <button class="icon-btn" onclick="toggleTextSize()" title="Toggle Font Size">
+            <i data-lucide="type"></i>
+          </button>
+
+          <!-- Contrast/Colorblind Mode -->
+          <button class="icon-btn" onclick="toggleContrast()" title="Toggle Color Contrast">
+            <i data-lucide="eye"></i>
+          </button>
+
+          <!-- Theme Selector -->
+          <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">
+            <i data-lucide="sun" id="theme-icon"></i>
+          </button>
+
+          <!-- Profile Switcher -->
+          <div class="profile-pill" onclick="openScreen('profile-screen')">
+            <img id="user-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&h=100&q=80" alt="Avatar" class="avatar-img">
+            <div class="profile-details">
+              <span id="user-name">Aarav Sharma</span>
+              <span class="user-id">ID: MV-99201</span>
+            </div>
+            <i data-lucide="chevron-down"></i>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Hub (Sidebar) -->
+    <div class="app-layout">
+      <aside class="sidebar glass">
+        <nav class="sidebar-nav">
+          <button class="nav-item active" onclick="openScreen('dashboard-screen')" id="nav-dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Home Dashboard</span>
+          </button>
+          <button class="nav-item" onclick="openScreen('hospitals-screen')" id="nav-hospitals">
+            <i data-lucide="map-pin"></i>
+            <span>Hospital Finder</span>
+          </button>
+          <button class="nav-item" onclick="openScreen('pharmacy-screen')" id="nav-pharmacy">
+            <i data-lucide="shopping-bag"></i>
+            <span>Pharmacy Marketplace</span>
+          </button>
+          <button class="nav-item" onclick="openScreen('records-screen')" id="nav-records">
+            <i data-lucide="folder-heart"></i>
+            <span>Medical Records</span>
+          </button>
+          <button class="nav-item" onclick="openScreen('discoveries-screen')" id="nav-discoveries">
+            <i data-lucide="flask"></i>
+            <span>Discovery Center</span>
+          </button>
+          <button class="nav-item" onclick="openScreen('diseases-screen')" id="nav-diseases">
+            <i data-lucide="book-open-check"></i>
+            <span>Disease Wiki</span>
+          </button>
+          <button class="nav-item" onclick="openScreen('payments-screen')" id="nav-payments">
+            <i data-lucide="credit-card"></i>
+            <span>Bills & Payments</span>
+          </button>
+          <button class="nav-item" onclick="openScreen('admin-screen')" id="nav-admin">
+            <i data-lucide="shield-alert"></i>
+            <span>Admin Center</span>
+          </button>
+        </nav>
+        <div class="voice-assistant-prompt glass">
+          <div class="mic-wave">
+            <span></span><span></span><span></span>
+          </div>
+          <p>Say "Book Cardiologist" or "Go to Pharmacy"</p>
+          <button class="voice-action-btn" onclick="startVoiceNavigation()">
+            <i data-lucide="mic"></i> Talk to MediVerse
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Contents Display -->
+      <main class="content-area">
+        
+        <!-- ==================== SCREEN 1: DASHBOARD ==================== -->
+        <section id="dashboard-screen" class="app-screen active">
+          <!-- Hero Banner without circular health score -->
+          <div class="health-hero glass">
+            <div class="welcome-banner">
+              <h2 id="dash-welcome-text" style="font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Welcome back, Aarav Sharma</h2>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Your digital healthcare portal is active. Manage your clinical care with fewer clicks.</p>
+            </div>
+            
+            <div class="dashboard-alerts">
+              <div class="alert-box warning-alert">
+                <i data-lucide="clock"></i>
+                <div class="alert-text">
+                  <h4>Upcoming Appointment</h4>
+                  <p>Dr. Sandeep Mehta - 10:15 AM Tomorrow (Apollo Hospital)</p>
+                </div>
+                <button class="btn-sm text-btn" onclick="openScreen('appointments-screen')">View Ticket</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Panels Grid -->
+          <div class="dashboard-grid">
+            
+            <!-- Medicine Reminders -->
+            <div class="grid-card glass">
+              <div class="card-header">
+                <h3><i data-lucide="bell-ring"></i> Medicine Reminders</h3>
+                <span class="badge badge-success" id="reminder-count">2 Today</span>
+              </div>
+              <div class="card-body" id="dashboard-reminders">
+                <!-- Dynamic Content -->
+              </div>
+              <button class="btn-full text-link" onclick="openScreen('reminders-screen')">Manage Schedules <i data-lucide="arrow-right"></i></button>
+            </div>
+
+            <!-- Nearby Hospitals Card -->
+            <div class="grid-card glass">
+              <div class="card-header">
+                <h3><i data-lucide="hospital"></i> Real-time Hospital Finder</h3>
+                <span class="badge badge-error">Live GPS Active</span>
+              </div>
+              <div class="card-body map-preview-card">
+                <div class="preview-map-box">
+                  <i data-lucide="map" class="map-icon"></i>
+                  <p>3 Hospitals offering emergency ICU beds within 4 km</p>
+                </div>
+              </div>
+              <button class="btn-full" onclick="openScreen('hospitals-screen')">Find Nearby Hospitals <i data-lucide="arrow-right"></i></button>
+            </div>
+
+            <!-- Pharmacy Marketplace Quick link -->
+            <div class="grid-card glass">
+              <div class="card-header">
+                <h3><i data-lucide="pill"></i> Pharmacy Marketplace</h3>
+                <span class="badge badge-primary">15% Discount</span>
+              </div>
+              <div class="card-body pharmacy-preview-box">
+                <p>Upload your doctor prescription to auto-order generic substitutes and save up to 60%.</p>
+                <div class="pharmacy-quick-categories">
+                  <span><i data-lucide="thermometer"></i> Fevers</span>
+                  <span><i data-lucide="droplet-off"></i> Diabetes</span>
+                  <span><i data-lucide="shield-plus"></i> Vitamins</span>
+                </div>
+              </div>
+              <button class="btn-full" onclick="openScreen('pharmacy-screen')">Order Medicines <i data-lucide="arrow-right"></i></button>
+            </div>
+
+            <!-- Personal Vault Card -->
+            <div class="grid-card glass">
+              <div class="card-header">
+                <h3><i data-lucide="shield-check"></i> Encrypted Health Vault</h3>
+                <span class="badge badge-info">HIPAA Secure</span>
+              </div>
+              <div class="card-body vault-preview-box">
+                <p>Access your lifelong medical history, blood tests, X-rays, and vaccinations. All records are end-to-end encrypted.</p>
+                <div class="vault-stats">
+                  <div class="v-stat"><strong>2</strong><span>Reports</span></div>
+                  <div class="v-stat"><strong>1</strong><span>Prescription</span></div>
+                  <div class="v-stat"><strong>O+</strong><span>Blood Group</span></div>
+                </div>
+              </div>
+              <button class="btn-full" onclick="openScreen('records-screen')">Access Medical Records <i data-lucide="arrow-right"></i></button>
+            </div>
+
+            <!-- Lab Module Quick Booking -->
+            <div class="grid-card glass">
+              <div class="card-header">
+                <h3><i data-lucide="microscope"></i> Laboratories & Tests</h3>
+                <span class="badge badge-outline">Home Collection</span>
+              </div>
+              <div class="card-body">
+                <p>Book Diagnostic tests (CBC, Blood Sugar, MRI, CT Scan) from verified labs. Automatic reports sync to your vault.</p>
+              </div>
+              <button class="btn-full text-link" onclick="openScreen('lab-screen')">Book Lab Test <i data-lucide="arrow-right"></i></button>
+            </div>
+
+            <!-- Bills & Payments Card -->
+            <div class="grid-card glass">
+              <div class="card-header">
+                <h3><i data-lucide="receipt"></i> Bills & Payments</h3>
+                <span class="badge badge-error" id="pending-bills-badge">1 Unpaid</span>
+              </div>
+              <div class="card-body">
+                <p>Verify outstanding hospital clinical bills, doctor fees, and pharmacy orders. Receipts are instantly archived and forwarded to your registered contact number.</p>
+              </div>
+              <button class="btn-full" onclick="openScreen('payments-screen')">View Bills & Pay <i data-lucide="arrow-right"></i></button>
+            </div>
+
+            <!-- Discoveries and News -->
+            <div class="grid-card glass">
+              <div class="card-header">
+                <h3><i data-lucide="newspaper"></i> Medical Discoveries & News</h3>
+                <span class="badge badge-accent">Breakthroughs</span>
+              </div>
+              <div class="card-body">
+                <ul class="discovery-list" id="dashboard-discoveries">
+                  <!-- Dynamic discoveries -->
+                </ul>
+              </div>
+              <button class="btn-full text-link" onclick="openScreen('discoveries-screen')">Read Discoveries <i data-lucide="arrow-right"></i></button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 2: HOSPITALS & FINDER ==================== -->
+        <section id="hospitals-screen" class="app-screen">
+          <div class="screen-header">
+            <div>
+              <h2><i data-lucide="map-pin"></i> Live GPS Hospital Finder & Availability</h2>
+              <p>Detecting your location. Live resources updated automatically every few seconds.</p>
+            </div>
+            <div class="button-row">
+              <button class="btn-secondary" onclick="simulateNewLocation()"><i data-lucide="navigation"></i> Reset Location</button>
+            </div>
+          </div>
+
+          <div class="map-view-layout">
+            <!-- Left panel: Map itself -->
+            <div class="map-container-wrapper glass">
+              <div id="map"></div>
+            </div>
+            
+            <!-- Right panel: Interactive Cards list -->
+            <div class="hospitals-cards-list" id="hospitals-list-container">
+              <!-- Dynamic hospital list cards -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN: HOSPITAL DETAILS SCREEN ==================== -->
+        <section id="hospital-details-screen" class="app-screen">
+          <div class="screen-header">
+            <button class="btn-secondary" onclick="openScreen('hospitals-screen')">
+              <i data-lucide="arrow-left"></i> Back to Hospital Finder
+            </button>
+            <h2 id="detail-hosp-name">Hospital Details</h2>
+          </div>
+          
+          <div class="hosp-detail-layout">
+            <!-- Left Panel: Hospital Info -->
+            <div class="hosp-detail-info glass" style="padding: 24px; display: flex; flex-direction: column; gap: 18px;">
+              <div id="detail-hosp-meta" class="hospital-meta" style="font-size: 0.9rem;"></div>
+              
+              <div class="details-divider" style="height: 1px; background: var(--border-glass);"></div>
+              
+              <div>
+                <h4 style="font-size: 1.05rem; display: flex; align-items: center; gap: 6px;"><i data-lucide="info" style="color:var(--primary); width:18px;height:18px;"></i> Hospital Overview</h4>
+                <p id="detail-hosp-overview" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-top: 6px;"></p>
+              </div>
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                  <h4 style="font-size: 1.05rem; display: flex; align-items: center; gap: 6px;"><i data-lucide="users" style="color:var(--primary); width:18px;height:18px;"></i> Staff & Doctors Stats</h4>
+                  <ul id="detail-hosp-staff" style="font-size: 0.85rem; color: var(--text-muted); list-style-type: none; margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
+                    <!-- Staff list -->
+                  </ul>
+                </div>
+                <div>
+                  <h4 style="font-size: 1.05rem; display: flex; align-items: center; gap: 6px;"><i data-lucide="award" style="color:var(--primary); width:18px;height:18px;"></i> Key Facilities</h4>
+                  <ul id="detail-hosp-facilities" style="font-size: 0.85rem; color: var(--text-muted); list-style-type: none; margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
+                    <!-- Facilities list -->
+                  </ul>
+                </div>
+              </div>
+
+              <div>
+                <h4 style="font-size: 1.05rem; display: flex; align-items: center; gap: 6px; margin-bottom: 8px;"><i data-lucide="activity" style="color:var(--primary); width:18px;height:18px;"></i> Live Available Beds & Resources</h4>
+                <div class="resource-availability-grid" id="detail-hosp-resources">
+                  <!-- Resources list -->
+                </div>
+              </div>
+            </div>
+            
+            <!-- Right Panel: Doctors Directory -->
+            <div class="hosp-detail-doctors glass" style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+              <h3 style="font-size: 1.2rem; display: flex; align-items: center; gap: 8px;"><i data-lucide="user-check" style="color:var(--primary);"></i> Doctors Working Here</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Select a physician to schedule a consultation slot directly below.</p>
+              <div id="detail-hosp-docs-list" style="display: flex; flex-direction: column; gap: 12px; max-height: 480px; overflow-y: auto; padding-right: 4px;">
+                <!-- Doctor list -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ==================== SCREEN 3: DOCTOR BOOKING ==================== -->
+        <section id="doctor-booking-screen" class="app-screen">
+          <div class="screen-header">
+            <button class="back-btn" onclick="openScreen('hospitals-screen')"><i data-lucide="arrow-left"></i> Back to Hospital Detail</button>
+            <h2>Book Doctor Appointment</h2>
+          </div>
+          
+          <div class="booking-flow-layout">
+            <div class="doctor-profile-summary glass" id="booking-doctor-card">
+              <!-- Dynamic Doctor Bio -->
+            </div>
+            
+            <div class="booking-slot-selector glass">
+              <h3>Select Slot Details</h3>
+              <div class="date-picker-row">
+                <div class="date-option active" id="date-today" onclick="selectBookingDate('Today')">
+                  <span class="day-lbl">Today</span>
+                  <span class="date-lbl" id="lbl-date-today">Jul 7</span>
+                </div>
+                <div class="date-option" id="date-tomorrow" onclick="selectBookingDate('Tomorrow')">
+                  <span class="day-lbl">Tomorrow</span>
+                  <span class="date-lbl" id="lbl-date-tomorrow">Jul 8</span>
+                </div>
+                <div class="date-option" id="date-dayafter" onclick="selectBookingDate('Day After')">
+                  <span class="day-lbl">Thursday</span>
+                  <span class="date-lbl" id="lbl-date-dayafter">Jul 9</span>
+                </div>
+              </div>
+
+              <h3>Select Time Slot</h3>
+              <div class="slot-time-categories">
+                <h4>Morning Slots</h4>
+                <div class="slots-grid" id="slots-morning"></div>
+                
+                <h4>Afternoon Slots</h4>
+                <div class="slots-grid" id="slots-afternoon"></div>
+
+                <h4>Evening & Night Slots</h4>
+                <div class="slots-grid" id="slots-evening"></div>
+              </div>
+
+              <div class="booking-checkout-panel">
+                <div class="price-breakdown">
+                  <span>Consultation Fee:</span>
+                  <strong id="booking-fee">â‚¹800</strong>
+                </div>
+                <button class="btn-large btn-primary" onclick="proceedToBookingPayment()">Confirm and Pay <i data-lucide="credit-card"></i></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN: APPOINTMENT TICKET ==================== -->
+        <section id="appointments-screen" class="app-screen">
+          <div class="screen-header">
+            <h2>Upcoming Doctor Appointments</h2>
+            <button class="btn-primary" onclick="openScreen('dashboard-screen')">Home Dashboard</button>
+          </div>
+
+          <div class="appointments-list-container" id="my-appointments-list">
+            <!-- Dynamic appointments tickets will appear here -->
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 4: PHARMACY MARKETPLACE ==================== -->
+        <section id="pharmacy-screen" class="app-screen">
+          <div class="screen-header">
+            <div>
+              <h2><i data-lucide="pill"></i> MediVerse Pharmacy</h2>
+              <p>Compare generic brands, upload prescription, and order medications with home delivery.</p>
+            </div>
+            <div class="pharmacy-actions">
+              <button class="btn-secondary" onclick="document.getElementById('prescription-upload-input').click()">
+                <i data-lucide="upload-cloud"></i> Upload Prescription
+              </button>
+              <input type="file" id="prescription-upload-input" class="hidden" onchange="uploadPrescriptionSimulate(this)">
+              <button class="cart-btn" onclick="openCartModal()">
+                <i data-lucide="shopping-cart"></i>
+                <span class="cart-count" id="cart-count-lbl">0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="search-section glass">
+            <div class="search-input-wrapper">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" id="pharmacy-search" placeholder="Search medicines by name, type, composition, or generic name..." onkeyup="searchMedicines(this.value)">
+            </div>
+          </div>
+
+          <div class="pharmacy-layout">
+            <!-- Medicine List -->
+            <div class="medicine-grid" id="medicines-container">
+              <!-- Dynamic Medicine cards -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 5: MEDICAL RECORDS ==================== -->
+        <section id="records-screen" class="app-screen">
+          <div class="screen-header">
+            <div>
+              <h2><i data-lucide="folder-heart"></i> Encrypted Medical Records Locker</h2>
+              <p>End-to-End Encrypted HIPAA Compliant Personal Vault</p>
+            </div>
+            <div>
+              <button class="btn-primary" onclick="openRecordUploadModal()"><i data-lucide="plus"></i> Add New Record</button>
+            </div>
+          </div>
+
+          <div class="records-container-layout">
+            <!-- Left Panel: Analytics Charts / Vitals Tracker -->
+            <div class="records-vitals-analytics glass">
+              <h3>Vitals Trends</h3>
+              <div class="trend-chart-card">
+                <h4>HbA1c Levels Trend</h4>
+                <div class="chart-mock">
+                  <div class="bar-chart">
+                    <div class="bar" style="height: 72%" data-val="7.2%"><span>Mar</span></div>
+                    <div class="bar" style="height: 70%" data-val="7.0%"><span>May</span></div>
+                    <div class="bar active" style="height: 68%" data-val="6.8%"><span>Jun</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="trend-chart-card">
+                <h4>Average Blood Pressure</h4>
+                <div class="bp-tracker-mock">
+                  <div class="bp-reading warning">
+                    <strong>138/82</strong>
+                    <span>mmHg (Latest)</span>
+                  </div>
+                  <div class="bp-reading safe">
+                    <strong>120/80</strong>
+                    <span>mmHg (Target)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Records History & Search -->
+            <div class="records-history-box glass">
+              <div class="search-filter-row">
+                <div class="search-input-wrapper">
+                  <i data-lucide="search" class="search-icon"></i>
+                  <input type="text" id="record-search" placeholder="Search diagnosis, reports, doctors, or hospitals..." onkeyup="filterRecords(this.value)">
+                </div>
+              </div>
+              <div class="records-cards-list" id="records-list-container">
+                <!-- Dynamic Records list cards -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 6: NEW MEDICINE DISCOVERIES ==================== -->
+        <section id="discoveries-screen" class="app-screen">
+          <div class="screen-header">
+            <div>
+              <h2><i data-lucide="flask"></i> New Medicine Discovery Center</h2>
+              <p>Explore international breakthroughs, novel drug formulations, clinical trials, and availability.</p>
+            </div>
+          </div>
+          <div class="discoveries-cards-grid" id="discoveries-list-container">
+            <!-- Dynamic Discovery Cards -->
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 7: DISEASE KNOWLEDGE BASE ==================== -->
+        <section id="diseases-screen" class="app-screen">
+          <div class="screen-header">
+            <div>
+              <h2><i data-lucide="book-open-check"></i> Disease & Condition Knowledge Center</h2>
+              <p>Browse causes, symptoms, clinical diagnosis and treatment plans for various health issues.</p>
+            </div>
+          </div>
+          <div class="search-section glass">
+            <div class="search-input-wrapper">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" id="disease-search" placeholder="Search disease (e.g. Hypertension, Diabetes, Migraine)..." onkeyup="searchDiseases(this.value)">
+            </div>
+          </div>
+          <div class="diseases-container-list" id="diseases-list-container">
+            <!-- Dynamic Disease Cards -->
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 8: REMINDERS MANAGEMENT ==================== -->
+        <section id="reminders-screen" class="app-screen">
+          <div class="screen-header">
+            <h2>Daily Medication Tracker & Reminders</h2>
+            <button class="btn-primary" onclick="openAddReminderModal()"><i data-lucide="plus"></i> Add New Dose</button>
+          </div>
+          <div class="reminders-schedule-layout">
+            <div class="schedule-column glass" id="rem-morning">
+              <h3><i data-lucide="sunrise" class="morning-icon"></i> Morning</h3>
+              <div class="rem-list"></div>
+            </div>
+            <div class="schedule-column glass" id="rem-afternoon">
+              <h3><i data-lucide="sun" class="afternoon-icon"></i> Afternoon</h3>
+              <div class="rem-list"></div>
+            </div>
+            <div class="schedule-column glass" id="rem-evening">
+              <h3><i data-lucide="sunset" class="evening-icon"></i> Evening/Night</h3>
+              <div class="rem-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 9: LAB BOOKING ==================== -->
+        <section id="lab-screen" class="app-screen">
+          <div class="screen-header">
+            <h2>Book Diagnostic Laboratories & Home Testing</h2>
+          </div>
+          <div class="lab-booking-cards-grid">
+            <div class="lab-card glass">
+              <i data-lucide="droplet" class="test-icon blood"></i>
+              <h3>Complete Blood Count (CBC)</h3>
+              <p>Essential profile checking Red & White Blood cells, Platelets, and Hemoglobin levels.</p>
+              <div class="lab-footer">
+                <strong>â‚¹349</strong>
+                <button class="btn-sm" onclick="bookLabTest('Complete Blood Count (CBC)', 349)">Book Home Sample</button>
+              </div>
+            </div>
+            <div class="lab-card glass">
+              <i data-lucide="activity" class="test-icon diabetes"></i>
+              <h3>HbA1c & Fasting Sugar</h3>
+              <p>Analyzes average blood glucose control over past 3 months. Essential for diabetic checks.</p>
+              <div class="lab-footer">
+                <strong>â‚¹299</strong>
+                <button class="btn-sm" onclick="bookLabTest('HbA1c & Fasting Sugar', 299)">Book Home Sample</button>
+              </div>
+            </div>
+            <div class="lab-card glass">
+              <i data-lucide="scan" class="test-icon mri"></i>
+              <h3>MRI Scan (Brain/Joint)</h3>
+              <p>High-resolution diagnostic imaging booked at partner hospitals (Apollo/Fortis).</p>
+              <div class="lab-footer">
+                <strong>â‚¹6,490</strong>
+                <button class="btn-sm" onclick="bookLabTest('MRI Scan (Brain)', 6490)">Schedule Scan</button>
+              </div>
+            </div>
+            <div class="lab-card glass">
+              <i data-lucide="shield-check" class="test-icon check"></i>
+              <h3>Full Body Wellness Shield</h3>
+              <p>Comprehensive profile containing 64 parameters (Liver, Kidney, Thyroid, Cholesterol).</p>
+              <div class="lab-footer">
+                <strong>â‚¹1,499</strong>
+                <button class="btn-sm" onclick="bookLabTest('Full Body Wellness Shield', 1499)">Book Home Sample</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 10: USER PROFILE ==================== -->
+        <section id="profile-screen" class="app-screen">
+          <div class="screen-header">
+            <h2>My Health Profile & Insurance</h2>
+          </div>
+          <div class="profile-layout-grid">
+            <div class="profile-card glass">
+              <div class="profile-header-card">
+                <img id="profile-pic-large" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150&q=80" alt="Avatar">
+                <h3>Aarav Sharma</h3>
+                <p>Blood Group: <strong>O +ve</strong></p>
+                <span class="donor-badge">Registered Organ Donor</span>
+              </div>
+              <div class="profile-vitals-inputs">
+                <div class="input-row"><span>Age:</span><strong>68 Years</strong></div>
+                <div class="input-row"><span>Gender:</span><strong>Male</strong></div>
+                <div class="input-row"><span>Height:</span><strong>172 cm</strong></div>
+                <div class="input-row"><span>Weight:</span><strong>74 kg</strong></div>
+                <div class="input-row"><span>Chronic Conditions:</span><strong>Hypertension, Type 2 Diabetes</strong></div>
+                <div class="input-row"><span>Allergies:</span><strong>Penicillin, Peanuts</strong></div>
+              </div>
+            </div>
+
+            <!-- Insurance Card & Family Accounts -->
+            <div class="insurance-family-container">
+              <div class="insurance-card-box glass">
+                <div class="card-header">
+                  <h3><i data-lucide="shield-alert"></i> Health Insurance Policy</h3>
+                  <span class="badge badge-success">Cashless Active</span>
+                </div>
+                <div class="card-body">
+                  <div class="policy-details">
+                    <p>Provider: <strong>Star Health Care Gold</strong></p>
+                    <p>Policy Number: <strong>SHC-99882173</strong></p>
+                    <p>Coverage Limit: <strong>â‚¹15,00,000</strong></p>
+                    <p>Claims Used: <strong>â‚¹1,20,000</strong></p>
+                    <p>Expiration: <strong>April 15, 2027</strong></p>
+                  </div>
+                  <button class="btn-sm btn-primary" onclick="alert('Claim submitted. Verification code sent to Star Health Care API.')">Submit Direct Cashless Claim</button>
+                </div>
+              </div>
+
+              <!-- Family Members Accounts -->
+              <div class="family-card-box glass">
+                <div class="card-header">
+                  <h3><i data-lucide="users"></i> Family Members Profiles</h3>
+                  <button class="btn-sm" onclick="addNewFamilyMember()"><i data-lucide="plus"></i> Add</button>
+                </div>
+                <div class="card-body">
+                  <div class="family-grid-list" id="family-members-list">
+                    <!-- Dynamic family list -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN: BILLS & PAYMENTS ==================== -->
+        <section id="payments-screen" class="app-screen">
+          <div class="screen-header">
+            <div>
+              <h2><i data-lucide="credit-card"></i> Bills & Payments Center</h2>
+              <p>Review hospital bills, prescription orders, and diagnostic lab invoices. All billing receipts are synchronized to your mobile (+91 98765 43210) and registered email (aarav.sharma@email.com).</p>
+            </div>
+          </div>
+          
+          <div class="payments-container-layout" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px;">
+            <!-- Left Column: Pending Bills & Receipts -->
+            <div class="pending-bills-section glass" style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+              <h3>Pending Bills</h3>
+              <div id="pending-bills-list" style="display: flex; flex-direction: column; gap: 14px;">
+                <!-- Pending Bills list -->
+              </div>
+              
+              <h3 style="margin-top: 16px;">Payment History & Invoices</h3>
+              <div id="paid-bills-list" style="display: flex; flex-direction: column; gap: 12px; max-height: 240px; overflow-y: auto; padding-right:4px;">
+                <!-- Paid Bills list -->
+              </div>
+            </div>
+            
+            <!-- Right Column: Interactive Payment Portal -->
+            <div class="payment-portal-section glass" style="padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+              <h3>Checkout Gateway</h3>
+              <div id="checkout-bill-card" class="glass" style="padding: 16px; background: rgba(255,255,255,0.02); display: flex; flex-direction: column; gap: 10px;">
+                <p style="text-align: center; color: var(--text-muted);">Select a pending bill from the left list to begin payment checkout.</p>
+              </div>
+              
+              <div id="checkout-gateway-methods" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
+                <h4>Select Payment Mode</h4>
+                <div class="form-group">
+                  <select id="payment-method-select">
+                    <option value="UPI">UPI (GooglePay / PhonePe / Paytm)</option>
+                    <option value="Card">Credit / Debit Card (Stripe Gateway)</option>
+                    <option value="NetBanking">Net Banking</option>
+                    <option value="Insurance">Star Health Insurance Co-pay (Cashless)</option>
+                  </select>
+                </div>
+                <button class="btn-primary btn-large" style="width: 100%; justify-content: center; padding: 12px;" onclick="processBillPayment()">
+                  Complete Payment <i data-lucide="shield-check"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 11: ADMIN DASHBOARD ==================== -->
+        <section id="admin-screen" class="app-screen">
+          <div class="screen-header">
+            <div>
+              <h2><i data-lucide="shield-alert"></i> Central Command & Admin Dashboard</h2>
+              <p>Monitor real-time bed tracking, emergency SOS broadcasts, pharmacy stocks and clinic queue analytics.</p>
+            </div>
+          </div>
+
+          <div class="admin-grid-layout">
+            <!-- Active SOS Incidents -->
+            <div class="admin-panel glass alert-panel">
+              <h3>ðŸš¨ Active Emergency SOS Transmissions</h3>
+              <div class="sos-active-list" id="admin-sos-list">
+                <!-- Dynamic active SOS triggers -->
+              </div>
+            </div>
+
+            <!-- Analytics and metrics -->
+            <div class="admin-panel glass">
+              <h3>âš¡ Live Clinical Operations Analytics</h3>
+              <div class="analytics-metrics-row">
+                <div class="metric-box">
+                  <strong>88%</strong>
+                  <span>ICU Bed Occupancy</span>
+                </div>
+                <div class="metric-box">
+                  <strong>4.2 mins</strong>
+                  <span>Average SOS Dispatch Time</span>
+                </div>
+                <div class="metric-box warning">
+                  <strong>3</strong>
+                  <span>Low-stock Pharmacy items</span>
+                </div>
+              </div>
+              <div class="admin-hospitals-beds-editor">
+                <h4>Resource Stock Panel</h4>
+                <div id="admin-hospitals-table"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Persistent 24/7 AI Medical Assistant Panel (Bottom-Right corner) -->
+  <div class="ai-chat-bubble" onclick="toggleAIChat()">
+    <i data-lucide="bot" id="ai-bubble-icon"></i>
+    <div class="ai-ping"></div>
+  </div>
+
+  <div class="ai-chat-panel glass hidden" id="ai-chat-container">
+    <div class="ai-chat-header">
+      <div class="ai-brand">
+        <i data-lucide="bot" class="pulse"></i>
+        <div>
+          <h4>MediVerse Health AI</h4>
+          <span class="online-indicator">Active & Ready</span>
+        </div>
+      </div>
+      <button class="icon-btn" onclick="toggleAIChat()"><i data-lucide="x"></i></button>
+    </div>
+    
+    <!-- Speech controls -->
+    <div class="ai-speech-control glass">
+      <button class="speak-btn" onclick="toggleSpeechRecognition()" id="mic-btn">
+        <i data-lucide="mic"></i> <span>Click to Speak (Multilingual)</span>
+      </button>
+    </div>
+
+    <!-- Chat Messages body -->
+    <div class="ai-chat-body" id="ai-chat-messages">
+      <div class="message system">
+        <p><strong>MediVerse AI:</strong> Hello! I am your clinical support helper. You can ask me about symptoms, explaining medical documents, ordering pills, finding hospital beds, or tracking BP. How can I help you today?</p>
+      </div>
+    </div>
+    
+    <!-- Document Upload Simulator for OCR -->
+    <div class="ocr-simulator-bar">
+      <label for="ocr-upload" class="ocr-label">
+        <i data-lucide="file-text"></i> Analyze Prescription/Report (OCR)
+      </label>
+      <input type="file" id="ocr-upload" class="hidden" onchange="simulateOCRAnalyze(this)">
+    </div>
+
+    <!-- Chat Input footer -->
+    <div class="ai-chat-footer">
+      <input type="text" id="ai-chat-input" placeholder="Ask anything..." onkeydown="if(event.key === 'Enter') sendAIChatMessage()">
+      <button class="btn-primary-circle" onclick="sendAIChatMessage()"><i data-lucide="send"></i></button>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="modal-overlay hidden">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3><i data-lucide="shopping-cart"></i> Shopping Cart</h3>
+        <button class="icon-btn" onclick="closeCartModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="cart-items-container">
+        <!-- Dynamic Cart Items -->
+      </div>
+      <div class="modal-footer">
+        <div class="cart-total-panel">
+          <span>Total Payable:</span>
+          <strong id="cart-total-price">â‚¹0.00</strong>
+        </div>
+        <button class="btn-large btn-primary" onclick="checkoutPharmacyCart()">Pay and Place Order <i data-lucide="credit-card"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Record Upload Modal -->
+  <div id="record-modal" class="modal-overlay hidden">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3>Upload Medical Record</h3>
+        <button class="icon-btn" onclick="closeRecordUploadModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Category</label>
+          <select id="rec-upload-category">
+            <option value="Blood Test">Blood Test</option>
+            <option value="Urine Test">Urine Test</option>
+            <option value="MRI">MRI Scan</option>
+            <option value="CT Scan">CT Scan</option>
+            <option value="X-Ray">X-Ray</option>
+            <option value="ECG">ECG Report</option>
+            <option value="Prescription">Doctor Prescription</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Hospital/Lab Name</label>
+          <input type="text" id="rec-upload-hospital" placeholder="e.g. Apollo Diagnostics">
+        </div>
+        <div class="form-group">
+          <label>Consulting Doctor</label>
+          <input type="text" id="rec-upload-doctor" placeholder="e.g. Dr. Sandeep Mehta">
+        </div>
+        <div class="form-group">
+          <label>Summary / Findings</label>
+          <textarea id="rec-upload-summary" rows="3" placeholder="e.g. Cholesterol: 180mg/dL, Vitals normal."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Select File</label>
+          <input type="file" id="rec-upload-file">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeRecordUploadModal()">Cancel</button>
+        <button class="btn-primary" onclick="submitMedicalRecord()">Encrypt & Upload</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Reminder Modal -->
+  <div id="reminder-modal" class="modal-overlay hidden">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3>Add New Medicine Reminder</h3>
+        <button class="icon-btn" onclick="closeAddReminderModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Medicine Name</label>
+          <input type="text" id="rem-add-name" placeholder="e.g. Metformin 500mg">
+        </div>
+        <div class="form-group">
+          <label>Select Dose Time</label>
+          <select id="rem-add-time">
+            <option value="Morning (08:30 AM)">Morning (08:30 AM)</option>
+            <option value="Afternoon (01:30 PM)">Afternoon (01:30 PM)</option>
+            <option value="Evening (06:00 PM)">Evening (06:00 PM)</option>
+            <option value="Night (09:00 PM)">Night (09:00 PM)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Food Relation</label>
+          <select id="rem-add-food">
+            <option value="After Food">After Food</option>
+            <option value="Before Food">Before Food</option>
+            <option value="With Food">With Food</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeAddReminderModal()">Cancel</button>
+        <button class="btn-primary" onclick="submitNewReminder()">Set Reminder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tablet Details Modal -->
+  <div id="tablet-detail-modal" class="modal-overlay hidden">
+    <div class="modal-content glass" style="max-width: 600px; width: 90%;">
+      <div class="modal-header">
+        <h3 id="tab-modal-name" style="font-size: 1.25rem;">Tablet Details</h3>
+        <button class="icon-btn" onclick="closeTabletDetailModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:16px; overflow-y:auto; max-height:450px; padding: 10px 0;">
+        <div>
+          <h4 style="color:var(--primary); font-size:1.05rem; display:flex; align-items:center; gap:6px;"><i data-lucide="flask"></i> Active Ingredients</h4>
+          <p id="tab-modal-ingredients" style="font-size:0.85rem; color:var(--text-muted); margin-top:4px; line-height:1.4;"></p>
+        </div>
+        
+        <div class="details-divider"></div>
+        
+        <div>
+          <h4 style="color:var(--primary); font-size:1.05rem; display:flex; align-items:center; gap:6px;"><i data-lucide="user"></i> Founder / Lead Scientist Biodata</h4>
+          <p id="tab-modal-scientist-name" style="font-size:0.9rem; font-weight:700; margin-top:4px;"></p>
+          <p id="tab-modal-scientist-bio" style="font-size:0.85rem; color:var(--text-muted); margin-top:2px; line-height:1.4;"></p>
+        </div>
+        
+        <div class="details-divider"></div>
+        
+        <div>
+          <h4 style="color:var(--primary); font-size:1.05rem; display:flex; align-items:center; gap:6px;"><i data-lucide="shopping-bag"></i> Where It Is Available</h4>
+          <ul id="tab-modal-availability" style="font-size:0.85rem; color:var(--text-muted); padding-left:20px; list-style-type:disc; margin-top:4px; line-height:1.4; display:flex; flex-direction:column; gap:4px;">
+            <!-- list of locations -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet Map Script -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  
+  <!-- Main Application Script --><script>
+// ==========================================================================
+// MEDIVERSE AI - APPLICATION CONTROLLER (WITH STANDALONE FALLBACK MODE)
+// ==========================================================================
+// Lucide Library Offline Fallback Check
+if (typeof lucide === 'undefined') {
+  window.lucide = {
+    createIcons: function() { console.warn("Lucide library not loaded. Bypassing icon rendering."); }
+  };
+}
+
+// In-Memory Fallback Database (If Backend Server is not running)
+const MOCK_DB = {
+  profile: {
+    name: "Aarav Sharma",
+    age: 68,
+    gender: "Male",
+    bloodGroup: "O +ve",
+    height: "172 cm",
+    weight: "74 kg",
+    emergencyContact: {
+      name: "Priya Sharma (Daughter)",
+      phone: "+91 98765 43210"
+    },
+    address: "402, Green Glen Layout, Bellandur, Bengaluru, Karnataka - 560103",
+    insurance: {
+      provider: "Star Health Care Gold",
+      policyNumber: "SHC-99882173",
+      coverageLimit: "â‚¹15,00,000",
+      claimsUsed: "â‚¹1,20,000",
+      expiryDate: "2027-04-15"
+    },
+    allergies: ["Penicillin", "Peanuts"],
+    chronicDiseases: ["Hypertension", "Type 2 Diabetes"],
+    organDonor: "Registered Donor (ID: OD-9921)"
+  },
+  familyMembers: [
+    { id: "fam_1", name: "Kanta Sharma", relation: "Spouse", age: 64, bloodGroup: "A +ve", conditions: "Arthritis" },
+    { id: "fam_2", name: "Priya Sharma", relation: "Daughter", age: 35, bloodGroup: "O +ve", conditions: "None" },
+    { id: "fam_3", name: "Kabir Sharma", relation: "Grandson", age: 8, bloodGroup: "O +ve", conditions: "Asthma" }
+  ],
+  hospitals: [
+    {
+      id: "hosp_1",
+      name: "Apollo Super Speciality Hospital",
+      type: "Private",
+      rating: 4.8,
+      distance: "1.2 km",
+      duration: "5 mins",
+      phone: "+91 80 4668 8888",
+      emergency: true,
+      openStatus: "Open 24/7",
+      coords: [12.9279, 77.6830],
+      overview: "Apollo Super Speciality Hospital is a state-of-the-art multi-speciality tertiary care facility offering world-class medical treatments with advanced infrastructure.",
+      departments: ["Cardiology", "Neurology", "Pediatrics", "Emergency Care", "Orthopedics", "General Surgery"],
+      resources: {
+        icuBeds: { total: 45, available: 12 },
+        generalBeds: { total: 200, available: 48 },
+        ventilatorBeds: { total: 25, available: 6 },
+        privateRooms: { total: 50, available: 9 },
+        emergencyBeds: { total: 15, available: 4 },
+        oxygenCylinders: 180,
+        oxygenConcentrators: 45,
+        mriSlots: 3,
+        ctScanSlots: 5,
+        xRaySlots: 12
+      },
+      bloodBank: { "A+": "12 Units", "B+": "8 Units", "O+": "15 Units", "AB+": "4 Units", "O-": "2 Units" },
+      facilities: ["Ambulance Service", "24/7 Pharmacy", "Cafeteria", "Valet Parking", "Cashless Insurance Partner"],
+      images: ["/assets/hosp1_1.jpg", "/assets/hosp1_2.jpg"]
+    },
+    {
+      id: "hosp_2",
+      name: "Metro Government Medical College",
+      type: "Government",
+      rating: 4.2,
+      distance: "2.8 km",
+      duration: "12 mins",
+      phone: "+91 80 2222 0101",
+      emergency: true,
+      openStatus: "Open 24/7",
+      coords: [12.9360, 77.6740],
+      overview: "Metro Government Medical College provides high-capacity, subsidized quality healthcare services to the general public. It houses top clinical academic experts and robust emergency trauma setups.",
+      departments: ["General Medicine", "Pediatrics", "Obstetrics & Gynecology", "Trauma & Emergency", "Pulmonology"],
+      resources: {
+        icuBeds: { total: 30, available: 2 },
+        generalBeds: { total: 500, available: 142 },
+        ventilatorBeds: { total: 15, available: 1 },
+        privateRooms: { total: 10, available: 0 },
+        emergencyBeds: { total: 30, available: 8 },
+        oxygenCylinders: 340,
+        oxygenConcentrators: 90,
+        mriSlots: 1,
+        ctScanSlots: 2,
+        xRaySlots: 15
+      },
+      bloodBank: { "A+": "35 Units", "B+": "28 Units", "O+": "40 Units", "AB+": "10 Units", "O-": "5 Units" },
+      facilities: ["24/7 Blood Bank", "Ambulance", "Subsidized Pharmacy", "Public Parking"],
+      images: ["/assets/hosp2_1.jpg"]
+    },
+    {
+      id: "hosp_3",
+      name: "Fortis Health Heart Institute",
+      type: "Private",
+      rating: 4.7,
+      distance: "3.5 km",
+      duration: "15 mins",
+      phone: "+91 80 6622 2333",
+      emergency: true,
+      openStatus: "Open 24/7",
+      coords: [12.9210, 77.6950],
+      overview: "Fortis Heart Institute is a premier cardiology and cardiac surgery hospital specializing in acute coronary emergencies, structural heart repairs, and complex vascular surgeries.",
+      departments: ["Cardiology", "Cardiothoracic Surgery", "Vascular Surgery", "Emergency Medicine"],
+      resources: {
+        icuBeds: { total: 35, available: 18 },
+        generalBeds: { total: 120, available: 34 },
+        ventilatorBeds: { total: 20, available: 11 },
+        privateRooms: { total: 40, available: 15 },
+        emergencyBeds: { total: 10, available: 7 },
+        oxygenCylinders: 150,
+        oxygenConcentrators: 30,
+        mriSlots: 4,
+        ctScanSlots: 4,
+        xRaySlots: 8
+      },
+      bloodBank: { "A+": "18 Units", "B+": "12 Units", "O+": "25 Units", "AB+": "6 Units", "O-": "8 Units" },
+      facilities: ["Cardiac Ambulance with ICU setup", "24/7 Emergency Rooms", "Cafeteria", "Pharmacy", "Insurance Helpdesk"],
+      images: ["/assets/hosp3_1.jpg"]
+    }
+  ],
+  doctors: [
+    {
+      id: "doc_1",
+      hospitalId: "hosp_1",
+      name: "Dr. Sandeep Mehta",
+      specialization: "Cardiologist",
+      qualification: "MBBS, MD (Medicine), DM (Cardiology)",
+      experience: "18 Years",
+      rating: 4.9,
+      consultationFee: 800,
+      onlineConsult: true,
+      offlineConsult: true,
+      languages: ["English", "Hindi", "Punjabi"],
+      biography: "Dr. Sandeep Mehta is a highly acclaimed cardiologist specializing in interventional cardiology, coronary angioplasty, and cardiac pacing devices.",
+      education: "MD from AIIMS New Delhi, Fellowship in Cardiology from Mount Sinai, USA.",
+      awards: "National Health Excellence Award 2023, Cardiologist of the Year.",
+      workingHours: "09:00 AM - 04:00 PM",
+      availability: "Available Today",
+      nextSlot: "Tomorrow 10:15 AM",
+      patientsWaiting: 3,
+      queue: ["Aarav S.", "Raman D.", "Mohit K."]
+    },
+    {
+      id: "doc_2",
+      hospitalId: "hosp_1",
+      name: "Dr. Anjali Rao",
+      specialization: "Pediatrician",
+      qualification: "MBBS, DCH, DNB (Pediatrics)",
+      experience: "12 Years",
+      rating: 4.8,
+      consultationFee: 600,
+      onlineConsult: true,
+      offlineConsult: true,
+      languages: ["English", "Kannada", "Telugu"],
+      biography: "Dr. Anjali Rao is dedicated to providing high-quality healthcare for infants, kids, and adolescents. She has authored multiple papers on pediatric nutrition.",
+      education: "MBBS from BMC Bangalore, DCH from Madras Medical College.",
+      awards: "Rising Star in Pediatrics 2021",
+      workingHours: "10:00 AM - 05:00 PM",
+      availability: "On Leave",
+      leaveReason: "Attending Medical Seminar",
+      expectedReturn: "2026-07-10",
+      nextSlot: "July 10, 10:00 AM",
+      patientsWaiting: 0,
+      queue: []
+    },
+    {
+      id: "doc_3",
+      hospitalId: "hosp_2",
+      name: "Dr. Rajesh Gowda",
+      specialization: "General Physician",
+      qualification: "MBBS, MD (Internal Medicine)",
+      experience: "22 Years",
+      rating: 4.6,
+      consultationFee: 200,
+      onlineConsult: false,
+      offlineConsult: true,
+      languages: ["English", "Kannada", "Hindi", "Telugu"],
+      biography: "Dr. Rajesh Gowda is a veteran internist managing acute and chronic multi-system diseases, infectious diseases, and eldercare medicine.",
+      education: "MD from KMC Mangalore.",
+      awards: "Public Health Service Star 2022",
+      workingHours: "08:00 AM - 02:00 PM",
+      availability: "Available Today",
+      nextSlot: "Today 11:30 AM",
+      patientsWaiting: 14,
+      queue: ["Live Patient Queue - 14 in waiting"]
+    },
+    {
+      id: "doc_4",
+      hospitalId: "hosp_3",
+      name: "Dr. Vikram Kirtane",
+      specialization: "Cardiologist",
+      qualification: "MBBS, MD, MCh (Cardiothoracic Surgery)",
+      experience: "25 Years",
+      rating: 4.9,
+      consultationFee: 1000,
+      onlineConsult: true,
+      offlineConsult: true,
+      languages: ["English", "Marathi", "Gujarati"],
+      biography: "Dr. Vikram Kirtane is a leading cardiothoracic surgeon with over 5,000 successful open heart operations, heart transplants, and bypass surgeries.",
+      education: "MCh from Grant Medical College, Mumbai; Fellowship at Royal College of Surgeons, UK.",
+      awards: "Dhanvantari Award for Surgery",
+      workingHours: "11:00 AM - 06:00 PM",
+      availability: "Available Today",
+      nextSlot: "Today 02:00 PM",
+      patientsWaiting: 1,
+      queue: ["Neelam G."]
+    }
+  ],
+  medicines: [
+    {
+      id: "med_1",
+      name: "Metformin 500mg",
+      type: "Diabetes",
+      composition: "Metformin Hydrochloride",
+      price: 45.0,
+      discount: 10,
+      availability: true,
+      genericAlternative: "Glycomet 500mg (Price: â‚¹15.0)",
+      uses: "Type 2 Diabetes mellitus treatment, helping control high blood sugar levels.",
+      dosage: "Usually taken with meals as directed by doctor. Once or twice daily.",
+      sideEffects: "Nausea, diarrhea, stomach upset, metallic taste.",
+      warnings: "Avoid excessive alcohol intake while taking Metformin to prevent lactic acidosis.",
+      storage: "Store in a cool dry place below 30Â°C.",
+      manufacturer: "Cipla Ltd",
+      expiry: "2028-09"
+    },
+    {
+      id: "med_2",
+      name: "Telmisartan 40mg",
+      type: "Hypertension",
+      composition: "Telmisartan",
+      price: 85.0,
+      discount: 15,
+      availability: true,
+      genericAlternative: "Telma 40 (Price: â‚¹35.0)",
+      uses: "High blood pressure treatment and reducing cardiovascular risks.",
+      dosage: "Once daily, with or without food. Preferable at the same time each day.",
+      sideEffects: "Dizziness, fatigue, sinus pain, back pain.",
+      warnings: "Not safe during pregnancy. Monitor kidney function and potassium levels.",
+      storage: "Protect from moisture and heat.",
+      manufacturer: "Sun Pharma Ltd",
+      expiry: "2027-12"
+    },
+    {
+      id: "med_3",
+      name: "Atorvastatin 10mg",
+      type: "Cholesterol",
+      composition: "Atorvastatin Calcium",
+      price: 110.0,
+      discount: 5,
+      availability: true,
+      genericAlternative: "Atorva 10 (Price: â‚¹42.0)",
+      uses: "Lowers 'bad' cholesterol (LDL) and triglycerides; raises 'good' cholesterol (HDL).",
+      dosage: "Once daily at night, before or after food.",
+      sideEffects: "Muscle pain, weakness, mild digestive complaints, altered blood sugar.",
+      warnings: "Inform doctor immediately if you experience unexplained muscle pain or brown urine.",
+      storage: "Keep away from children. Store below 25Â°C.",
+      manufacturer: "Lupin Ltd",
+      expiry: "2028-03"
+    },
+    {
+      id: "med_4",
+      name: "Amoxicillin 500mg",
+      type: "Antibiotic",
+      composition: "Amoxicillin Trihydrate",
+      price: 72.0,
+      discount: 20,
+      availability: true,
+      genericAlternative: "Mox 500 (Price: â‚¹25.0)",
+      uses: "Bacterial infections including ears, throat, lungs, and urinary tract.",
+      dosage: "Every 8 or 12 hours. Complete the full course even if you feel better.",
+      sideEffects: "Nausea, skin rash, diarrhea.",
+      warnings: "Do not take if you have a history of penicillin allergy.",
+      storage: "Store in dry place, protect from light.",
+      manufacturer: "Abbott India",
+      expiry: "2027-06"
+    }
+  ],
+  appointments: [
+    {
+      id: "apt_101",
+      patientName: "Aarav Sharma",
+      hospitalName: "Apollo Super Speciality Hospital",
+      doctorName: "Dr. Sandeep Mehta",
+      specialization: "Cardiologist",
+      date: "2026-07-08",
+      time: "10:15 AM",
+      status: "Confirmed",
+      qrCode: "APT-101-VAL-992",
+      fee: 800
+    }
+  ],
+  medicalRecords: [
+    {
+      id: "rec_01",
+      date: "2026-07-01",
+      category: "Prescription",
+      hospital: "Apollo Super Speciality Hospital (EHR Uploaded)",
+      doctor: "Dr. Sandeep Mehta",
+      diseaseName: "Type 2 Diabetes Mellitus & Hypertension",
+      tablets: [
+        { name: "Metformin 500mg", timing: "Morning (After Food) & Afternoon (With Food)" },
+        { name: "Telmisartan 40mg", timing: "Morning (Before Food)" }
+      ],
+      notes: "Vitals stable. Self-monitor BP weekly and fasting sugar once a week.",
+      fileName: "prescription_july_apollo.pdf"
+    },
+    {
+      id: "rec_02",
+      date: "2026-06-12",
+      category: "Prescription",
+      hospital: "Fortis Health Heart Institute (EHR Uploaded)",
+      doctor: "Dr. Vikram Kirtane",
+      diseaseName: "Mild Ischemic Cardiac Strain",
+      tablets: [
+        { name: "Atorvastatin 10mg", timing: "Night (After Food)" }
+      ],
+      notes: "Limit fatty diets. Daily cardiac walks of 30 minutes advised.",
+      fileName: "prescription_june_fortis.pdf"
+    }
+  ],
+  reminders: [
+    { id: "rem_1", medName: "Telmisartan 40mg", time: "Morning (08:30 AM)", status: "Taken", foodRelation: "After Food", lastUpdated: "2026-07-07" },
+    { id: "rem_2", medName: "Metformin 500mg", time: "Afternoon (01:30 PM)", status: "Taken", foodRelation: "With Food", lastUpdated: "2026-07-07" },
+    { id: "rem_3", medName: "Atorvastatin 10mg", time: "Night (09:00 PM)", status: "Missed", foodRelation: "After Food", lastUpdated: "2026-07-06" }
+  ],
+  discoveries: [
+    {
+      id: "disc_1",
+      name: "Cardiotech Stem-Z",
+      disease: "Congestive Heart Failure",
+      discoveryDate: "2026-01-14",
+      trialStatus: "Phase III Clinical Trials",
+      approvalStatus: "FDA Fast Track Approved",
+      country: "United States",
+      institute: "Harvard Stem Cell Institute",
+      leadScientist: "Dr. Elizabeth Vance",
+      scientistBio: "Dr. Vance is a Professor of Stem Cell Biology at Harvard. Winner of Lasker Award 2025. Over 120 peer-reviewed papers on myocardial cellular division.",
+      ingredients: "microRNA-142 activator molecules, synthetic polypeptide-G3 factors, lipid nanoparticle carriers, sucrose buffers.",
+      whereAvailable: ["Apollo Super Speciality Pharmacy (Bellandur Branch)", "St. Jude Trauma Pharmacy Store", "MediVerse Premier online prescription hub"],
+      howItWorks: "Triggers local stem cells inside the myocardium to divide and form new functional muscle tissue.",
+      price: "Expected â‚¹2.4 Lakhs per course"
+    },
+    {
+      id: "disc_2",
+      name: "AmyloShield-D",
+      disease: "Alzheimer's Disease",
+      discoveryDate: "2025-10-08",
+      trialStatus: "Phase II Trial Complete",
+      approvalStatus: "Pending Approval",
+      country: "Germany",
+      institute: "Max Planck Institute of Neurobiology",
+      leadScientist: "Prof. Hans-Werner Kock",
+      scientistBio: "Prof. Kock is the Director of Neuro-degeneration research at Max Planck Institute, Leipzig. Recipient of Brain Prize 2024.",
+      ingredients: "Beta-Amyloid targeting monoclonal antibody, microcrystalline cellulose, monohydrate lactose binders.",
+      whereAvailable: ["Fortis Central Heart Pharmacy (Koramangala Branch)", "MediVerse Premier online prescription hub", "Metro Government College Main Dispensary"],
+      howItWorks: "A monoclonal antibody that targets and dismantles beta-amyloid plaques.",
+      price: "Expected â‚¹1.8 Lakhs per dose"
+    }
+  ],
+  diseases: [
+    {
+      id: "dis_1",
+      name: "Hypertension (High Blood Pressure)",
+      symptoms: ["Headaches", "Shortness of breath", "Nosebleeds", "Dizziness", "Chest pain"],
+      causes: "High salt intake, lack of physical exercise, obesity, genetics, chronic stress, smoking.",
+      diagnosis: "Regular blood pressure monitoring, Electrocardiogram (ECG).",
+      treatment: "Lifestyle modifications, medications (ARBs like Telmisartan).",
+      prevention: "Maintain healthy weight, limit sodium (salt) below 1,500mg per day."
+    },
+    {
+      id: "dis_2",
+      name: "Type 2 Diabetes Mellitus",
+      symptoms: ["Increased thirst", "Frequent urination", "Extreme hunger", "Fatigue", "Blurry vision"],
+      causes: "Insulin resistance where body cells fail to respond effectively to insulin.",
+      diagnosis: "Fast Blood Sugar test, HbA1c test.",
+      treatment: "Diet planning, regular monitoring, oral medicines (Metformin).",
+      prevention: "Eat fiber-rich foods, exercise regularly."
+    }
+  ],
+  bills: [
+    { id: "bill_01", provider: "Apollo Super Speciality Hospital", type: "Clinical Consultation & Vitals", date: "2026-07-06", amount: 1200, items: ["Cardiology Consult (Dr. Sandeep Mehta): â‚¹800", "ECG Scan Telemetry: â‚¹400"], status: "Unpaid" },
+    { id: "bill_02", provider: "Fortis Health Diagnostics", type: "Laboratory Scan", date: "2026-06-25", amount: 6490, items: ["MRI Brain Scan (Contrast): â‚¹6490"], status: "Paid", transactionId: "TXN-998821", paidVia: "Star Health Insurance" },
+    { id: "bill_03", provider: "MediVerse Pharmacy", type: "Prescription Delivery", date: "2026-07-07", amount: 130, items: ["Telmisartan 40mg (1 strip): â‚¹85", "Metformin 500mg (1 strip): â‚¹45"], status: "Unpaid" }
+  ]
+};
+
+// Global Application State
+let state = {
+  activeScreen: 'dashboard-screen',
+  profile: null,
+  hospitals: [],
+  doctors: [],
+  medicines: [],
+  appointments: [],
+  records: [],
+  reminders: [],
+  discoveries: [],
+  diseases: [],
+  cart: [],
+  family: [],
+  sosAlerts: [],
+  bills: [
+    { id: "bill_01", provider: "Apollo Super Speciality Hospital", type: "Clinical Consultation & Vitals", date: "2026-07-06", amount: 1200, items: ["Cardiology Consult (Dr. Sandeep Mehta): â‚¹800", "ECG Scan Telemetry: â‚¹400"], status: "Unpaid" },
+    { id: "bill_02", provider: "Fortis Health Diagnostics", type: "Laboratory Scan", date: "2026-06-25", amount: 6490, items: ["MRI Brain Scan (Contrast): â‚¹6490"], status: "Paid", transactionId: "TXN-998821", paidVia: "Star Health Insurance" },
+    { id: "bill_03", provider: "MediVerse Pharmacy", type: "Prescription Delivery", date: "2026-07-07", amount: 130, items: ["Telmisartan 40mg (1 strip): â‚¹85", "Metformin 500mg (1 strip): â‚¹45"], status: "Unpaid" }
+  ],
+  selectedBill: null,
+  selectedHospital: null,
+  selectedDoctor: null,
+  bookingDate: 'Today',
+  bookingTime: null,
+  userLocation: [12.9279, 77.6830], // Bellandur, Bengaluru
+  map: null,
+  markers: {},
+  sseSource: null,
+  voiceActive: false,
+  textScale: 1,
+  contrastActive: false,
+  theme: 'dark',
+  currentLanguage: 'en',
+  isStandaloneMode: false // Flag if Server is offline
+};
+
+// Multilingual Dictionary
+const translations = {
+  en: {
+    dashboard: "Home Dashboard", finder: "Hospital Finder", pharmacy: "Pharmacy Marketplace",
+    records: "Medical Records", discoveries: "Discovery Center", wiki: "Disease Wiki",
+    sos: "EMERGENCY SOS", speak: "Click to Speak (Multilingual)", welcome: "Welcome, Aarav"
+  },
+  hi: {
+    dashboard: "à¤®à¥à¤–à¥à¤¯ à¤¡à¥ˆà¤¶à¤¬à¥‹à¤°à¥à¤¡", finder: "à¤…à¤¸à¥à¤ªà¤¤à¤¾à¤² à¤–à¥‹à¤œà¥‡à¤‚", pharmacy: "à¤¦à¤µà¤¾ à¤¬à¤¾à¤œà¤¾à¤°",
+    records: "à¤šà¤¿à¤•à¤¿à¤¤à¥à¤¸à¤¾ à¤°à¤¿à¤•à¥‰à¤°à¥à¤¡", discoveries: "à¤¶à¥‹à¤§ à¤•à¥‡à¤‚à¤¦à¥à¤°", wiki: "à¤°à¥‹à¤— à¤µà¤¿à¤•à¥€",
+    sos: "à¤†à¤ªà¤¾à¤¤à¤•à¤¾à¤²à¥€à¤¨ à¤¸à¤¹à¤¾à¤¯à¤¤à¤¾", speak: "à¤¬à¥‹à¤²à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤¦à¤¬à¤¾à¤à¤‚ (à¤¬à¤¹à¥à¤­à¤¾à¤·à¥€)", welcome: "à¤¸à¥à¤µà¤¾à¤—à¤¤ à¤¹à¥ˆ, à¤†à¤°à¤µ"
+  },
+  te: {
+    dashboard: "à°¹à±‹à°®à± à°¡à°¾à°·à±â€Œà°¬à±‹à°°à±ë“œ", finder: "à°†à°¸à±à°ªà°¤à±à°°à°¿ à°¶à±‹à°§à°¨", pharmacy: "à°®à°‚à°¦à±à°² à°®à°¾à°°à±à°•à±†à°Ÿà±",
+    records: "à°µà±ˆà°¦à±à°¯ à°°à°¿à°•à°¾à°°à±à²¡à³à°²à±", discoveries: "à°†à°µà°¿à°·à±à°•à°°à°£ à°•à±‡à°‚à°¦à±à°°à°‚", wiki: "à°µà±à°¯à°¾à°§à°¿ à°µà°¿à°•à±€",
+    sos: "à°…à°¤à±à°¯à°µà°¸à°° SOS", speak: "à°®à°¾à°Ÿà±à°²à°¾à°¡à°Ÿà°¾à°¨à°¿à°•à°¿ à°¨à±Šà°•à±à°•à°‚à°¡à°¿", welcome: "à°¸à±à°µà°¾à°—à°¤à°‚, à°†à°°à°µà±"
+  },
+  ta: {
+    dashboard: "à®®à¯à®•à®ªà¯à®ªà¯ à®Ÿà®¾à®·à¯à®ªà¯‹à®°à¯à®Ÿà¯", finder: "à®®à®°à¯à®¤à¯à®¤à¯à®µà®®à®©à¯ˆ à®¤à¯‡à®Ÿà®²à¯", pharmacy: "à®®à®°à¯à®¨à¯à®¤à¯à®•à¯ à®•à®Ÿà¯ˆ",
+    records: "à®®à®°à¯à®¤à¯à®¤à¯à®µ à®ªà®¤à®¿à®µà¯à®•à®³à¯", discoveries: "à®•à®£à¯à®Ÿà¯à®ªà®¿à®Ÿà®¿à®ªà¯à®ªà¯ à®®à¯ˆà®¯à®®à¯", wiki: "à®¨à¯‹à®¯à¯ à®µà®¿à®•à¯à®•à®¿",
+    sos: "à®…à®µà®šà®° SOS", speak: "à®ªà¯‡à®š à®•à®¿à®³à®¿à®•à¯ à®šà¯†à®¯à¯à®¯à®µà¯à®®à¯", welcome: "à®µà®°à®µà¯‡à®±à¯à®•à®¿à®±à¯‹à®®à¯, à®†à®°à®µà¯"
+  },
+  kn: {
+    dashboard: "à²®à³à²–à²ªà³à²Ÿ à²¡à³à²¯à²¾à²¶à³â€Œà²¬à³‹à²°à³à²¡à³", finder: "à²†à²¸à³à²ªà²¤à³à²°à³† à²¹à³à²¡à³à²•à²¾à²Ÿ", pharmacy: "à²”à²·à²§ à²®à²¾à²°à³à²•à²Ÿà³à²Ÿà³†",
+    records: "à²µà³ˆà²¦à³à²¯à²•à³€à²¯ à²¦à²¾à²–à²²à³†à²—à²³à³", discoveries: "à²¸à²‚à²¶à³‹à²§à²¨à²¾ à²•à³‡à²‚à²¦à³à²°", wiki: "à²°à³‹à²— à²®à²¾à²¹à²¿à²¤à²¿",
+    sos: "à²¤à³à²°à³à²¤à³ SOS", speak: "à²®à²¾à²¤à²¨à²¾à²¡à²²à³ à²•à³à²²à²¿à²•à³ à²®à²¾à²¡à²¿", welcome: "à²¸à³à²µà²¾à²—à²¤, à²†à²°à²µà³"
+  }
+};
+
+// --- API COMMUNICATIONS WRAPPER (FALLS BACK TO IN-MEMORY STORAGE ON CONNECTION FAIL) ---
+async function apiFetch(url, options = {}) {
+  try {
+    const res = await fetch(url, options);
+    if (!res.ok) throw new Error("HTTP Error " + res.status);
+    return await res.json();
+  } catch (error) {
+    if (!state.isStandaloneMode) {
+      state.isStandaloneMode = true;
+      showToast("ðŸ”´ MediVerse Offline: Standard client running inside browser mode.", "info");
+      initializeLocalStorageDB();
+    }
+    return handleLocalFallback(url, options);
+  }
+}
+
+// Local Storage seed logic
+function initializeLocalStorageDB() {
+  const CURRENT_VERSION = '3.0';
+  if (localStorage.getItem('mv_db_version') !== CURRENT_VERSION) {
+    const loggedIn = localStorage.getItem('mv_logged_in');
+    const profileName = localStorage.getItem('mv_profile_name');
+    
+    localStorage.clear();
+    
+    if (loggedIn) localStorage.setItem('mv_logged_in', loggedIn);
+    if (profileName) localStorage.setItem('mv_profile_name', profileName);
+    localStorage.setItem('mv_db_version', CURRENT_VERSION);
+  }
+
+  if (!localStorage.getItem('mv_profile')) localStorage.setItem('mv_profile', JSON.stringify(MOCK_DB.profile));
+  if (!localStorage.getItem('mv_family')) localStorage.setItem('mv_family', JSON.stringify(MOCK_DB.familyMembers));
+  if (!localStorage.getItem('mv_hospitals')) localStorage.setItem('mv_hospitals', JSON.stringify(MOCK_DB.hospitals));
+  if (!localStorage.getItem('mv_doctors')) localStorage.setItem('mv_doctors', JSON.stringify(MOCK_DB.doctors));
+  if (!localStorage.getItem('mv_medicines')) localStorage.setItem('mv_medicines', JSON.stringify(MOCK_DB.medicines));
+  if (!localStorage.getItem('mv_appointments')) localStorage.setItem('mv_appointments', JSON.stringify(MOCK_DB.appointments));
+  if (!localStorage.getItem('mv_records')) localStorage.setItem('mv_records', JSON.stringify(MOCK_DB.medicalRecords));
+  if (!localStorage.getItem('mv_reminders')) localStorage.setItem('mv_reminders', JSON.stringify(MOCK_DB.reminders));
+  if (!localStorage.getItem('mv_bills')) localStorage.setItem('mv_bills', JSON.stringify(MOCK_DB.bills));
+}
+
+// Fallback logic representing routes inside browser
+function handleLocalFallback(url, options = {}) {
+  const cleanUrl = url.split('?')[0];
+  const method = options.method || 'GET';
+  
+  if (cleanUrl.endsWith('/api/profile')) {
+    if (method === 'POST') {
+      const data = JSON.parse(options.body);
+      const curr = JSON.parse(localStorage.getItem('mv_profile'));
+      const updated = { ...curr, ...data };
+      localStorage.setItem('mv_profile', JSON.stringify(updated));
+      return { success: true, profile: updated };
+    }
+    return JSON.parse(localStorage.getItem('mv_profile'));
+  }
+  
+  if (cleanUrl.endsWith('/api/family')) {
+    if (method === 'POST') {
+      const data = JSON.parse(options.body);
+      const list = JSON.parse(localStorage.getItem('mv_family'));
+      const member = { id: 'fam_' + Date.now(), ...data };
+      list.push(member);
+      localStorage.setItem('mv_family', JSON.stringify(list));
+      return { success: true, member };
+    }
+    return JSON.parse(localStorage.getItem('mv_family'));
+  }
+
+  if (cleanUrl.endsWith('/api/hospitals')) {
+    return JSON.parse(localStorage.getItem('mv_hospitals'));
+  }
+
+  if (cleanUrl.endsWith('/api/doctors')) {
+    return JSON.parse(localStorage.getItem('mv_doctors'));
+  }
+
+  if (cleanUrl.endsWith('/api/appointments')) {
+    if (method === 'POST') {
+      const data = JSON.parse(options.body);
+      const list = JSON.parse(localStorage.getItem('mv_appointments'));
+      const hosp = JSON.parse(localStorage.getItem('mv_hospitals')).find(h => h.id === data.hospitalId);
+      const doc = JSON.parse(localStorage.getItem('mv_doctors')).find(d => d.id === data.doctorId);
+      
+      const apt = {
+        id: 'apt_' + Math.floor(100 + Math.random()*900),
+        patientName: data.patientName,
+        hospitalName: hosp ? hosp.name : "Local Hospital",
+        doctorName: doc ? doc.name : "Local Practitioner",
+        specialization: doc ? doc.specialization : "General Practitioner",
+        date: data.date,
+        time: data.time,
+        status: 'Confirmed',
+        qrCode: `APT-${Math.floor(1000 + Math.random()*9000)}-VAL`,
+        fee: doc ? doc.consultationFee : 500
+      };
+      list.push(apt);
+      localStorage.setItem('mv_appointments', JSON.stringify(list));
+      return { success: true, appointment: apt };
+    }
+    return JSON.parse(localStorage.getItem('mv_appointments'));
+  }
+
+  if (cleanUrl.endsWith('/api/medicines')) {
+    const q = url.includes('?q=') ? decodeURIComponent(url.split('?q=')[1]).toLowerCase() : '';
+    const list = JSON.parse(localStorage.getItem('mv_medicines'));
+    return list.filter(m => m.name.toLowerCase().includes(q) || m.type.toLowerCase().includes(q) || m.composition.toLowerCase().includes(q));
+  }
+
+  if (cleanUrl.endsWith('/api/reminders')) {
+    if (method === 'POST') {
+      const data = JSON.parse(options.body);
+      const list = JSON.parse(localStorage.getItem('mv_reminders'));
+      const rem = {
+        id: 'rem_' + Date.now(),
+        medName: data.medName,
+        time: data.time,
+        status: 'Scheduled',
+        foodRelation: data.foodRelation || 'After Food',
+        lastUpdated: new Date().toISOString().split('T')[0]
+      };
+      list.push(rem);
+      localStorage.setItem('mv_reminders', JSON.stringify(list));
+      return { success: true, reminder: rem };
+    }
+    return JSON.parse(localStorage.getItem('mv_reminders'));
+  }
+
+  if (url.includes('/api/reminders/') && url.endsWith('/status')) {
+    const id = url.split('/api/reminders/')[1].split('/status')[0];
+    const data = JSON.parse(options.body);
+    const list = JSON.parse(localStorage.getItem('mv_reminders'));
+    const rem = list.find(r => r.id === id);
+    if (rem) {
+      rem.status = data.status;
+      rem.lastUpdated = new Date().toISOString().split('T')[0];
+    }
+    localStorage.setItem('mv_reminders', JSON.stringify(list));
+    return { success: true, reminder: rem };
+  }
+
+  if (cleanUrl.endsWith('/api/medical-records')) {
+    if (method === 'POST') {
+      const data = JSON.parse(options.body);
+      const list = JSON.parse(localStorage.getItem('mv_records'));
+      const rec = {
+        id: 'rec_' + Date.now(),
+        date: new Date().toISOString().split('T')[0],
+        category: data.category,
+        hospital: data.hospital || "Self Upload",
+        doctor: data.doctor || "General Practitioner",
+        summary: data.summary,
+        notes: data.notes || "",
+        fileName: data.fileName || "record.pdf",
+        size: "450 KB"
+      };
+      list.unshift(rec);
+      localStorage.setItem('mv_records', JSON.stringify(list));
+      return { success: true, record: rec };
+    }
+    return JSON.parse(localStorage.getItem('mv_records'));
+  }
+
+  if (cleanUrl.endsWith('/api/bills')) {
+    return JSON.parse(localStorage.getItem('mv_bills'));
+  }
+
+  if (url.includes('/api/bills/') && url.endsWith('/pay')) {
+    const id = url.split('/api/bills/')[1].split('/pay')[0];
+    const data = JSON.parse(options.body);
+    const list = JSON.parse(localStorage.getItem('mv_bills'));
+    const bill = list.find(b => b.id === id);
+    if (bill) {
+      bill.status = 'Paid';
+      bill.transactionId = 'TXN-' + Math.floor(100000 + Math.random()*900000);
+      bill.paidVia = data.paidVia || 'UPI';
+    }
+    localStorage.setItem('mv_bills', JSON.stringify(list));
+    return { success: true, bill };
+  }
+
+  if (cleanUrl.endsWith('/api/discoveries')) {
+    return MOCK_DB.discoveries;
+  }
+
+  if (cleanUrl.endsWith('/api/diseases')) {
+    return MOCK_DB.diseases;
+  }
+
+  if (cleanUrl.endsWith('/api/orders')) {
+    if (method === 'POST') {
+      const data = JSON.parse(options.body);
+      const list = JSON.parse(localStorage.getItem('mv_orders')) || [];
+      const order = {
+        id: 'ord_' + Math.floor(1000 + Math.random()*9000),
+        date: new Date().toISOString().split('T')[0],
+        items: data.items,
+        totalPrice: data.totalPrice,
+        paymentMethod: data.paymentMethod,
+        address: data.address,
+        status: 'Order Placed',
+        eta: '30 mins'
+      };
+      list.push(order);
+      localStorage.setItem('mv_orders', JSON.stringify(list));
+      
+      // Simulate dispatch status updates over intervals inside browser
+      setTimeout(() => {
+        order.status = 'Out for Delivery';
+        order.eta = '10 mins';
+        localStorage.setItem('mv_orders', JSON.stringify(list));
+        showToast("ðŸ“¦ Pharmacy Status: Order MV-PHARM-210 out for delivery!", "info");
+      }, 15000);
+
+      return { success: true, order };
+    }
+    return JSON.parse(localStorage.getItem('mv_orders')) || [];
+  }
+
+  if (cleanUrl.endsWith('/api/sos')) {
+    const data = JSON.parse(options.body);
+    const alert = {
+      id: 'sos_' + Date.now(),
+      patientName: "Aarav Sharma",
+      age: 68,
+      bloodGroup: "O +ve",
+      allergies: ["Penicillin", "Peanuts"],
+      coords: data.coords,
+      time: new Date().toLocaleTimeString(),
+      status: 'Dispatching Ambulance',
+      note: data.note
+    };
+    state.sosAlerts.push(alert);
+    return { success: true, sos: alert };
+  }
+
+  if (cleanUrl.endsWith('/api/sos-alerts')) {
+    return state.sosAlerts;
+  }
+
+  // Fallback chatbot matching inside the client
+  if (cleanUrl.endsWith('/api/ai/chat')) {
+    const data = JSON.parse(options.body);
+    const msg = data.message.toLowerCase();
+    let reply = "";
+    let actions = [];
+    const disclaimer = "\n\n*Disclaimer: Standalone Local AI Mode. Recommendations are informative. Consult clinical staff immediately in crisis.*";
+
+    if (msg.includes('emergency') || msg.includes('chest pain') || msg.includes('heart attack')) {
+      reply = "ðŸ”´ **EMERGENCY DETECTED!** Severe cardiac indicators detected. Please click the SOS button immediately to dispatch an ambulance.";
+      actions.push({ type: 'LAUNCH_SOS' });
+    } else if (msg.includes('fever') || msg.includes('headache') || msg.includes('cough')) {
+      reply = "Based on symptom telemetry, you may be experiencing a standard viral cold/influenza. Rest, monitor temperature, and seek physician guidance if symptoms persist.";
+      actions.push({ type: 'NAVIGATE', screen: 'hospitals' });
+    } else if (msg.includes('medicine') || msg.includes('buy') || msg.includes('order')) {
+      reply = "Opening Pharmacy catalog. I can locate Metformin or Telmisartan in our list.";
+      actions.push({ type: 'NAVIGATE', screen: 'pharmacy' });
+    } else if (msg.includes('bp') || msg.includes('sugar') || msg.includes('report')) {
+      reply = "Redirecting to medical vault. Your latest recorded vitals show Blood Pressure: **138/82 mmHg**.";
+      actions.push({ type: 'NAVIGATE', screen: 'records' });
+    } else if (msg.includes('hospitals') || msg.includes('nearby') || msg.includes('map')) {
+      reply = "Opening nearby hospital finder. Closest is Apollo Super Speciality (1.2 km, 5 mins).";
+      actions.push({ type: 'NAVIGATE', screen: 'hospitals' });
+    } else {
+      reply = `I registered your query "${data.message}". I recommend speaking to one of our clinical specialists (e.g. Dr. Sandeep Mehta, Cardiologist).`;
+    }
+
+    return { reply: reply + disclaimer, actions };
+  }
+}
+
+// --- INITIALIZATION ---
+document.addEventListener('DOMContentLoaded', () => {
+  const loggedIn = localStorage.getItem('mv_logged_in') === 'true';
+  const name = localStorage.getItem('mv_profile_name');
+  
+  if (loggedIn) {
+    const overlay = document.getElementById('login-overlay');
+    if (overlay) overlay.classList.add('hidden');
+    if (name) {
+      document.getElementById('user-name').innerText = name;
+      const welcomeHeading = document.getElementById('dash-welcome-text');
+      if (welcomeHeading) welcomeHeading.innerText = `Welcome back, ${name}`;
+    }
+  }
+  initApp();
+  lucide.createIcons();
+});
+
+async function initApp() {
+  initializeLocalStorageDB();
+  showToast('Connecting to MediVerse AI Server...', 'info');
+  
+  // Fetch initial collections using apiFetch wrapper
+  await Promise.all([
+    fetchProfile(),
+    fetchFamily(),
+    fetchHospitals(),
+    fetchDoctors(),
+    fetchMedicines(''),
+    fetchReminders(),
+    fetchRecords(),
+    fetchDiscoveries(),
+    fetchDiseases(),
+    fetchBills()
+  ]);
+
+  // Hydrate views
+  renderDashboardReminders();
+  renderDashboardDiscoveries();
+  renderMedicinesGrid();
+  renderRecordsList();
+  renderDiscoveriesGrid();
+  renderDiseasesList();
+  renderRemindersSchedule();
+  renderFamilyList();
+  renderBillsList();
+  
+  // Set up SSE Event Stream for live changes
+  setupSSE();
+
+  // Initialize Map
+  setupMap();
+}
+
+function setupSSE() {
+  if (state.isStandaloneMode) {
+    // If standalone mode, simulate server resource updates in-browser
+    setInterval(() => {
+      if (state.hospitals && state.hospitals.length > 0) {
+        const randomIndex = Math.floor(Math.random() * state.hospitals.length);
+        const hospital = state.hospitals[randomIndex];
+        const change = Math.floor(Math.random() * 3) - 1; // -1 to +1
+        hospital.resources.icuBeds.available = Math.max(0, Math.min(hospital.resources.icuBeds.total, hospital.resources.icuBeds.available + change));
+        
+        updateLiveResourceUI({
+          hospitalId: hospital.id,
+          resources: hospital.resources
+        });
+      }
+    }, 8000);
+    return;
+  }
+
+  state.sseSource = new EventSource('/api/stream');
+  
+  state.sseSource.onmessage = (event) => {
+    const payload = JSON.parse(event.data);
+    
+    switch (payload.type) {
+      case 'CONNECTED':
+        console.log("SSE Live Connection Active");
+        break;
+      
+      case 'RESOURCE_UPDATE':
+        const hIndex = state.hospitals.findIndex(h => h.id === payload.data.hospitalId);
+        if (hIndex !== -1) {
+          state.hospitals[hIndex].resources = payload.data.resources;
+          updateLiveResourceUI(payload.data);
+        }
+        break;
+      
+      case 'SOS_TRIGGERED':
+        showToast(`ðŸš¨ EMERGENCY BROADCAST: SOS received from ${payload.data.patientName}! Coordinates sent to emergency services.`, 'error');
+        addSOSAlertToAdmin(payload.data);
+        break;
+
+      case 'NEW_APPOINTMENT':
+        showToast(`ðŸ“… Appt Booked: ${payload.data.doctorName} for ${payload.data.date}`, 'success');
+        fetchAppointments();
+        break;
+
+      case 'ORDER_STATUS_CHANGE':
+        showToast(`ðŸ“¦ Order Status: ${payload.data.status} (ETA: ${payload.data.eta})`, 'info');
+        break;
+    }
+  };
+
+  state.sseSource.onerror = () => {
+    // If SSE fails, transition client to standalone simulation safely
+    console.log("SSE stream disconnected. Standalone simulation enabled.");
+  };
+}
+
+// --- API COMMUNICATIONS ---
+async function fetchProfile() {
+  state.profile = await apiFetch('/api/profile');
+  const storedName = localStorage.getItem('mv_profile_name');
+  if (storedName) {
+    state.profile.name = storedName;
+  }
+  document.getElementById('user-name').innerText = state.profile.name;
+}
+
+async function fetchFamily() {
+  state.family = await apiFetch('/api/family');
+  renderFamilyList();
+}
+
+async function fetchHospitals() {
+  state.hospitals = await apiFetch('/api/hospitals');
+}
+
+async function fetchDoctors() {
+  state.doctors = await apiFetch('/api/doctors');
+}
+
+async function fetchMedicines(query) {
+  state.medicines = await apiFetch(`/api/medicines?q=${query}`);
+}
+
+async function fetchReminders() {
+  state.reminders = await apiFetch('/api/reminders');
+}
+
+async function fetchRecords() {
+  state.records = await apiFetch('/api/medical-records');
+}
+
+async function fetchDiscoveries() {
+  state.discoveries = await apiFetch('/api/discoveries');
+}
+
+async function fetchDiseases() {
+  state.diseases = await apiFetch('/api/diseases');
+}
+
+async function fetchAppointments() {
+  state.appointments = await apiFetch('/api/appointments');
+  renderAppointmentsList();
+}
+
+async function fetchBills() {
+  state.bills = await apiFetch('/api/bills');
+}
+
+// --- SCREEN ROUTING ---
+function openScreen(screenId) {
+  document.querySelectorAll('.app-screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+  
+  const target = document.getElementById(screenId);
+  if (target) {
+    target.classList.add('active');
+    state.activeScreen = screenId;
+  }
+
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.classList.remove('active');
+  });
+  
+  if (screenId === 'dashboard-screen') document.getElementById('nav-dashboard').classList.add('active');
+  else if (screenId === 'hospitals-screen' || screenId === 'hospital-details-screen') {
+    document.getElementById('nav-hospitals').classList.add('active');
+    setTimeout(() => { if (state.map) state.map.invalidateSize(); }, 200);
+  }
+  else if (screenId === 'pharmacy-screen') document.getElementById('nav-pharmacy').classList.add('active');
+  else if (screenId === 'records-screen') document.getElementById('nav-records').classList.add('active');
+  else if (screenId === 'discoveries-screen') document.getElementById('nav-discoveries').classList.add('active');
+  else if (screenId === 'diseases-screen') document.getElementById('nav-diseases').classList.add('active');
+  else if (screenId === 'payments-screen') {
+    document.getElementById('nav-payments').classList.add('active');
+    renderBillsList();
+  }
+  else if (screenId === 'admin-screen') {
+    document.getElementById('nav-admin').classList.add('active');
+    renderAdminPanel();
+  }
+
+  document.querySelector('.content-area').scrollTop = 0;
+}
+
+// --- MAP MODULE (LEAFLET.JS) ---
+function setupMap() {
+  if (state.map) return;
+
+  try {
+    if (typeof L === 'undefined') {
+      throw new Error("Leaflet library L is not loaded");
+    }
+    
+    state.map = L.map('map', { zoomControl: false }).setView(state.userLocation, 14);
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      subdomains: 'abcd',
+      maxZoom: 20
+    }).addTo(state.map);
+
+    const userIcon = L.divIcon({
+      className: 'user-map-pin',
+      html: `<div class="pulse-marker" style="width:12px; height:12px; border-radius:50%; background:#06b6d4; border:2px fill white; box-shadow:0 0 10px #06b6d4;"></div>`,
+      iconSize: [24, 24]
+    });
+    const userMarker = L.marker(state.userLocation, { icon: userIcon }).addTo(state.map)
+      .bindPopup('<b>Your Location</b><br>Bellandur, Bengaluru')
+      .openPopup();
+
+    renderHospitalMarkers();
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(position => {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+        state.userLocation = [lat, lng];
+        if (state.map) {
+          state.map.setView(state.userLocation, 14);
+          userMarker.setLatLng(state.userLocation);
+          userMarker.setPopupContent('<b>Your Real Location</b>').openPopup();
+        }
+      }, err => {
+        console.warn("Geolocation permission denied or not supported on this origin context. Bypassing.");
+      });
+    }
+  } catch (error) {
+    console.error("Leaflet map initialization bypassed due to connection or loading error:", error);
+    const mapEl = document.getElementById('map');
+    if (mapEl) {
+      mapEl.innerHTML = `
+        <div class="clinical-radar-map" style="position: relative; width: 100%; height: 100%; background: radial-gradient(circle, #081121 0%, #02060d 100%); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-glass); display: flex; align-items: center; justify-content: center;">
+          <div class="radar-circle" style="position: absolute; width: 80%; height: 80%; border: 1px dashed rgba(6, 182, 212, 0.15); border-radius: 50%;"></div>
+          <div class="radar-circle" style="position: absolute; width: 50%; height: 50%; border: 1px dashed rgba(6, 182, 212, 0.15); border-radius: 50%;"></div>
+          <div class="radar-circle" style="position: absolute; width: 20%; height: 20%; border: 1px dashed rgba(6, 182, 212, 0.15); border-radius: 50%;"></div>
+          
+          <div class="radar-sweep" style="position: absolute; width: 100%; height: 100%; background: conic-gradient(from 0deg at 50% 50%, rgba(6, 182, 212, 0.15) 0deg, transparent 90deg); border-radius: 50%; animation: radar-sweep-anim 8s linear infinite;"></div>
+
+          <div class="radar-user-pin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; z-index: 10;">
+            <div class="pulse-marker" style="width: 14px; height: 14px; border-radius: 50%; background: #06b6d4; border: 2px solid white; box-shadow: 0 0 15px #06b6d4;"></div>
+            <span style="font-size: 0.65rem; color: white; font-weight: bold; background: rgba(0,0,0,0.8); padding: 2px 6px; border-radius: 4px; margin-top: 4px; white-space: nowrap; border: 1px solid rgba(255,255,255,0.1);">You (Bellandur)</span>
+          </div>
+
+          <div class="radar-pin" onclick="showHospitalDetails('hosp_1')" style="position: absolute; left: 65%; top: 35%; cursor: pointer; display: flex; flex-direction: column; align-items: center; z-index: 9;" title="Apollo Hospital (1.2 km)">
+            <div class="pulse-marker" style="width: 12px; height: 12px; border-radius: 50%; background: #10b981; border: 2px solid white; box-shadow: 0 0 10px #10b981; animation: pulse-green 2s infinite;"></div>
+            <span style="font-size: 0.65rem; color: #10b981; font-weight: bold; background: rgba(0,0,0,0.8); padding: 2px 6px; border-radius: 4px; margin-top: 4px; white-space: nowrap; border: 1px solid rgba(255,255,255,0.1);">Apollo (1.2km)</span>
+          </div>
+
+          <div class="radar-pin" onclick="showHospitalDetails('hosp_2')" style="position: absolute; left: 30%; top: 40%; cursor: pointer; display: flex; flex-direction: column; align-items: center; z-index: 9;" title="Metro Gov College (2.8 km)">
+            <div class="pulse-marker" style="width: 12px; height: 12px; border-radius: 50%; background: #f59e0b; border: 2px solid white; box-shadow: 0 0 10px #f59e0b; animation: pulse-yellow 2s infinite;"></div>
+            <span style="font-size: 0.65rem; color: #f59e0b; font-weight: bold; background: rgba(0,0,0,0.8); padding: 2px 6px; border-radius: 4px; margin-top: 4px; white-space: nowrap; border: 1px solid rgba(255,255,255,0.1);">Metro Gov (2.8km)</span>
+          </div>
+
+          <div class="radar-pin" onclick="showHospitalDetails('hosp_3')" style="position: absolute; left: 60%; top: 70%; cursor: pointer; display: flex; flex-direction: column; align-items: center; z-index: 9;" title="Fortis Heart Institute (3.5 km)">
+            <div class="pulse-marker" style="width: 12px; height: 12px; border-radius: 50%; background: #ef4444; border: 2px solid white; box-shadow: 0 0 10px #ef4444; animation: pulse-red 2s infinite;"></div>
+            <span style="font-size: 0.65rem; color: #ef4444; font-weight: bold; background: rgba(0,0,0,0.8); padding: 2px 6px; border-radius: 4px; margin-top: 4px; white-space: nowrap; border: 1px solid rgba(255,255,255,0.1);">Fortis (3.5km)</span>
+          </div>
+
+          <div style="position: absolute; bottom: 8px; left: 8px; font-size: 0.6rem; color: rgba(255,255,255,0.3);">
+            âš ï¸ Offline Radar Scanner Fallback
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  renderHospitalsList();
+}
+
+function renderHospitalMarkers() {
+  if (typeof L === 'undefined' || !state.map) return;
+  
+  state.hospitals.forEach(h => {
+    const avail = h.resources.icuBeds.available;
+    const markerColor = avail > 8 ? '#10b981' : (avail > 2 ? '#f59e0b' : '#ef4444');
+    
+    const hospIcon = L.divIcon({
+      className: 'hosp-map-pin',
+      html: `<div class="pin-ring" style="width:14px; height:14px; border-radius:50%; background-color: ${markerColor}; border:2px solid white; box-shadow: 0 0 10px ${markerColor}"></div>`,
+      iconSize: [18, 18]
+    });
+
+    const marker = L.marker(h.coords, { icon: hospIcon }).addTo(state.map)
+      .bindPopup(`<b>${h.name}</b><br>Beds Avail: ${avail}<br><button class="btn-sm" style="margin-top:5px; background:var(--primary); color:white; border:none; border-radius:4px; padding:2px 8px; cursor:pointer;" onclick="showHospitalDetails('${h.id}')">View Details</button>`);
+    
+    state.markers[h.id] = marker;
+  });
+}
+
+function renderHospitalsList() {
+  const container = document.getElementById('hospitals-list-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  state.hospitals.forEach(h => {
+    const card = document.createElement('div');
+    card.className = 'hospital-card glass';
+    card.id = `hosp-card-${h.id}`;
+    
+    card.innerHTML = `
+      <div class="card-header">
+        <h4>${h.name}</h4>
+        <span class="badge ${h.type === 'Private' ? 'badge-info' : 'badge-success'}">${h.type}</span>
+      </div>
+      <div class="hospital-meta">
+        <span>â­ ${h.rating}</span>
+        <span>ðŸš— ${h.distance} (${h.duration})</span>
+      </div>
+      <div class="card-actions-row" style="margin-top: 10px; display: flex; gap: 8px;">
+        <button class="btn-primary" style="flex: 1.5; justify-content: center;" onclick="showHospitalDetails('${h.id}')"><i data-lucide="eye"></i> View details</button>
+        <button class="btn-secondary" style="flex: 1; justify-content: center;" onclick="zoomToHospital('${h.id}')"><i data-lucide="navigation"></i> Go</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+  lucide.createIcons();
+}
+
+function getResourceColorClass(avail, total) {
+  const pct = (avail / total) * 100;
+  if (pct > 30) return 'status-green';
+  if (pct > 10) return 'status-yellow';
+  return 'status-red';
+}
+
+function zoomToHospital(id) {
+  const hospital = state.hospitals.find(h => h.id === id);
+  if (hospital && state.map) {
+    state.map.setView(hospital.coords, 16);
+    if (state.markers[id]) state.markers[id].openPopup();
+    
+    if (typeof L !== 'undefined') {
+      const navLine = L.polyline([state.userLocation, hospital.coords], {
+        color: '#06b6d4',
+        weight: 4,
+        opacity: 0.8,
+        dashArray: '8, 8'
+      }).addTo(state.map);
+
+      state.map.fitBounds(navLine.getBounds(), { padding: [30, 30] });
+    }
+    showToast(`Displaying route to ${hospital.name}. Estimated travel time: ${hospital.duration}.`, 'info');
+  }
+}
+
+function updateLiveResourceUI(data) {
+  const label = document.getElementById(`icu-beds-${data.hospitalId}`);
+  if (label && data.resources) {
+    label.innerText = `${data.resources.icuBeds.available}/${data.resources.icuBeds.total}`;
+    
+    // Add visual flash animation
+    label.parentElement.style.animation = 'fadeIn 0.5s ease';
+    setTimeout(() => { label.parentElement.style.animation = ''; }, 600);
+  }
+}
+
+// --- HOSPITAL DETAILS SCREEN ---
+function showHospitalDetails(id) {
+  const hospital = state.hospitals.find(h => h.id === id);
+  if (!hospital) return;
+  state.selectedHospital = hospital;
+  
+  // Fill details screen data
+  document.getElementById('detail-hosp-name').innerText = hospital.name;
+  
+  // Populate meta
+  document.getElementById('detail-hosp-meta').innerHTML = `
+    <span>ðŸ¥ Type: <strong>${hospital.type}</strong></span> | 
+    <span>â­ Rating: <strong>${hospital.rating}</strong></span> | 
+    <span>ðŸš— Distance: <strong>${hospital.distance} (${hospital.duration})</strong></span> | 
+    <span>ðŸ“ž Phone: <strong>${hospital.phone}</strong></span>
+  `;
+  
+  // Overview
+  document.getElementById('detail-hosp-overview').innerText = hospital.overview;
+  
+  // Staff data
+  const staffCounts = {
+    hosp_1: { doctors: 48, nurses: 120, technicians: 35, support: 60 },
+    hosp_2: { doctors: 110, nurses: 320, technicians: 85, support: 150 },
+    hosp_3: { doctors: 32, nurses: 75, technicians: 20, support: 40 }
+  };
+  const staff = staffCounts[id] || { doctors: 25, nurses: 60, technicians: 15, support: 30 };
+  
+  document.getElementById('detail-hosp-staff').innerHTML = `
+    <li>ðŸ‘¨â€âš•ï¸ Doctors Active: <strong>${staff.doctors}</strong></li>
+    <li>ðŸ‘©â€âš•ï¸ Nurses on Duty: <strong>${staff.nurses}</strong></li>
+    <li>ðŸ”¬ Lab Technicians: <strong>${staff.technicians}</strong></li>
+    <li>ðŸ¤ Administrative & Support: <strong>${staff.support}</strong></li>
+  `;
+  
+  // Facilities
+  document.getElementById('detail-hosp-facilities').innerHTML = hospital.facilities.map(f => `
+    <li>âœ”ï¸ ${f}</li>
+  `).join('');
+  
+  // Live Resources
+  const icu = hospital.resources.icuBeds;
+  const vent = hospital.resources.ventilatorBeds;
+  const gen = hospital.resources.generalBeds;
+  const priv = hospital.resources.privateRooms;
+  
+  document.getElementById('detail-hosp-resources').innerHTML = `
+    <div class="resource-pill">
+      <span>ICU Beds:</span>
+      <strong id="icu-beds-${hospital.id}">${icu.available}/${icu.total}</strong>
+      <span class="resource-status ${getResourceColorClass(icu.available, icu.total)}"></span>
+    </div>
+    <div class="resource-pill">
+      <span>General Beds:</span>
+      <strong>${gen.available}/${gen.total}</strong>
+      <span class="resource-status ${getResourceColorClass(gen.available, gen.total)}"></span>
+    </div>
+    <div class="resource-pill">
+      <span>Ventilators:</span>
+      <strong>${vent.available}/${vent.total}</strong>
+      <span class="resource-status ${getResourceColorClass(vent.available, vent.total)}"></span>
+    </div>
+    <div class="resource-pill">
+      <span>Private Rooms:</span>
+      <strong>${priv.available}/${priv.total}</strong>
+      <span class="resource-status ${getResourceColorClass(priv.available, priv.total)}"></span>
+    </div>
+    <div class="resource-pill">
+      <span>Oxygen Cylinders:</span>
+      <strong>${hospital.resources.oxygenCylinders} cylinders</strong>
+    </div>
+    <div class="resource-pill">
+      <span>MRI scan slots:</span>
+      <strong>${hospital.resources.mriSlots} slots</strong>
+    </div>
+  `;
+  
+  // Load Doctors working at this hospital at the bottom
+  const docs = state.doctors.filter(d => d.hospitalId === id);
+  const docsListContainer = document.getElementById('detail-hosp-docs-list');
+  docsListContainer.innerHTML = '';
+  
+  if (docs.length === 0) {
+    docsListContainer.innerHTML = `<p style="text-align:center; font-size:0.85rem; padding: 20px;">No doctors available currently.</p>`;
+  } else {
+    docs.forEach(doc => {
+      const docCard = document.createElement('div');
+      docCard.className = 'glass';
+      docCard.style = 'padding: 14px; display: flex; gap: 12px; align-items: center; border-radius: 12px; margin-bottom: 8px;';
+      docCard.innerHTML = `
+        <img class="avatar-img" style="width: 48px; height: 48px;" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=100&h=100&q=80">
+        <div style="flex: 1;">
+          <h5 style="font-size: 0.95rem;">${doc.name}</h5>
+          <span class="badge badge-outline" style="font-size: 0.65rem;">${doc.specialization}</span>
+          <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">Exp: ${doc.experience} | Rating: â­ ${doc.rating}</p>
+          <p style="font-size: 0.72rem; font-weight: 700; color: var(--primary);">Fee: â‚¹${doc.consultationFee}</p>
+        </div>
+        <div>
+          ${doc.availability === 'Available Today' ? 
+            `<button class="btn-primary btn-sm" onclick="launchBookingFlow('${doc.id}')">Book Slot</button>` :
+            `<span class="badge badge-error" style="font-size: 0.65rem;">On Leave</span>`
+          }
+        </div>
+      `;
+      docsListContainer.appendChild(docCard);
+    });
+  }
+  
+  openScreen('hospital-details-screen');
+  lucide.createIcons();
+}
+
+// Backup helper mapping voice or other calls
+function showDoctorDirectory(hospitalId) {
+  showHospitalDetails(hospitalId);
+}
+
+function launchBookingFlow(docId) {
+  state.selectedDoctor = state.doctors.find(d => d.id === docId);
+  openScreen('doctor-booking-screen');
+  
+  const summaryCard = document.getElementById('booking-doctor-card');
+  summaryCard.innerHTML = `
+    <img class="doc-avatar-large" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=150&h=150&q=80">
+    <div>
+      <h3>${state.selectedDoctor.name}</h3>
+      <span class="badge badge-info">${state.selectedDoctor.specialization}</span>
+      <p style="margin-top: 8px; font-size: 0.82rem; color: var(--text-muted);">${state.selectedDoctor.biography}</p>
+      <div style="font-size: 0.78rem; margin-top: 10px; display: flex; flex-direction: column; gap: 4px;">
+        <p>ðŸŽ“ Education: <strong>${state.selectedDoctor.education}</strong></p>
+        <p>ðŸ† Awards: <strong>${state.selectedDoctor.awards}</strong></p>
+        <p>ðŸ—£ï¸ Languages: <strong>${state.selectedDoctor.languages.join(', ')}</strong></p>
+      </div>
+    </div>
+  `;
+  
+  document.getElementById('booking-fee').innerText = `â‚¹${state.selectedDoctor.consultationFee}`;
+  hydrateTimeSlots();
+}
+
+function hydrateTimeSlots() {
+  const morningContainer = document.getElementById('slots-morning');
+  const afternoonContainer = document.getElementById('slots-afternoon');
+  const eveningContainer = document.getElementById('slots-evening');
+
+  morningContainer.innerHTML = '';
+  afternoonContainer.innerHTML = '';
+  eveningContainer.innerHTML = '';
+
+  const morningTimes = ['09:00 AM', '09:30 AM', '10:15 AM', '11:00 AM', '11:30 AM'];
+  const afternoonTimes = ['12:15 PM', '01:00 PM', '02:30 PM', '03:15 PM', '04:00 PM'];
+  const eveningTimes = ['05:00 PM', '05:45 PM', '06:30 PM', '07:15 PM', '08:00 PM'];
+
+  const renderTimeBtns = (times, container) => {
+    times.forEach(t => {
+      const btn = document.createElement('button');
+      btn.className = 'time-slot-btn';
+      btn.innerText = t;
+      if (Math.random() < 0.25) {
+        btn.disabled = true;
+        btn.title = "Booked";
+      } else {
+        btn.onclick = () => {
+          document.querySelectorAll('.time-slot-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.bookingTime = t;
+        };
+      }
+      container.appendChild(btn);
+    });
+  };
+
+  renderTimeBtns(morningTimes, morningContainer);
+  renderTimeBtns(afternoonTimes, afternoonContainer);
+  renderTimeBtns(eveningTimes, eveningContainer);
+}
+
+function selectBookingDate(day) {
+  state.bookingDate = day;
+  document.querySelectorAll('.date-option').forEach(opt => opt.classList.remove('active'));
+  
+  if (day === 'Today') document.getElementById('date-today').classList.add('active');
+  else if (day === 'Tomorrow') document.getElementById('date-tomorrow').classList.add('active');
+  else document.getElementById('date-dayafter').classList.add('active');
+
+  hydrateTimeSlots();
+}
+
+async function proceedToBookingPayment() {
+  if (!state.bookingTime) {
+    showToast('Please select a time slot first!', 'error');
+    return;
+  }
+
+  showToast('Processing checkout with Star Health Insurance / UPI API...', 'info');
+
+  setTimeout(async () => {
+    const res = await apiFetch('/api/appointments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        hospitalId: state.selectedHospital.id,
+        doctorId: state.selectedDoctor.id,
+        date: state.bookingDate === 'Today' ? '2026-07-07' : (state.bookingDate === 'Tomorrow' ? '2026-07-08' : '2026-07-09'),
+        time: state.bookingTime,
+        patientName: state.profile.name
+      })
+    });
+    
+    if (res.success) {
+      showToast('Appointment Confirmed! SMS and Calendar Reminder generated.', 'success');
+      await fetchAppointments();
+      openScreen('appointments-screen');
+    }
+  }, 1200);
+}
+
+function renderAppointmentsList() {
+  const container = document.getElementById('my-appointments-list');
+  if (!container) return;
+  container.innerHTML = '';
+
+  if (state.appointments.length === 0) {
+    container.innerHTML = `<div class="glass" style="padding:20px; text-align:center;">No upcoming appointments</div>`;
+    return;
+  }
+
+  state.appointments.forEach(apt => {
+    const card = document.createElement('div');
+    card.className = 'appointment-ticket glass';
+    card.innerHTML = `
+      <div class="ticket-main">
+        <div class="qr-code-box">
+          <svg style="width:100%;height:100%" viewBox="0 0 100 100">
+            <rect width="100" height="100" fill="white"/>
+            <rect x="10" y="10" width="20" height="20" fill="black"/>
+            <rect x="15" y="15" width="10" height="10" fill="white"/>
+            <rect x="70" y="10" width="20" height="20" fill="black"/>
+            <rect x="75" y="15" width="10" height="10" fill="white"/>
+            <rect x="10" y="70" width="20" height="20" fill="black"/>
+            <rect x="15" y="75" width="10" height="10" fill="white"/>
+            <rect x="40" y="40" width="20" height="20" fill="black"/>
+            <rect x="42" y="12" width="6" height="10" fill="black"/>
+            <rect x="12" y="42" width="10" height="6" fill="black"/>
+          </svg>
+        </div>
+        <div class="ticket-details">
+          <h4>${apt.doctorName}</h4>
+          <span class="badge badge-success">${apt.specialization}</span>
+          <div class="ticket-meta" style="margin-top: 8px;">
+            <span>ðŸ¢ Hospital: <strong>${apt.hospitalName}</strong></span>
+            <span>ðŸ“… Scheduled Date: <strong>${apt.date}</strong></span>
+            <span>â° Time Slot: <strong>${apt.time}</strong></span>
+            <span>ðŸ’³ Payment: <strong>Verified (Cashless Insurance)</strong></span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="badge badge-success" style="font-size:0.85rem; padding: 6px 12px;">ID: ${apt.id}</span>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// --- PHARMACY MARKETPLACE ---
+function renderMedicinesGrid() {
+  const container = document.getElementById('medicines-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  state.medicines.forEach(med => {
+    const card = document.createElement('div');
+    card.className = 'medicine-card glass';
+    card.innerHTML = `
+      <div>
+        <div class="card-header">
+          <h4>${med.name}</h4>
+          <span class="badge badge-success">${med.type}</span>
+        </div>
+        <p style="font-size:0.75rem; color:var(--text-muted);">${med.composition}</p>
+        <div class="generic-alt-badge">
+          ðŸ§¬ Generic Substitute: <strong>${med.genericAlternative}</strong>
+        </div>
+        <p style="font-size:0.75rem; margin-top:10px; line-height: 1.3;">Uses: ${med.uses}</p>
+      </div>
+      <div>
+        <div class="price-row">
+          <div>
+            <strong>â‚¹${med.price}</strong>
+            <span class="discount-lbl">(${med.discount}% OFF)</span>
+          </div>
+          <button class="btn-primary btn-sm" onclick="addToCart('${med.id}')">Add to Cart</button>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function searchMedicines(val) {
+  fetchMedicines(val).then(() => renderMedicinesGrid());
+}
+
+function addToCart(id) {
+  const med = state.medicines.find(m => m.id === id);
+  if (med) {
+    state.cart.push(med);
+    document.getElementById('cart-count-lbl').innerText = state.cart.length;
+    showToast(`${med.name} added to cart`, 'success');
+  }
+}
+
+function openCartModal() {
+  document.getElementById('cart-modal').classList.remove('hidden');
+  renderCartItems();
+}
+
+function closeCartModal() {
+  document.getElementById('cart-modal').classList.add('hidden');
+}
+
+function renderCartItems() {
+  const container = document.getElementById('cart-items-container');
+  container.innerHTML = '';
+
+  if (state.cart.length === 0) {
+    container.innerHTML = `<p style="text-align:center; padding: 20px;">Cart is empty</p>`;
+    document.getElementById('cart-total-price').innerText = 'â‚¹0.00';
+    return;
+  }
+
+  let total = 0;
+  state.cart.forEach((med, idx) => {
+    const discountedPrice = med.price * (1 - med.discount/100);
+    total += discountedPrice;
+    
+    const row = document.createElement('div');
+    row.style = 'display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border-glass);';
+    row.innerHTML = `
+      <div>
+        <strong>${med.name}</strong>
+        <p style="font-size:0.75rem; color:var(--text-muted);">${med.genericAlternative}</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <strong>â‚¹${discountedPrice.toFixed(2)}</strong>
+        <button class="icon-btn" style="width:28px; height:28px;" onclick="removeFromCart(${idx})"><i data-lucide="trash" style="width:14px;height:14px;"></i></button>
+      </div>
+    `;
+    container.appendChild(row);
+  });
+  
+  document.getElementById('cart-total-price').innerText = `â‚¹${total.toFixed(2)}`;
+  lucide.createIcons();
+}
+
+function removeFromCart(index) {
+  state.cart.splice(index, 1);
+  document.getElementById('cart-count-lbl').innerText = state.cart.length;
+  renderCartItems();
+}
+
+async function checkoutPharmacyCart() {
+  if (state.cart.length === 0) return;
+
+  const total = parseFloat(document.getElementById('cart-total-price').innerText.replace('â‚¹', ''));
+  showToast('Connecting payment channel...', 'info');
+
+  const res = await apiFetch('/api/orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      items: state.cart.map(m => m.name),
+      totalPrice: total,
+      paymentMethod: 'Star Health Cashless Co-pay',
+      address: state.profile.address
+    })
+  });
+  
+  if (res.success) {
+    showToast('Order placed successfully! Delivery tracking is active.', 'success');
+    state.cart = [];
+    document.getElementById('cart-count-lbl').innerText = 0;
+    closeCartModal();
+  }
+}
+
+// --- PRESCRIPTION SCANNER (OCR ENGINE FALLBACK) ---
+function uploadPrescriptionSimulate(input) {
+  if (input.files && input.files[0]) {
+    showToast('Reading document OCR telemetry...', 'info');
+    
+    setTimeout(async () => {
+      const mockMedicinesFound = [
+        { medName: "Telmisartan 40mg", time: "Morning (08:30 AM)", foodRelation: "After Food" },
+        { medName: "Metformin 500mg", time: "Afternoon (01:30 PM)", foodRelation: "With Food" }
+      ];
+
+      for (const m of mockMedicinesFound) {
+        await apiFetch('/api/reminders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(m)
+        });
+      }
+
+      showToast('Prescription recognized! Reminders added to your pill planner.', 'success');
+      await fetchReminders();
+      renderDashboardReminders();
+      renderRemindersSchedule();
+    }, 2000);
+  }
+}
+
+// --- SECURE HEALTH RECORDS LOCKER ---
+function renderRecordsList() {
+  const container = document.getElementById('records-list-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  state.records.forEach(rec => {
+    const card = document.createElement('div');
+    card.className = 'record-card glass';
+    
+    const tabletsHtml = rec.tablets ? `
+      <table style="width:100%; border-collapse:collapse; margin-top:8px; font-size:0.8rem; text-align:left;">
+        <thead>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.1); color:var(--text-muted);">
+            <th style="padding:4px;">Tablet Name</th>
+            <th style="padding:4px;">Timing / Dosage</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rec.tablets.map(tab => `
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+              <td style="padding:6px 4px; font-weight:600; color:var(--text-primary);">${tab.name}</td>
+              <td style="padding:6px 4px; color:var(--text-muted);">${tab.timing}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    ` : `<p style="font-size:0.8rem; margin-top:6px; color:var(--text-muted);">Details: ${rec.summary}</p>`;
+    
+    card.innerHTML = `
+      <div class="record-info" style="width:100%;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="badge badge-success" style="font-size:0.7rem;"><i data-lucide="hospital" style="width:12px;height:12px;display:inline-block;vertical-align:middle;margin-right:4px;"></i> EHR Uploaded by ${rec.hospital}</span>
+          <span class="badge badge-outline" style="font-size:0.7rem;">${rec.date}</span>
+        </div>
+        <h4 style="margin-top:10px; font-size:1.1rem; color:var(--primary);">Diagnosis: ${rec.diseaseName || 'General Wellness Check'}</h4>
+        <p style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Consulting Doctor: <strong>${rec.doctor}</strong></p>
+        
+        ${tabletsHtml}
+        
+        <p style="font-size:0.75rem; font-style:italic; color:var(--secondary); margin-top:10px;">ðŸ” Decrypted locally: ${rec.notes}</p>
+        <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+          <a class="btn-secondary btn-sm" href="#" onclick="alert('Downloading decrypted clinical prescription PDF...')">
+            <i data-lucide="download"></i> ${rec.fileName}
+          </a>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+  lucide.createIcons();
+}
+
+function filterRecords(val) {
+  const filter = val.toLowerCase();
+  const filtered = state.records.filter(r => 
+    r.category.toLowerCase().includes(filter) ||
+    (r.diseaseName && r.diseaseName.toLowerCase().includes(filter)) ||
+    r.doctor.toLowerCase().includes(filter) ||
+    r.hospital.toLowerCase().includes(filter)
+  );
+
+  const container = document.getElementById('records-list-container');
+  container.innerHTML = '';
+  filtered.forEach(rec => {
+    const card = document.createElement('div');
+    card.className = 'record-card glass';
+    
+    const tabletsHtml = rec.tablets ? `
+      <table style="width:100%; border-collapse:collapse; margin-top:8px; font-size:0.8rem; text-align:left;">
+        <thead>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.1); color:var(--text-muted);">
+            <th style="padding:4px;">Tablet Name</th>
+            <th style="padding:4px;">Timing / Dosage</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rec.tablets.map(tab => `
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+              <td style="padding:6px 4px; font-weight:600; color:var(--text-primary);">${tab.name}</td>
+              <td style="padding:6px 4px; color:var(--text-muted);">${tab.timing}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    ` : `<p style="font-size:0.8rem; margin-top:6px; color:var(--text-muted);">Details: ${rec.summary}</p>`;
+    
+    card.innerHTML = `
+      <div class="record-info" style="width:100%;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="badge badge-success" style="font-size:0.7rem;"><i data-lucide="hospital" style="width:12px;height:12px;display:inline-block;vertical-align:middle;margin-right:4px;"></i> EHR Uploaded by ${rec.hospital}</span>
+          <span class="badge badge-outline" style="font-size:0.7rem;">${rec.date}</span>
+        </div>
+        <h4 style="margin-top:10px; font-size:1.1rem; color:var(--primary);">Diagnosis: ${rec.diseaseName || 'General Wellness Check'}</h4>
+        <p style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Consulting Doctor: <strong>${rec.doctor}</strong></p>
+        
+        ${tabletsHtml}
+        
+        <p style="font-size:0.75rem; font-style:italic; color:var(--secondary); margin-top:10px;">ðŸ” Decrypted: ${rec.notes}</p>
+        <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+          <a class="btn-secondary btn-sm" href="#">
+            <i data-lucide="download"></i> ${rec.fileName}
+          </a>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+  lucide.createIcons();
+}
+
+function openRecordUploadModal() {
+  document.getElementById('record-modal').classList.remove('hidden');
+}
+
+function closeRecordUploadModal() {
+  document.getElementById('record-modal').classList.add('hidden');
+}
+
+async function submitMedicalRecord() {
+  const category = document.getElementById('rec-upload-category').value;
+  const hospital = document.getElementById('rec-upload-hospital').value;
+  const doctor = document.getElementById('rec-upload-doctor').value;
+  const summary = document.getElementById('rec-upload-summary').value;
+  const fileInput = document.getElementById('rec-upload-file');
+
+  if (!summary) {
+    showToast('Please provide findings summary', 'error');
+    return;
+  }
+
+  showToast('Encrypting file locally using AES-256 before upload...', 'info');
+
+  const res = await apiFetch('/api/medical-records', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      category,
+      hospital,
+      doctor,
+      summary,
+      notes: "Verified signature matching government health gateway.",
+      fileName: fileInput.files[0] ? fileInput.files[0].name : "lab_report.pdf"
+    })
+  });
+  
+  if (res.success) {
+    showToast('Record encrypted and stored.', 'success');
+    closeRecordUploadModal();
+    await fetchRecords();
+    renderRecordsList();
+  }
+}
+
+// --- MEDICINE DISCOVERIES & DISEASES WIKI ---
+function renderDiscoveriesGrid() {
+  const container = document.getElementById('discoveries-list-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  state.discoveries.forEach(disc => {
+    const card = document.createElement('div');
+    card.className = 'discovery-card glass';
+    card.innerHTML = `
+      <div>
+        <div class="card-header">
+          <h4 style="color:var(--primary); font-size:1.15rem;">${disc.name}</h4>
+          <span class="badge badge-accent">${disc.trialStatus}</span>
+        </div>
+        <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:10px;">Targets: <strong>${disc.disease}</strong></p>
+        <p style="font-size:0.8rem; line-height: 1.4;">Method: ${disc.howItWorks}</p>
+        <p style="font-size:0.75rem; color:var(--text-muted); margin-top:8px;">ðŸ”¬ Discoverer: <strong>${disc.leadScientist}</strong></p>
+      </div>
+      <div style="margin-top:16px; padding-top:10px; border-top:1px solid var(--border-glass); display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:0.8rem; font-weight:700; color:var(--success);">${disc.approvalStatus}</span>
+        <button class="btn-primary btn-sm" onclick="showTabletDetails('${disc.id}')"><i data-lucide="eye" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"></i> View Details</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+  lucide.createIcons();
+}
+
+function showTabletDetails(id) {
+  const disc = state.discoveries.find(d => d.id === id);
+  if (!disc) return;
+  
+  document.getElementById('tab-modal-name').innerText = `${disc.name} - Tablet Details`;
+  document.getElementById('tab-modal-ingredients').innerText = disc.ingredients;
+  document.getElementById('tab-modal-scientist-name').innerText = disc.leadScientist;
+  document.getElementById('tab-modal-scientist-bio').innerText = disc.scientistBio;
+  
+  const listContainer = document.getElementById('tab-modal-availability');
+  listContainer.innerHTML = disc.whereAvailable.map(loc => `
+    <li>ðŸ¢ ${loc}</li>
+  `).join('');
+  
+  document.getElementById('tablet-detail-modal').classList.remove('hidden');
+  lucide.createIcons();
+}
+
+function closeTabletDetailModal() {
+  document.getElementById('tablet-detail-modal').classList.add('hidden');
+}
+
+function renderDiseasesList() {
+  const container = document.getElementById('diseases-list-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  state.diseases.forEach(dis => {
+    const card = document.createElement('div');
+    card.className = 'disease-card glass';
+    card.innerHTML = `
+      <h3>${dis.name}</h3>
+      <div class="disease-sections">
+        <p>ðŸ”´ <strong>Symptoms:</strong> ${dis.symptoms.join(', ')}</p>
+        <p>â“ <strong>Causes:</strong> ${dis.causes}</p>
+        <p>ðŸ¥ <strong>Standard Diagnostic path:</strong> ${dis.diagnosis}</p>
+        <p>ðŸ’Š <strong>Recommended care:</strong> ${dis.treatment}</p>
+        <p>ðŸ›¡ï¸ <strong>Prevention:</strong> ${dis.prevention}</p>
+      </div>
+      <div style="margin-top:14px; display:flex; gap:10px;">
+        <button class="btn-sm btn-primary" onclick="openScreen('hospitals-screen')">Find specialist clinics</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function searchDiseases(val) {
+  const filter = val.toLowerCase();
+  const filtered = state.diseases.filter(d => d.name.toLowerCase().includes(filter));
+  
+  const container = document.getElementById('diseases-list-container');
+  container.innerHTML = '';
+  filtered.forEach(dis => {
+    const card = document.createElement('div');
+    card.className = 'disease-card glass';
+    card.innerHTML = `
+      <h3>${dis.name}</h3>
+      <div class="disease-sections">
+        <p>ðŸ”´ <strong>Symptoms:</strong> ${dis.symptoms.join(', ')}</p>
+        <p>â“ <strong>Causes:</strong> ${dis.causes}</p>
+        <p>ðŸ¥ <strong>Standard Diagnostic path:</strong> ${dis.diagnosis}</p>
+        <p>ðŸ’Š <strong>Recommended care:</strong> ${dis.treatment}</p>
+        <p>ðŸ›¡ï¸ <strong>Prevention:</strong> ${dis.prevention}</p>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// --- REMINDERS & PILL LOGGING ---
+function renderRemindersSchedule() {
+  const morn = document.querySelector('#rem-morning .rem-list');
+  const aft = document.querySelector('#rem-afternoon .rem-list');
+  const eve = document.querySelector('#rem-evening .rem-list');
+
+  if (!morn || !aft || !eve) return;
+
+  morn.innerHTML = '';
+  aft.innerHTML = '';
+  eve.innerHTML = '';
+
+  state.reminders.forEach(rem => {
+    const item = document.createElement('div');
+    item.className = `rem-item ${rem.status}`;
+    item.innerHTML = `
+      <div>
+        <strong>${rem.medName}</strong>
+        <p style="font-size:0.7rem; color:var(--text-muted);">${rem.foodRelation} | ${rem.time}</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size:0.75rem; font-weight:700;">${rem.status}</span>
+        <button class="rem-chk-btn" onclick="toggleReminderStatus('${rem.id}', '${rem.status}')">
+          <i data-lucide="check" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+    `;
+
+    if (rem.time.includes('Morning')) morn.appendChild(item);
+    else if (rem.time.includes('Afternoon')) aft.appendChild(item);
+    else eve.appendChild(item);
+  });
+  lucide.createIcons();
+}
+
+async function toggleReminderStatus(id, currStatus) {
+  const nextStatus = currStatus === 'Taken' ? 'Skipped' : (currStatus === 'Skipped' ? 'Missed' : 'Taken');
+  
+  const res = await apiFetch(`/api/reminders/${id}/status`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ status: nextStatus })
+  });
+  
+  if (res.success) {
+    showToast(`Medicine status updated to ${nextStatus}`, 'success');
+    await fetchReminders();
+    renderDashboardReminders();
+    renderRemindersSchedule();
+  }
+}
+
+function openAddReminderModal() {
+  document.getElementById('reminder-modal').classList.remove('hidden');
+}
+
+function closeAddReminderModal() {
+  document.getElementById('reminder-modal').classList.add('hidden');
+}
+
+async function submitNewReminder() {
+  const name = document.getElementById('rem-add-name').value;
+  const time = document.getElementById('rem-add-time').value;
+  const food = document.getElementById('rem-add-food').value;
+
+  if (!name) return;
+
+  const res = await apiFetch('/api/reminders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ medName: name, time, foodRelation: food })
+  });
+  
+  if (res.success) {
+    showToast('Reminder added successfully.', 'success');
+    closeAddReminderModal();
+    await fetchReminders();
+    renderDashboardReminders();
+    renderRemindersSchedule();
+  }
+}
+
+// --- PROFILE & FAMILY ---
+function renderFamilyList() {
+  const container = document.getElementById('family-members-list');
+  if (!container) return;
+  container.innerHTML = '';
+
+  state.family.forEach(member => {
+    const pill = document.createElement('div');
+    pill.className = 'family-member-pill';
+    pill.innerHTML = `
+      <div>
+        <strong>${member.name}</strong> (${member.relation})
+        <p style="font-size:0.7rem; color:var(--text-muted);">Age: ${member.age} | Blood: ${member.bloodGroup} | Conditions: ${member.conditions}</p>
+      </div>
+      <button class="btn-sm" style="background:var(--primary); color:white; border:none; padding:4px 10px; border-radius:4px; cursor:pointer;" onclick="switchProfileTo('${member.name}')">Switch</button>
+    `;
+    container.appendChild(pill);
+  });
+}
+
+function switchProfileTo(name) {
+  showToast(`Switching dashboard account to ${name}...`, 'info');
+  setTimeout(() => {
+    document.getElementById('user-name').innerText = name;
+    showToast(`Profile switch successful. Custom records locker loaded.`, 'success');
+  }, 1000);
+}
+
+function addNewFamilyMember() {
+  const name = prompt("Enter family member's name:");
+  const rel = prompt("Relationship (e.g. Spouse, Grandson):");
+  const age = prompt("Age:");
+  const blood = prompt("Blood Group:");
+
+  if (name && rel) {
+    apiFetch('/api/family', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, relation: rel, age: parseInt(age)||30, bloodGroup: blood, conditions: "None" })
+    }).then(async (data) => {
+      if (data.success) {
+        showToast('Family profile registered.', 'success');
+        await fetchFamily();
+      }
+    });
+  }
+}
+
+// --- EMERGENCY SOS CONTROLLER ---
+async function triggerSOS() {
+  showToast('Initiating SOS alarm...', 'error');
+  
+  try {
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + 0.5);
+    
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    
+    osc.start();
+    osc.stop(audioCtx.currentTime + 1);
+  } catch (e) { console.log("Sound check error"); }
+
+  const res = await apiFetch('/api/sos', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ coords: state.userLocation, note: "SOS Triggered from Patient Portal Web Client" })
+  });
+  
+  if (res.success) {
+    showToast('SOS Broadcasted! Live GPS coordinates dispatched to Fortis & Apollo Trauma Centers.', 'error');
+    openScreen('hospitals-screen');
+    setTimeout(() => {
+      zoomToHospital('hosp_1');
+    }, 500);
+  }
+}
+
+// --- CENTRAL COMMAND / ADMIN CONTROLLER ---
+function renderAdminPanel() {
+  const sosContainer = document.getElementById('admin-sos-list');
+  if (!sosContainer) return;
+  sosContainer.innerHTML = '';
+
+  apiFetch('/api/sos-alerts').then(alerts => {
+    if (!alerts || alerts.length === 0) {
+      sosContainer.innerHTML = `<p style="font-size:0.85rem; text-align:center; padding:15px; color:var(--text-muted);">No active SOS alerts</p>`;
+      return;
+    }
+    alerts.forEach(alert => {
+      const card = document.createElement('div');
+      card.className = 'sos-alert-card';
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>ðŸš¨ EMERGENCY SOS</strong>
+          <span class="badge badge-error">ACTIVE</span>
+        </div>
+        <p style="font-size:0.82rem; margin-top:6px;">Patient: <strong>${alert.patientName} (Age: ${alert.age})</strong></p>
+        <p style="font-size:0.75rem; opacity:0.8;">Blood: ${alert.bloodGroup} | Allergies: ${alert.allergies.join(', ')}</p>
+        <p style="font-size:0.72rem; margin-top:4px;">Time: ${alert.time} | Coordinates: [${alert.coords.join(', ')}]</p>
+        <button class="btn-sm" style="margin-top:10px; background:red; border:none; color:white; font-weight:700; padding:6px 12px; border-radius:4px; cursor:pointer;" onclick="dispatchAmbulance('${alert.id}')">Dispatch ICU Ambulance</button>
+      `;
+      sosContainer.appendChild(card);
+    });
+  });
+
+  const table = document.getElementById('admin-hospitals-table');
+  if (!table) return;
+  table.innerHTML = `
+    <table style="width:100%; font-size:0.75rem; border-collapse:collapse; margin-top:10px;">
+      <thead>
+        <tr style="border-bottom:1px solid var(--border-glass); color:var(--text-muted);">
+          <th style="text-align:left; padding:8px;">Hospital</th>
+          <th style="padding:8px;">ICU Beds</th>
+          <th style="padding:8px;">General Beds</th>
+          <th style="padding:8px;">Oxygen Cylinders</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${state.hospitals.map(h => `
+          <tr style="border-bottom:1px solid var(--border-glass);">
+            <td style="padding:8px; font-weight:600;">${h.name}</td>
+            <td style="padding:8px; text-align:center;">${h.resources.icuBeds.available}/${h.resources.icuBeds.total}</td>
+            <td style="padding:8px; text-align:center;">${h.resources.generalBeds.available}/${h.resources.generalBeds.total}</td>
+            <td style="padding:8px; text-align:center;">${h.resources.oxygenCylinders}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function dispatchAmbulance(alertId) {
+  showToast(`Ambulance MV-AMB-201 dispatched. Tracking system online.`, 'success');
+  showToast('ETA of support squad: 4.8 mins', 'info');
+}
+
+// --- AI ASSISTANT CHAT ENGAGEMENT ---
+function toggleAIChat() {
+  const panel = document.getElementById('ai-chat-container');
+  panel.classList.toggle('hidden');
+}
+
+async function sendAIChatMessage() {
+  const input = document.getElementById('ai-chat-input');
+  const message = input.value.trim();
+  if (!message) return;
+
+  appendChatMessage(message, 'user');
+  input.value = '';
+
+  const data = await apiFetch('/api/ai/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message })
+  });
+  
+  appendChatMessage(data.reply, 'system');
+  speakMessage(data.reply.replace(/\*|#|ðŸ”´|ðŸ‘¨â€âš•ï¸|ðŸ“¦|ðŸ“Š|ðŸ“|ðŸŒ¡ï¸/g, ''));
+
+  if (data.actions && data.actions.length > 0) {
+    data.actions.forEach(act => {
+      if (act.type === 'NAVIGATE') {
+        setTimeout(() => openScreen(`${act.screen}-screen`), 2000);
+      } else if (act.type === 'LAUNCH_SOS') {
+        setTimeout(() => triggerSOS(), 3000);
+      } else if (act.type === 'RECOMMEND_DOCTOR') {
+        setTimeout(() => launchBookingFlow(act.doctorId), 2500);
+      }
+    });
+  }
+}
+
+function appendChatMessage(text, sender) {
+  const container = document.getElementById('ai-chat-messages');
+  if (!container) return;
+  const msg = document.createElement('div');
+  msg.className = `message ${sender}`;
+  
+  let formattedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  formattedText = formattedText.replace(/\n/g, '<br>');
+
+  msg.innerHTML = `<p>${formattedText}</p>`;
+  container.appendChild(msg);
+  container.scrollTop = container.scrollHeight;
+}
+
+function startVoiceNavigation() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    showToast('Speech recognition not supported in this browser.', 'error');
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = state.currentLanguage === 'en' ? 'en-US' : (state.currentLanguage === 'hi' ? 'hi-IN' : 'en-US');
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  const indicator = document.getElementById('voice-indicator');
+  indicator.classList.remove('hidden');
+  document.getElementById('voice-text').innerText = "Speak command now...";
+
+  recognition.start();
+
+  recognition.onresult = (event) => {
+    const speechResult = event.results[0][0].transcript.toLowerCase();
+    document.getElementById('voice-text').innerText = `Recognized: "${speechResult}"`;
+    
+    setTimeout(() => {
+      indicator.classList.add('hidden');
+      processVoiceCommand(speechResult);
+    }, 1500);
+  };
+
+  recognition.onerror = () => {
+    indicator.classList.add('hidden');
+    showToast('Speech recognition failed.', 'error');
+  };
+
+  recognition.onspeechend = () => {
+    recognition.stop();
+  };
+}
+
+function processVoiceCommand(cmd) {
+  if (cmd.includes('home') || cmd.includes('dashboard')) {
+    openScreen('dashboard-screen');
+    showToast('Navigating Home', 'success');
+  } else if (cmd.includes('hospital') || cmd.includes('map') || cmd.includes('finder')) {
+    openScreen('hospitals-screen');
+    showToast('Navigating to Map finder', 'success');
+  } else if (cmd.includes('pharmacy') || cmd.includes('medicine') || cmd.includes('buy')) {
+    openScreen('pharmacy-screen');
+    showToast('Navigating to Pharmacy Marketplace', 'success');
+  } else if (cmd.includes('record') || cmd.includes('vault') || cmd.includes('file')) {
+    openScreen('records-screen');
+    showToast('Navigating to Health records vault', 'success');
+  } else if (cmd.includes('discovery') || cmd.includes('research')) {
+    openScreen('discoveries-screen');
+    showToast('Opening Discovery Center', 'success');
+  } else if (cmd.includes('emergency') || cmd.includes('sos')) {
+    triggerSOS();
+  } else {
+    toggleAIChat();
+    document.getElementById('ai-chat-input').value = cmd;
+    sendAIChatMessage();
+  }
+}
+
+function speakMessage(text) {
+  if ('speechSynthesis' in window) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+  }
+}
+
+function toggleSpeechRecognition() {
+  const micBtn = document.getElementById('mic-btn');
+  micBtn.classList.toggle('active');
+  startVoiceNavigation();
+}
+
+function simulateOCRAnalyze(input) {
+  if (input.files && input.files[0]) {
+    showToast('Reading file via AI-OCR scanning...', 'info');
+    
+    setTimeout(async () => {
+      appendChatMessage(`ðŸ¤– **AI Document Analyzer:** I parsed your uploaded document "${input.files[0].name}". 
+      
+It matches a **Blood Diagnostic panel**. Here are the verified findings:
+- **HbA1c:** 6.8% (Borderline range)
+- **Total Cholesterol:** 198 mg/dL (Normal)
+- **Serum Potassium:** 4.2 mEq/L (Optimal)
+
+Would you like me to plot this trend in your health record ledger?`, 'system');
+      
+      await apiFetch('/api/medical-records', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          category: 'Blood Test',
+          hospital: 'Apollo Diagnostics',
+          doctor: 'Dr. Sandeep Mehta',
+          summary: `AI Scan - HbA1c: 6.8%, Cholesterol: 198 mg/dL.`,
+          notes: 'Processed using MediVerse OCR model.',
+          fileName: input.files[0].name
+        })
+      });
+      await fetchRecords();
+      renderRecordsList();
+    }, 2000);
+  }
+}
+
+// --- ACCESSIBILITY OPTIONS ---
+function toggleTextSize() {
+  state.textScale = state.textScale === 1 ? 1.25 : (state.textScale === 1.25 ? 1.5 : 1);
+  document.documentElement.style.setProperty('--font-scale', state.textScale);
+  showToast(`Font scale changed to ${state.textScale}x`, 'info');
+}
+
+function toggleContrast() {
+  state.contrastActive = !state.contrastActive;
+  if (state.contrastActive) {
+    document.body.classList.add('theme-contrast');
+    showToast('High Contrast Mode Enabled', 'success');
+  } else {
+    document.body.classList.remove('theme-contrast');
+    showToast('High Contrast Mode Disabled', 'info');
+  }
+}
+
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', state.theme);
+  const icon = document.getElementById('theme-icon');
+  icon.setAttribute('data-lucide', state.theme === 'dark' ? 'sun' : 'moon');
+  lucide.createIcons();
+}
+
+function changeLanguage(lang) {
+  state.currentLanguage = lang;
+  showToast(`Language switched to: ${translations[lang].welcome}`, 'info');
+  
+  document.getElementById('nav-dashboard').querySelector('span').innerText = translations[lang].dashboard;
+  document.getElementById('nav-hospitals').querySelector('span').innerText = translations[lang].finder;
+  document.getElementById('nav-pharmacy').querySelector('span').innerText = translations[lang].pharmacy;
+  document.getElementById('nav-records').querySelector('span').innerText = translations[lang].records;
+  document.getElementById('nav-discoveries').querySelector('span').innerText = translations[lang].discoveries;
+  document.getElementById('nav-diseases').querySelector('span').innerText = translations[lang].wiki;
+  
+  document.getElementById('sos-btn').querySelector('span').innerText = translations[lang].sos;
+  document.getElementById('mic-btn').querySelector('span').innerText = translations[lang].speak;
+}
+
+// --- DASHBOARD RENDERERS ---
+function renderDashboardReminders() {
+  const container = document.getElementById('dashboard-reminders');
+  if (!container) return;
+  container.innerHTML = '';
+  
+  const activeRem = state.reminders.slice(0, 2);
+  activeRem.forEach(rem => {
+    const rDiv = document.createElement('div');
+    rDiv.className = 'vital-badge';
+    rDiv.style = 'margin-bottom:8px; justify-content:space-between; width:100%;';
+    rDiv.innerHTML = `
+      <span>ðŸ’Š <strong>${rem.medName}</strong> - ${rem.time}</span>
+      <span class="badge ${rem.status === 'Taken' ? 'badge-success' : 'badge-outline'}">${rem.status}</span>
+    `;
+    container.appendChild(rDiv);
+  });
+}
+
+function renderDashboardDiscoveries() {
+  const container = document.getElementById('dashboard-discoveries');
+  if (!container) return;
+  container.innerHTML = '';
+
+  state.discoveries.slice(0, 2).forEach(disc => {
+    const li = document.createElement('li');
+    li.style = 'font-size:0.8rem; margin-bottom:8px;';
+    li.innerHTML = `ðŸ”¬ <strong>${disc.name}</strong> - Trials for ${disc.disease} (${disc.trialStatus})`;
+    container.appendChild(li);
+  });
+}
+
+function bookLabTest(testName, price) {
+  showToast(`Diagnostic booking request sent to Star Healthcare Network.`, 'success');
+  
+  apiFetch('/api/medical-records', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      category: 'Diagnostic Booked',
+      hospital: 'MediVerse Home Health',
+      doctor: 'Lab Technician Assigned',
+      summary: `${testName} booked - Fee: â‚¹${price}.`,
+      notes: 'Collector will visit tomorrow. Fasting required.',
+      fileName: 'receipt_lab_test.pdf'
+    })
+  }).then(async () => {
+    await fetchRecords();
+    renderRecordsList();
+  });
+}
+
+// --- HELPER TOASTS ---
+function showToast(message, type = 'success') {
+  const container = document.getElementById('notification-container');
+  if (!container) return;
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.innerHTML = `
+    <i data-lucide="${type === 'success' ? 'check-circle' : (type === 'error' ? 'alert-triangle' : 'info')}"></i>
+    <span>${message}</span>
+  `;
+  container.appendChild(toast);
+  lucide.createIcons();
+
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    setTimeout(() => toast.remove(), 300);
+  }, 4000);
+}
+
+function addSOSAlertToAdmin(sos) {
+  const sosContainer = document.getElementById('admin-sos-list');
+  if (!sosContainer) return;
+
+  const activeHeader = sosContainer.querySelector('p');
+  if (activeHeader) activeHeader.remove();
+  
+  const card = document.createElement('div');
+  card.className = 'sos-alert-card';
+  card.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong>ðŸš¨ EMERGENCY SOS</strong>
+      <span class="badge badge-error">ACTIVE</span>
+    </div>
+    <p style="font-size:0.82rem; margin-top:6px;">Patient: <strong>${sos.patientName} (Age: ${sos.age})</strong></p>
+    <p style="font-size:0.75rem; opacity:0.8;">Blood: ${sos.bloodGroup} | Allergies: ${sos.allergies.join(', ')}</p>
+    <p style="font-size:0.72rem; margin-top:4px;">Time: ${sos.time} | Coordinates: [${sos.coords.join(', ')}]</p>
+    <button class="btn-sm" style="margin-top:10px; background:red; border:none; color:white; font-weight:700; padding:6px 12px; border-radius:4px; cursor:pointer;" onclick="dispatchAmbulance('${sos.id}')">Dispatch Local ICU Ambulance</button>
+  `;
+  sosContainer.insertBefore(card, sosContainer.firstChild);
+}
+
+// --- BILLS & PAYMENTS RENDERERS & ACTIONS ---
+function renderBillsList() {
+  const pendingContainer = document.getElementById('pending-bills-list');
+  const paidContainer = document.getElementById('paid-bills-list');
+  const badge = document.getElementById('pending-bills-badge');
+  
+  if (!pendingContainer || !paidContainer) return;
+  
+  pendingContainer.innerHTML = '';
+  paidContainer.innerHTML = '';
+  
+  let unpaidCount = 0;
+  
+  state.bills.forEach(bill => {
+    const card = document.createElement('div');
+    card.className = 'glass';
+    card.style = 'padding: 16px; display: flex; justify-content: space-between; align-items: center; border-radius: 12px;';
+    
+    if (bill.status === 'Unpaid') {
+      unpaidCount++;
+      card.innerHTML = `
+        <div>
+          <span class="badge badge-error" style="font-size:0.65rem;">Unpaid</span>
+          <h4 style="margin-top:4px; font-size:0.95rem;">${bill.provider}</h4>
+          <p style="font-size:0.75rem; color:var(--text-muted);">${bill.type} | Date: ${bill.date}</p>
+          <strong style="display:block; margin-top:6px; font-size:1.1rem; color:var(--error);">â‚¹${bill.amount}</strong>
+        </div>
+        <div>
+          <button class="btn-primary btn-sm" onclick="selectBillForCheckout('${bill.id}')">Select to Pay</button>
+        </div>
+      `;
+      pendingContainer.appendChild(card);
+    } else {
+      card.innerHTML = `
+        <div style="width: 100%;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge badge-success" style="font-size:0.65rem;">Paid</span>
+            <span style="font-size:0.75rem; color:var(--text-muted);">${bill.date}</span>
+          </div>
+          <h4 style="margin-top:4px; font-size:0.95rem;">${bill.provider}</h4>
+          <p style="font-size:0.75rem; color:var(--text-muted);">${bill.type}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; border-top: 1px dashed var(--border-glass); padding-top:6px;">
+            <strong style="color:var(--success);">â‚¹${bill.amount}</strong>
+            <button class="btn-secondary btn-sm" onclick="alert('Downloading GST receipt PDF...')"><i data-lucide="download" style="width:12px;height:12px;margin-right:4px;display:inline-block;vertical-align:middle;"></i> Receipt</button>
+          </div>
+        </div>
+      `;
+      paidContainer.appendChild(card);
+    }
+  });
+
+  if (badge) {
+    badge.innerText = `${unpaidCount} Pending`;
+    if (unpaidCount === 0) {
+      badge.className = 'badge badge-success';
+      badge.innerText = 'All Clear';
+      pendingContainer.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:0.85rem; padding:20px;">ðŸŽ‰ All hospital bills are paid!</p>`;
+    } else {
+      badge.className = 'badge badge-error';
+    }
+  }
+  
+  // Also update pending bills badge inside dashboard card if on home dashboard
+  const dashBadge = document.getElementById('pending-bills-badge');
+  if (dashBadge) {
+    dashBadge.innerText = unpaidCount > 0 ? `${unpaidCount} Unpaid` : 'All Clear';
+    dashBadge.className = unpaidCount > 0 ? 'badge badge-error' : 'badge badge-success';
+  }
+  
+  lucide.createIcons();
+}
+
+function selectBillForCheckout(id) {
+  const bill = state.bills.find(b => b.id === id);
+  if (!bill) return;
+  state.selectedBill = bill;
+  
+  const checkoutCard = document.getElementById('checkout-bill-card');
+  checkoutCard.innerHTML = `
+    <h4>${bill.provider}</h4>
+    <p style="font-size:0.8rem; color:var(--text-muted);">${bill.type}</p>
+    <div style="margin: 8px 0; border-top:1px dashed var(--border-glass); padding-top:8px;">
+      <ul style="font-size:0.8rem; color:var(--text-muted); padding-left:16px;">
+        ${bill.items.map(it => `<li>${it}</li>`).join('')}
+      </ul>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+      <span>Total Amount:</span>
+      <strong style="font-size:1.3rem; color:var(--primary);">â‚¹${bill.amount}</strong>
+    </div>
+  `;
+  
+  document.getElementById('checkout-gateway-methods').classList.remove('hidden');
+  lucide.createIcons();
+}
+
+function processBillPayment() {
+  const bill = state.selectedBill;
+  if (!bill) return;
+  
+  const method = document.getElementById('payment-method-select').value;
+  showToast('Connecting secure billing channel...', 'info');
+  
+  setTimeout(() => {
+    bill.status = 'Paid';
+    bill.transactionId = 'TXN-' + Math.floor(100000 + Math.random()*900000);
+    bill.paidVia = method;
+    
+    showToast(`Payment of â‚¹${bill.amount} successful!`, 'success');
+    showToast(`GST Receipt sent to registered mobile (+91 98765 43210) & email.`, 'info');
+    
+    state.selectedBill = null;
+    document.getElementById('checkout-gateway-methods').classList.add('hidden');
+    document.getElementById('checkout-bill-card').innerHTML = `
+      <p style="text-align: center; color: var(--text-muted);">Select a pending bill from the left list to begin payment checkout.</p>
+    `;
+    
+    renderBillsList();
+  }, 1500);
+}
+
+// --- LOGIN FLOW CONTROLLER ---
+function sendLoginOTP() {
+  const credential = document.getElementById('login-input-credential').value.trim();
+  if (!credential) {
+    showToast("Please enter email or mobile number.", "error");
+    return;
+  }
+  
+  state.tempCredential = credential;
+  document.getElementById('otp-sent-message').innerText = `We've sent a 4-digit code to ${credential}. (Enter 1234 to verify)`;
+  
+  document.getElementById('login-step-1').classList.add('hidden');
+  document.getElementById('login-step-2').classList.remove('hidden');
+  showToast("Verification code sent!", "success");
+}
+
+function backToStep1() {
+  document.getElementById('login-step-2').classList.add('hidden');
+  document.getElementById('login-step-1').classList.remove('hidden');
+}
+
+function verifyLoginOTP() {
+  const otp = document.getElementById('login-input-otp').value.trim();
+  if (otp !== '1234') {
+    showToast("Invalid code! Please use 1234.", "error");
+    return;
+  }
+  
+  document.getElementById('login-step-2').classList.add('hidden');
+  document.getElementById('login-step-3').classList.remove('hidden');
+  showToast("OTP verified successfully!", "success");
+  
+  if (state.profile && state.profile.name) {
+    document.getElementById('login-input-name').value = state.profile.name;
+  }
+}
+
+function completeLoginFlow() {
+  const name = document.getElementById('login-input-name').value.trim();
+  if (!name) {
+    showToast("Please enter your name.", "error");
+    return;
+  }
+  
+  if (state.profile) {
+    state.profile.name = name;
+  }
+  
+  document.getElementById('user-name').innerText = name;
+  
+  const welcomeHeading = document.getElementById('dash-welcome-text');
+  if (welcomeHeading) {
+    welcomeHeading.innerText = `Welcome back, ${name}`;
+  }
+  
+  localStorage.setItem('mv_profile_name', name);
+  localStorage.setItem('mv_logged_in', 'true');
+  
+  const overlay = document.getElementById('login-overlay');
+  if (overlay) overlay.classList.add('hidden');
+  showToast(`Profile activated: ${name}`, "success");
+  
+  apiFetch('/api/profile', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: name })
+  });
+}
+
+</script>
+</body>
+</html>

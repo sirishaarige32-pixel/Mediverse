@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediVerse AI - Next-Gen Healthcare Ecosystem</title>
+  
+  <!-- Premium Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-default">
+
+  <!-- Full Screen Login Page Overlay -->
+  <div id="login-overlay" class="login-page-container">
+    <div class="login-card glass">
+      <div class="login-header" style="text-align: center;">
+        <h2 style="color:var(--primary); font-size:1.8rem; display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom: 4px;">
+          <i data-lucide="activity"></i> MediVerse AI
+        </h2>
+        <p style="color:var(--text-muted); font-size:0.85rem; line-height: 1.3;">Your Comprehensive Digital Health Portal</p>
+      </div>
+      
+      <!-- STEP 1: Enter Credentials -->
+      <div id="login-step-1" class="login-step">
+        <h3 style="margin-top:8px; font-size:1.15rem;">Welcome to MediVerse</h3>
+        <p style="color:var(--text-muted); font-size:0.8rem; line-height: 1.3;">Enter your registered email address or mobile number to begin.</p>
+        <div class="form-group" style="display:flex; flex-direction:column; gap:4px; margin-top:6px;">
+          <label style="font-size:0.75rem; font-weight:700;">Mobile Number or Email</label>
+          <input type="text" id="login-input-credential" placeholder="e.g. +91 98765 43210 or aarav@email.com" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-glass); background:rgba(0,0,0,0.2); color:white; outline:none;">
+        </div>
+        <button class="btn-primary btn-large" style="width:100%; justify-content:center; margin-top:10px; padding: 12px;" onclick="sendLoginOTP()">
+          Send Verification OTP <i data-lucide="send"></i>
+        </button>
+      </div>
+
+      <!-- STEP 2: Confirm OTP -->
+      <div id="login-step-2" class="login-step hidden">
+        <h3 style="margin-top:8px; font-size:1.15rem;">Confirm OTP Code</h3>
+        <p style="color:var(--text-muted); font-size:0.8rem; line-height: 1.3;" id="otp-sent-message">We've sent a 4-digit code to your contact address.</p>
+        <div class="form-group" style="display:flex; flex-direction:column; gap:4px; margin-top:6px;">
+          <label style="font-size:0.75rem; font-weight:700;">Enter 4-Digit OTP</label>
+          <input type="text" id="login-input-otp" placeholder="Enter code (use 1234 to verify)" maxlength="4" style="text-align:center; font-size:1.4rem; letter-spacing:8px; width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-glass); background:rgba(0,0,0,0.2); color:white; outline:none;">
+        </div>
+        <button class="btn-primary btn-large" style="width:100%; justify-content:center; margin-top:10px; padding: 12px;" onclick="verifyLoginOTP()">
+          Verify Code <i data-lucide="shield-check"></i>
+        </button>
+        <button class="btn-secondary" style="width:100%; justify-content:center; margin-top:6px; padding: 10px;" onclick="backToStep1()">
+          Back
+        </button>
+      </div>
+
+      <!-- STEP 3: Setup Profile Name -->
+      <div id="login-step-3" class="login-step hidden">
+        <h3 style="margin-top:8px; font-size:1.15rem;">Complete Your Profile</h3>
+        <p style="color:var(--text-muted); font-size:0.8rem; line-height: 1.3;">Please enter your name as you'd like it to appear on clinical prescriptions.</p>
+        <div class="form-group" style="display:flex; flex-direction:column; gap:4px; margin-top:6px;">
+          <label style="font-size:0.75rem; font-weight:700;">Your Full Name</label>
+          <input type="text" id="login-input-name" placeholder="e.g. Aarav Sharma" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-glass); background:rgba(0,0,0,0.2); color:white; outline:none;">
+        </div>
+        <button class="btn-primary btn-large" style="width:100%; justify-content:center; margin-top:10px; padding: 12px;" onclick="completeLoginFlow()">
+          Enter MediVerse AI <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voice Control Indicator -->
+  <div id="voice-indicator" class="hidden">
+    <div class="pulse-ring"></div>
+    <span id="voice-text">Listening for command...</span>
+  </div>
+
+  <!-- Notification Banner -->
+  <div id="notification-container"></div>
+
+  <!-- Main Application Wrapper -->
+  <div class="app-container">
+    
+    <!-- Top Action Navigation Bar -->
+    <header class="app-header glass">
+      <div class="brand">
+        <div class="logo-orb">
+          <i data-lucide="activity" class="pulse"></i>
+        </div>
+        <div class="brand-text">
+          <h1>MediVerse AI</h1>
+          <p>Digital Healthcare Ecosystem</p>
+        </div>
+      </div>
+
+      <!-- Quick Accessibility and Settings controls -->
+      <div class="header-controls">
+        <button id="sos-btn" class="sos-pill animate-pulse" onclick="triggerSOS()">
+          <i data-lucide="phone-call"></i>
+          <span>EMERGENCY SOS</span>
+        </button>
+
+        <div class="control-group">
+          <!-- Language Selector -->
+          <div class="select-wrapper">
+            <i data-lucide="languages" class="select-icon"></i>
+            <select id="lang-select" onchange="changeLanguage(this.value)">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="te">తెలుగు (Telugu)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            </select>
+          </div>
+
+          <!-- Text Size Toggle -->
+          <button class="icon-btn" onclick="toggleTextSize()" title="Toggle Font Size">
+            <i data-lucide="type"></i>
+          </button>
+
+          <!-- Contrast/Colorblind Mode -->
+          <button class="icon-btn" onclick="toggleContrast()" title="Toggle Color Contrast">
+            <i data-lucide="eye"></i>
+          </button>
+
+          <!-- Theme Selector -->
+          <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">
+            <i data-lucide="sun" id="theme-icon"></i>
+          </button>
+
+          <!-- Profile Switcher -->
+          <div class="profile-pill" onclick="openScreen('profile-screen')">
+            <img id="user-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&h=100&q=80" alt="Avatar" class="avatar-img">
+            <div class="profile-details">
+              <span id="user-name">Aarav Sharma</span>
+              <span class="user-id">ID: MV-99201</span>
+            </div>
+            <i data-lucide="chevron-down"></i>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Hub (Sidebar) -->
+    <div class="app-layout">
+      <aside class="sidebar glass">
+        <nav class="sidebar-nav">
+          <button class="nav-item active" onclick="openScreen('dashboard-screen')" id="nav-dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Home Dashboard</span>
+          </button>
+          <button class="nav-item" onclick="openScreen('hospitals-screen')" id="nav-hospitals">
+            <i data-lucide="map-pin"></i>
+            <span>Hospital Finder</span>
+          </button>
+          <button class="nav-item" onclick="openScreen('pharmacy-screen')" id="nav-pharmacy">
+            <i data-lucide="shopping-bag"></i>
+            <span>Pharmacy Marketplace</span>
+          </button>
+          <button class="nav-item" onclick="openScreen('records-screen')" id="nav-records">
+            <i data-lucide="folder-heart"></i>
+            <span>Medical Records</span>
+          </button>
+          <button class="nav-item" onclick="openScreen('discoveries-screen')" id="nav-discoveries">
+            <i data-lucide="flask"></i>
+            <span>Discovery Center</span>
+          </button>
+          <button class="nav-item" onclick="openScreen('diseases-screen')" id="nav-diseases">
+            <i data-lucide="book-open-check"></i>
+            <span>Disease Wiki</span>
+          </button>
+          <button class="nav-item" onclick="openScreen('payments-screen')" id="nav-payments">
+            <i data-lucide="credit-card"></i>
+            <span>Bills & Payments</span>
+          </button>
+          <button class="nav-item" onclick="openScreen('admin-screen')" id="nav-admin">
+            <i data-lucide="shield-alert"></i>
+            <span>Admin Center</span>
+          </button>
+        </nav>
+        <div class="voice-assistant-prompt glass">
+          <div class="mic-wave">
+            <span></span><span></span><span></span>
+          </div>
+          <p>Say "Book Cardiologist" or "Go to Pharmacy"</p>
+          <button class="voice-action-btn" onclick="startVoiceNavigation()">
+            <i data-lucide="mic"></i> Talk to MediVerse
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Contents Display -->
+      <main class="content-area">
+        
+        <!-- ==================== SCREEN 1: DASHBOARD ==================== -->
+        <section id="dashboard-screen" class="app-screen active">
+          <!-- Hero Banner without circular health score -->
+          <div class="health-hero glass">
+            <div class="welcome-banner">
+              <h2 id="dash-welcome-text" style="font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Welcome back, Aarav Sharma</h2>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Your digital healthcare portal is active. Manage your clinical care with fewer clicks.</p>
+            </div>
+            
+            <div class="dashboard-alerts">
+              <div class="alert-box warning-alert">
+                <i data-lucide="clock"></i>
+                <div class="alert-text">
+                  <h4>Upcoming Appointment</h4>
+                  <p>Dr. Sandeep Mehta - 10:15 AM Tomorrow (Apollo Hospital)</p>
+                </div>
+                <button class="btn-sm text-btn" onclick="openScreen('appointments-screen')">View Ticket</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Panels Grid -->
+          <div class="dashboard-grid">
+            
+            <!-- Medicine Reminders -->
+            <div class="grid-card glass">
+              <div class="card-header">
+                <h3><i data-lucide="bell-ring"></i> Medicine Reminders</h3>
+                <span class="badge badge-success" id="reminder-count">2 Today</span>
+              </div>
+              <div class="card-body" id="dashboard-reminders">
+                <!-- Dynamic Content -->
+              </div>
+              <button class="btn-full text-link" onclick="openScreen('reminders-screen')">Manage Schedules <i data-lucide="arrow-right"></i></button>
+            </div>
+
+            <!-- Nearby Hospitals Card -->
+            <div class="grid-card glass">
+              <div class="card-header">
+                <h3><i data-lucide="hospital"></i> Real-time Hospital Finder</h3>
+                <span class="badge badge-error">Live GPS Active</span>
+              </div>
+              <div class="card-body map-preview-card">
+                <div class="preview-map-box">
+                  <i data-lucide="map" class="map-icon"></i>
+                  <p>3 Hospitals offering emergency ICU beds within 4 km</p>
+                </div>
+              </div>
+              <button class="btn-full" onclick="openScreen('hospitals-screen')">Find Nearby Hospitals <i data-lucide="arrow-right"></i></button>
+            </div>
+
+            <!-- Pharmacy Marketplace Quick link -->
+            <div class="grid-card glass">
+              <div class="card-header">
+                <h3><i data-lucide="pill"></i> Pharmacy Marketplace</h3>
+                <span class="badge badge-primary">15% Discount</span>
+              </div>
+              <div class="card-body pharmacy-preview-box">
+                <p>Upload your doctor prescription to auto-order generic substitutes and save up to 60%.</p>
+                <div class="pharmacy-quick-categories">
+                  <span><i data-lucide="thermometer"></i> Fevers</span>
+                  <span><i data-lucide="droplet-off"></i> Diabetes</span>
+                  <span><i data-lucide="shield-plus"></i> Vitamins</span>
+                </div>
+              </div>
+              <button class="btn-full" onclick="openScreen('pharmacy-screen')">Order Medicines <i data-lucide="arrow-right"></i></button>
+            </div>
+
+            <!-- Personal Vault Card -->
+            <div class="grid-card glass">
+              <div class="card-header">
+                <h3><i data-lucide="shield-check"></i> Encrypted Health Vault</h3>
+                <span class="badge badge-info">HIPAA Secure</span>
+              </div>
+              <div class="card-body vault-preview-box">
+                <p>Access your lifelong medical history, blood tests, X-rays, and vaccinations. All records are end-to-end encrypted.</p>
+                <div class="vault-stats">
+                  <div class="v-stat"><strong>2</strong><span>Reports</span></div>
+                  <div class="v-stat"><strong>1</strong><span>Prescription</span></div>
+                  <div class="v-stat"><strong>O+</strong><span>Blood Group</span></div>
+                </div>
+              </div>
+              <button class="btn-full" onclick="openScreen('records-screen')">Access Medical Records <i data-lucide="arrow-right"></i></button>
+            </div>
+
+            <!-- Lab Module Quick Booking -->
+            <div class="grid-card glass">
+              <div class="card-header">
+                <h3><i data-lucide="microscope"></i> Laboratories & Tests</h3>
+                <span class="badge badge-outline">Home Collection</span>
+              </div>
+              <div class="card-body">
+                <p>Book Diagnostic tests (CBC, Blood Sugar, MRI, CT Scan) from verified labs. Automatic reports sync to your vault.</p>
+              </div>
+              <button class="btn-full text-link" onclick="openScreen('lab-screen')">Book Lab Test <i data-lucide="arrow-right"></i></button>
+            </div>
+
+            <!-- Bills & Payments Card -->
+            <div class="grid-card glass">
+              <div class="card-header">
+                <h3><i data-lucide="receipt"></i> Bills & Payments</h3>
+                <span class="badge badge-error" id="pending-bills-badge">1 Unpaid</span>
+              </div>
+              <div class="card-body">
+                <p>Verify outstanding hospital clinical bills, doctor fees, and pharmacy orders. Receipts are instantly archived and forwarded to your registered contact number.</p>
+              </div>
+              <button class="btn-full" onclick="openScreen('payments-screen')">View Bills & Pay <i data-lucide="arrow-right"></i></button>
+            </div>
+
+            <!-- Discoveries and News -->
+            <div class="grid-card glass">
+              <div class="card-header">
+                <h3><i data-lucide="newspaper"></i> Medical Discoveries & News</h3>
+                <span class="badge badge-accent">Breakthroughs</span>
+              </div>
+              <div class="card-body">
+                <ul class="discovery-list" id="dashboard-discoveries">
+                  <!-- Dynamic discoveries -->
+                </ul>
+              </div>
+              <button class="btn-full text-link" onclick="openScreen('discoveries-screen')">Read Discoveries <i data-lucide="arrow-right"></i></button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 2: HOSPITALS & FINDER ==================== -->
+        <section id="hospitals-screen" class="app-screen">
+          <div class="screen-header">
+            <div>
+              <h2><i data-lucide="map-pin"></i> Live GPS Hospital Finder & Availability</h2>
+              <p>Detecting your location. Live resources updated automatically every few seconds.</p>
+            </div>
+            <div class="button-row">
+              <button class="btn-secondary" onclick="simulateNewLocation()"><i data-lucide="navigation"></i> Reset Location</button>
+            </div>
+          </div>
+
+          <div class="map-view-layout">
+            <!-- Left panel: Map itself -->
+            <div class="map-container-wrapper glass">
+              <div id="map"></div>
+            </div>
+            
+            <!-- Right panel: Interactive Cards list -->
+            <div class="hospitals-cards-list" id="hospitals-list-container">
+              <!-- Dynamic hospital list cards -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN: HOSPITAL DETAILS SCREEN ==================== -->
+        <section id="hospital-details-screen" class="app-screen">
+          <div class="screen-header">
+            <button class="btn-secondary" onclick="openScreen('hospitals-screen')">
+              <i data-lucide="arrow-left"></i> Back to Hospital Finder
+            </button>
+            <h2 id="detail-hosp-name">Hospital Details</h2>
+          </div>
+          
+          <div class="hosp-detail-layout">
+            <!-- Left Panel: Hospital Info -->
+            <div class="hosp-detail-info glass" style="padding: 24px; display: flex; flex-direction: column; gap: 18px;">
+              <div id="detail-hosp-meta" class="hospital-meta" style="font-size: 0.9rem;"></div>
+              
+              <div class="details-divider" style="height: 1px; background: var(--border-glass);"></div>
+              
+              <div>
+                <h4 style="font-size: 1.05rem; display: flex; align-items: center; gap: 6px;"><i data-lucide="info" style="color:var(--primary); width:18px;height:18px;"></i> Hospital Overview</h4>
+                <p id="detail-hosp-overview" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-top: 6px;"></p>
+              </div>
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                  <h4 style="font-size: 1.05rem; display: flex; align-items: center; gap: 6px;"><i data-lucide="users" style="color:var(--primary); width:18px;height:18px;"></i> Staff & Doctors Stats</h4>
+                  <ul id="detail-hosp-staff" style="font-size: 0.85rem; color: var(--text-muted); list-style-type: none; margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
+                    <!-- Staff list -->
+                  </ul>
+                </div>
+                <div>
+                  <h4 style="font-size: 1.05rem; display: flex; align-items: center; gap: 6px;"><i data-lucide="award" style="color:var(--primary); width:18px;height:18px;"></i> Key Facilities</h4>
+                  <ul id="detail-hosp-facilities" style="font-size: 0.85rem; color: var(--text-muted); list-style-type: none; margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
+                    <!-- Facilities list -->
+                  </ul>
+                </div>
+              </div>
+
+              <div>
+                <h4 style="font-size: 1.05rem; display: flex; align-items: center; gap: 6px; margin-bottom: 8px;"><i data-lucide="activity" style="color:var(--primary); width:18px;height:18px;"></i> Live Available Beds & Resources</h4>
+                <div class="resource-availability-grid" id="detail-hosp-resources">
+                  <!-- Resources list -->
+                </div>
+              </div>
+            </div>
+            
+            <!-- Right Panel: Doctors Directory -->
+            <div class="hosp-detail-doctors glass" style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+              <h3 style="font-size: 1.2rem; display: flex; align-items: center; gap: 8px;"><i data-lucide="user-check" style="color:var(--primary);"></i> Doctors Working Here</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Select a physician to schedule a consultation slot directly below.</p>
+              <div id="detail-hosp-docs-list" style="display: flex; flex-direction: column; gap: 12px; max-height: 480px; overflow-y: auto; padding-right: 4px;">
+                <!-- Doctor list -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ==================== SCREEN 3: DOCTOR BOOKING ==================== -->
+        <section id="doctor-booking-screen" class="app-screen">
+          <div class="screen-header">
+            <button class="back-btn" onclick="openScreen('hospitals-screen')"><i data-lucide="arrow-left"></i> Back to Hospital Detail</button>
+            <h2>Book Doctor Appointment</h2>
+          </div>
+          
+          <div class="booking-flow-layout">
+            <div class="doctor-profile-summary glass" id="booking-doctor-card">
+              <!-- Dynamic Doctor Bio -->
+            </div>
+            
+            <div class="booking-slot-selector glass">
+              <h3>Select Slot Details</h3>
+              <div class="date-picker-row">
+                <div class="date-option active" id="date-today" onclick="selectBookingDate('Today')">
+                  <span class="day-lbl">Today</span>
+                  <span class="date-lbl" id="lbl-date-today">Jul 7</span>
+                </div>
+                <div class="date-option" id="date-tomorrow" onclick="selectBookingDate('Tomorrow')">
+                  <span class="day-lbl">Tomorrow</span>
+                  <span class="date-lbl" id="lbl-date-tomorrow">Jul 8</span>
+                </div>
+                <div class="date-option" id="date-dayafter" onclick="selectBookingDate('Day After')">
+                  <span class="day-lbl">Thursday</span>
+                  <span class="date-lbl" id="lbl-date-dayafter">Jul 9</span>
+                </div>
+              </div>
+
+              <h3>Select Time Slot</h3>
+              <div class="slot-time-categories">
+                <h4>Morning Slots</h4>
+                <div class="slots-grid" id="slots-morning"></div>
+                
+                <h4>Afternoon Slots</h4>
+                <div class="slots-grid" id="slots-afternoon"></div>
+
+                <h4>Evening & Night Slots</h4>
+                <div class="slots-grid" id="slots-evening"></div>
+              </div>
+
+              <div class="booking-checkout-panel">
+                <div class="price-breakdown">
+                  <span>Consultation Fee:</span>
+                  <strong id="booking-fee">₹800</strong>
+                </div>
+                <button class="btn-large btn-primary" onclick="proceedToBookingPayment()">Confirm and Pay <i data-lucide="credit-card"></i></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN: APPOINTMENT TICKET ==================== -->
+        <section id="appointments-screen" class="app-screen">
+          <div class="screen-header">
+            <h2>Upcoming Doctor Appointments</h2>
+            <button class="btn-primary" onclick="openScreen('dashboard-screen')">Home Dashboard</button>
+          </div>
+
+          <div class="appointments-list-container" id="my-appointments-list">
+            <!-- Dynamic appointments tickets will appear here -->
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 4: PHARMACY MARKETPLACE ==================== -->
+        <section id="pharmacy-screen" class="app-screen">
+          <div class="screen-header">
+            <div>
+              <h2><i data-lucide="pill"></i> MediVerse Pharmacy</h2>
+              <p>Compare generic brands, upload prescription, and order medications with home delivery.</p>
+            </div>
+            <div class="pharmacy-actions">
+              <button class="btn-secondary" onclick="document.getElementById('prescription-upload-input').click()">
+                <i data-lucide="upload-cloud"></i> Upload Prescription
+              </button>
+              <input type="file" id="prescription-upload-input" class="hidden" onchange="uploadPrescriptionSimulate(this)">
+              <button class="cart-btn" onclick="openCartModal()">
+                <i data-lucide="shopping-cart"></i>
+                <span class="cart-count" id="cart-count-lbl">0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="search-section glass">
+            <div class="search-input-wrapper">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" id="pharmacy-search" placeholder="Search medicines by name, type, composition, or generic name..." onkeyup="searchMedicines(this.value)">
+            </div>
+          </div>
+
+          <div class="pharmacy-layout">
+            <!-- Medicine List -->
+            <div class="medicine-grid" id="medicines-container">
+              <!-- Dynamic Medicine cards -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 5: MEDICAL RECORDS ==================== -->
+        <section id="records-screen" class="app-screen">
+          <div class="screen-header">
+            <div>
+              <h2><i data-lucide="folder-heart"></i> Encrypted Medical Records Locker</h2>
+              <p>End-to-End Encrypted HIPAA Compliant Personal Vault</p>
+            </div>
+            <div>
+              <button class="btn-primary" onclick="openRecordUploadModal()"><i data-lucide="plus"></i> Add New Record</button>
+            </div>
+          </div>
+
+          <div class="records-container-layout">
+            <!-- Left Panel: Analytics Charts / Vitals Tracker -->
+            <div class="records-vitals-analytics glass">
+              <h3>Vitals Trends</h3>
+              <div class="trend-chart-card">
+                <h4>HbA1c Levels Trend</h4>
+                <div class="chart-mock">
+                  <div class="bar-chart">
+                    <div class="bar" style="height: 72%" data-val="7.2%"><span>Mar</span></div>
+                    <div class="bar" style="height: 70%" data-val="7.0%"><span>May</span></div>
+                    <div class="bar active" style="height: 68%" data-val="6.8%"><span>Jun</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="trend-chart-card">
+                <h4>Average Blood Pressure</h4>
+                <div class="bp-tracker-mock">
+                  <div class="bp-reading warning">
+                    <strong>138/82</strong>
+                    <span>mmHg (Latest)</span>
+                  </div>
+                  <div class="bp-reading safe">
+                    <strong>120/80</strong>
+                    <span>mmHg (Target)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Records History & Search -->
+            <div class="records-history-box glass">
+              <div class="search-filter-row">
+                <div class="search-input-wrapper">
+                  <i data-lucide="search" class="search-icon"></i>
+                  <input type="text" id="record-search" placeholder="Search diagnosis, reports, doctors, or hospitals..." onkeyup="filterRecords(this.value)">
+                </div>
+              </div>
+              <div class="records-cards-list" id="records-list-container">
+                <!-- Dynamic Records list cards -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 6: NEW MEDICINE DISCOVERIES ==================== -->
+        <section id="discoveries-screen" class="app-screen">
+          <div class="screen-header">
+            <div>
+              <h2><i data-lucide="flask"></i> New Medicine Discovery Center</h2>
+              <p>Explore international breakthroughs, novel drug formulations, clinical trials, and availability.</p>
+            </div>
+          </div>
+          <div class="discoveries-cards-grid" id="discoveries-list-container">
+            <!-- Dynamic Discovery Cards -->
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 7: DISEASE KNOWLEDGE BASE ==================== -->
+        <section id="diseases-screen" class="app-screen">
+          <div class="screen-header">
+            <div>
+              <h2><i data-lucide="book-open-check"></i> Disease & Condition Knowledge Center</h2>
+              <p>Browse causes, symptoms, clinical diagnosis and treatment plans for various health issues.</p>
+            </div>
+          </div>
+          <div class="search-section glass">
+            <div class="search-input-wrapper">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" id="disease-search" placeholder="Search disease (e.g. Hypertension, Diabetes, Migraine)..." onkeyup="searchDiseases(this.value)">
+            </div>
+          </div>
+          <div class="diseases-container-list" id="diseases-list-container">
+            <!-- Dynamic Disease Cards -->
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 8: REMINDERS MANAGEMENT ==================== -->
+        <section id="reminders-screen" class="app-screen">
+          <div class="screen-header">
+            <h2>Daily Medication Tracker & Reminders</h2>
+            <button class="btn-primary" onclick="openAddReminderModal()"><i data-lucide="plus"></i> Add New Dose</button>
+          </div>
+          <div class="reminders-schedule-layout">
+            <div class="schedule-column glass" id="rem-morning">
+              <h3><i data-lucide="sunrise" class="morning-icon"></i> Morning</h3>
+              <div class="rem-list"></div>
+            </div>
+            <div class="schedule-column glass" id="rem-afternoon">
+              <h3><i data-lucide="sun" class="afternoon-icon"></i> Afternoon</h3>
+              <div class="rem-list"></div>
+            </div>
+            <div class="schedule-column glass" id="rem-evening">
+              <h3><i data-lucide="sunset" class="evening-icon"></i> Evening/Night</h3>
+              <div class="rem-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 9: LAB BOOKING ==================== -->
+        <section id="lab-screen" class="app-screen">
+          <div class="screen-header">
+            <h2>Book Diagnostic Laboratories & Home Testing</h2>
+          </div>
+          <div class="lab-booking-cards-grid">
+            <div class="lab-card glass">
+              <i data-lucide="droplet" class="test-icon blood"></i>
+              <h3>Complete Blood Count (CBC)</h3>
+              <p>Essential profile checking Red & White Blood cells, Platelets, and Hemoglobin levels.</p>
+              <div class="lab-footer">
+                <strong>₹349</strong>
+                <button class="btn-sm" onclick="bookLabTest('Complete Blood Count (CBC)', 349)">Book Home Sample</button>
+              </div>
+            </div>
+            <div class="lab-card glass">
+              <i data-lucide="activity" class="test-icon diabetes"></i>
+              <h3>HbA1c & Fasting Sugar</h3>
+              <p>Analyzes average blood glucose control over past 3 months. Essential for diabetic checks.</p>
+              <div class="lab-footer">
+                <strong>₹299</strong>
+                <button class="btn-sm" onclick="bookLabTest('HbA1c & Fasting Sugar', 299)">Book Home Sample</button>
+              </div>
+            </div>
+            <div class="lab-card glass">
+              <i data-lucide="scan" class="test-icon mri"></i>
+              <h3>MRI Scan (Brain/Joint)</h3>
+              <p>High-resolution diagnostic imaging booked at partner hospitals (Apollo/Fortis).</p>
+              <div class="lab-footer">
+                <strong>₹6,490</strong>
+                <button class="btn-sm" onclick="bookLabTest('MRI Scan (Brain)', 6490)">Schedule Scan</button>
+              </div>
+            </div>
+            <div class="lab-card glass">
+              <i data-lucide="shield-check" class="test-icon check"></i>
+              <h3>Full Body Wellness Shield</h3>
+              <p>Comprehensive profile containing 64 parameters (Liver, Kidney, Thyroid, Cholesterol).</p>
+              <div class="lab-footer">
+                <strong>₹1,499</strong>
+                <button class="btn-sm" onclick="bookLabTest('Full Body Wellness Shield', 1499)">Book Home Sample</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 10: USER PROFILE ==================== -->
+        <section id="profile-screen" class="app-screen">
+          <div class="screen-header">
+            <h2>My Health Profile & Insurance</h2>
+          </div>
+          <div class="profile-layout-grid">
+            <div class="profile-card glass">
+              <div class="profile-header-card">
+                <img id="profile-pic-large" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150&q=80" alt="Avatar">
+                <h3>Aarav Sharma</h3>
+                <p>Blood Group: <strong>O +ve</strong></p>
+                <span class="donor-badge">Registered Organ Donor</span>
+              </div>
+              <div class="profile-vitals-inputs">
+                <div class="input-row"><span>Age:</span><strong>68 Years</strong></div>
+                <div class="input-row"><span>Gender:</span><strong>Male</strong></div>
+                <div class="input-row"><span>Height:</span><strong>172 cm</strong></div>
+                <div class="input-row"><span>Weight:</span><strong>74 kg</strong></div>
+                <div class="input-row"><span>Chronic Conditions:</span><strong>Hypertension, Type 2 Diabetes</strong></div>
+                <div class="input-row"><span>Allergies:</span><strong>Penicillin, Peanuts</strong></div>
+              </div>
+            </div>
+
+            <!-- Insurance Card & Family Accounts -->
+            <div class="insurance-family-container">
+              <div class="insurance-card-box glass">
+                <div class="card-header">
+                  <h3><i data-lucide="shield-alert"></i> Health Insurance Policy</h3>
+                  <span class="badge badge-success">Cashless Active</span>
+                </div>
+                <div class="card-body">
+                  <div class="policy-details">
+                    <p>Provider: <strong>Star Health Care Gold</strong></p>
+                    <p>Policy Number: <strong>SHC-99882173</strong></p>
+                    <p>Coverage Limit: <strong>₹15,00,000</strong></p>
+                    <p>Claims Used: <strong>₹1,20,000</strong></p>
+                    <p>Expiration: <strong>April 15, 2027</strong></p>
+                  </div>
+                  <button class="btn-sm btn-primary" onclick="alert('Claim submitted. Verification code sent to Star Health Care API.')">Submit Direct Cashless Claim</button>
+                </div>
+              </div>
+
+              <!-- Family Members Accounts -->
+              <div class="family-card-box glass">
+                <div class="card-header">
+                  <h3><i data-lucide="users"></i> Family Members Profiles</h3>
+                  <button class="btn-sm" onclick="addNewFamilyMember()"><i data-lucide="plus"></i> Add</button>
+                </div>
+                <div class="card-body">
+                  <div class="family-grid-list" id="family-members-list">
+                    <!-- Dynamic family list -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN: BILLS & PAYMENTS ==================== -->
+        <section id="payments-screen" class="app-screen">
+          <div class="screen-header">
+            <div>
+              <h2><i data-lucide="credit-card"></i> Bills & Payments Center</h2>
+              <p>Review hospital bills, prescription orders, and diagnostic lab invoices. All billing receipts are synchronized to your mobile (+91 98765 43210) and registered email (aarav.sharma@email.com).</p>
+            </div>
+          </div>
+          
+          <div class="payments-container-layout" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px;">
+            <!-- Left Column: Pending Bills & Receipts -->
+            <div class="pending-bills-section glass" style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+              <h3>Pending Bills</h3>
+              <div id="pending-bills-list" style="display: flex; flex-direction: column; gap: 14px;">
+                <!-- Pending Bills list -->
+              </div>
+              
+              <h3 style="margin-top: 16px;">Payment History & Invoices</h3>
+              <div id="paid-bills-list" style="display: flex; flex-direction: column; gap: 12px; max-height: 240px; overflow-y: auto; padding-right:4px;">
+                <!-- Paid Bills list -->
+              </div>
+            </div>
+            
+            <!-- Right Column: Interactive Payment Portal -->
+            <div class="payment-portal-section glass" style="padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+              <h3>Checkout Gateway</h3>
+              <div id="checkout-bill-card" class="glass" style="padding: 16px; background: rgba(255,255,255,0.02); display: flex; flex-direction: column; gap: 10px;">
+                <p style="text-align: center; color: var(--text-muted);">Select a pending bill from the left list to begin payment checkout.</p>
+              </div>
+              
+              <div id="checkout-gateway-methods" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
+                <h4>Select Payment Mode</h4>
+                <div class="form-group">
+                  <select id="payment-method-select">
+                    <option value="UPI">UPI (GooglePay / PhonePe / Paytm)</option>
+                    <option value="Card">Credit / Debit Card (Stripe Gateway)</option>
+                    <option value="NetBanking">Net Banking</option>
+                    <option value="Insurance">Star Health Insurance Co-pay (Cashless)</option>
+                  </select>
+                </div>
+                <button class="btn-primary btn-large" style="width: 100%; justify-content: center; padding: 12px;" onclick="processBillPayment()">
+                  Complete Payment <i data-lucide="shield-check"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 11: ADMIN DASHBOARD ==================== -->
+        <section id="admin-screen" class="app-screen">
+          <div class="screen-header">
+            <div>
+              <h2><i data-lucide="shield-alert"></i> Central Command & Admin Dashboard</h2>
+              <p>Monitor real-time bed tracking, emergency SOS broadcasts, pharmacy stocks and clinic queue analytics.</p>
+            </div>
+          </div>
+
+          <div class="admin-grid-layout">
+            <!-- Active SOS Incidents -->
+            <div class="admin-panel glass alert-panel">
+              <h3>🚨 Active Emergency SOS Transmissions</h3>
+              <div class="sos-active-list" id="admin-sos-list">
+                <!-- Dynamic active SOS triggers -->
+              </div>
+            </div>
+
+            <!-- Analytics and metrics -->
+            <div class="admin-panel glass">
+              <h3>⚡ Live Clinical Operations Analytics</h3>
+              <div class="analytics-metrics-row">
+                <div class="metric-box">
+                  <strong>88%</strong>
+                  <span>ICU Bed Occupancy</span>
+                </div>
+                <div class="metric-box">
+                  <strong>4.2 mins</strong>
+                  <span>Average SOS Dispatch Time</span>
+                </div>
+                <div class="metric-box warning">
+                  <strong>3</strong>
+                  <span>Low-stock Pharmacy items</span>
+                </div>
+              </div>
+              <div class="admin-hospitals-beds-editor">
+                <h4>Resource Stock Panel</h4>
+                <div id="admin-hospitals-table"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Persistent 24/7 AI Medical Assistant Panel (Bottom-Right corner) -->
+  <div class="ai-chat-bubble" onclick="toggleAIChat()">
+    <i data-lucide="bot" id="ai-bubble-icon"></i>
+    <div class="ai-ping"></div>
+  </div>
+
+  <div class="ai-chat-panel glass hidden" id="ai-chat-container">
+    <div class="ai-chat-header">
+      <div class="ai-brand">
+        <i data-lucide="bot" class="pulse"></i>
+        <div>
+          <h4>MediVerse Health AI</h4>
+          <span class="online-indicator">Active & Ready</span>
+        </div>
+      </div>
+      <button class="icon-btn" onclick="toggleAIChat()"><i data-lucide="x"></i></button>
+    </div>
+    
+    <!-- Speech controls -->
+    <div class="ai-speech-control glass">
+      <button class="speak-btn" onclick="toggleSpeechRecognition()" id="mic-btn">
+        <i data-lucide="mic"></i> <span>Click to Speak (Multilingual)</span>
+      </button>
+    </div>
+
+    <!-- Chat Messages body -->
+    <div class="ai-chat-body" id="ai-chat-messages">
+      <div class="message system">
+        <p><strong>MediVerse AI:</strong> Hello! I am your clinical support helper. You can ask me about symptoms, explaining medical documents, ordering pills, finding hospital beds, or tracking BP. How can I help you today?</p>
+      </div>
+    </div>
+    
+    <!-- Document Upload Simulator for OCR -->
+    <div class="ocr-simulator-bar">
+      <label for="ocr-upload" class="ocr-label">
+        <i data-lucide="file-text"></i> Analyze Prescription/Report (OCR)
+      </label>
+      <input type="file" id="ocr-upload" class="hidden" onchange="simulateOCRAnalyze(this)">
+    </div>
+
+    <!-- Chat Input footer -->
+    <div class="ai-chat-footer">
+      <input type="text" id="ai-chat-input" placeholder="Ask anything..." onkeydown="if(event.key === 'Enter') sendAIChatMessage()">
+      <button class="btn-primary-circle" onclick="sendAIChatMessage()"><i data-lucide="send"></i></button>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="modal-overlay hidden">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3><i data-lucide="shopping-cart"></i> Shopping Cart</h3>
+        <button class="icon-btn" onclick="closeCartModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="cart-items-container">
+        <!-- Dynamic Cart Items -->
+      </div>
+      <div class="modal-footer">
+        <div class="cart-total-panel">
+          <span>Total Payable:</span>
+          <strong id="cart-total-price">₹0.00</strong>
+        </div>
+        <button class="btn-large btn-primary" onclick="checkoutPharmacyCart()">Pay and Place Order <i data-lucide="credit-card"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Record Upload Modal -->
+  <div id="record-modal" class="modal-overlay hidden">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3>Upload Medical Record</h3>
+        <button class="icon-btn" onclick="closeRecordUploadModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Category</label>
+          <select id="rec-upload-category">
+            <option value="Blood Test">Blood Test</option>
+            <option value="Urine Test">Urine Test</option>
+            <option value="MRI">MRI Scan</option>
+            <option value="CT Scan">CT Scan</option>
+            <option value="X-Ray">X-Ray</option>
+            <option value="ECG">ECG Report</option>
+            <option value="Prescription">Doctor Prescription</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Hospital/Lab Name</label>
+          <input type="text" id="rec-upload-hospital" placeholder="e.g. Apollo Diagnostics">
+        </div>
+        <div class="form-group">
+          <label>Consulting Doctor</label>
+          <input type="text" id="rec-upload-doctor" placeholder="e.g. Dr. Sandeep Mehta">
+        </div>
+        <div class="form-group">
+          <label>Summary / Findings</label>
+          <textarea id="rec-upload-summary" rows="3" placeholder="e.g. Cholesterol: 180mg/dL, Vitals normal."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Select File</label>
+          <input type="file" id="rec-upload-file">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeRecordUploadModal()">Cancel</button>
+        <button class="btn-primary" onclick="submitMedicalRecord()">Encrypt & Upload</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Reminder Modal -->
+  <div id="reminder-modal" class="modal-overlay hidden">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3>Add New Medicine Reminder</h3>
+        <button class="icon-btn" onclick="closeAddReminderModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Medicine Name</label>
+          <input type="text" id="rem-add-name" placeholder="e.g. Metformin 500mg">
+        </div>
+        <div class="form-group">
+          <label>Select Dose Time</label>
+          <select id="rem-add-time">
+            <option value="Morning (08:30 AM)">Morning (08:30 AM)</option>
+            <option value="Afternoon (01:30 PM)">Afternoon (01:30 PM)</option>
+            <option value="Evening (06:00 PM)">Evening (06:00 PM)</option>
+            <option value="Night (09:00 PM)">Night (09:00 PM)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Food Relation</label>
+          <select id="rem-add-food">
+            <option value="After Food">After Food</option>
+            <option value="Before Food">Before Food</option>
+            <option value="With Food">With Food</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeAddReminderModal()">Cancel</button>
+        <button class="btn-primary" onclick="submitNewReminder()">Set Reminder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tablet Details Modal -->
+  <div id="tablet-detail-modal" class="modal-overlay hidden">
+    <div class="modal-content glass" style="max-width: 600px; width: 90%;">
+      <div class="modal-header">
+        <h3 id="tab-modal-name" style="font-size: 1.25rem;">Tablet Details</h3>
+        <button class="icon-btn" onclick="closeTabletDetailModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:16px; overflow-y:auto; max-height:450px; padding: 10px 0;">
+        <div>
+          <h4 style="color:var(--primary); font-size:1.05rem; display:flex; align-items:center; gap:6px;"><i data-lucide="flask"></i> Active Ingredients</h4>
+          <p id="tab-modal-ingredients" style="font-size:0.85rem; color:var(--text-muted); margin-top:4px; line-height:1.4;"></p>
+        </div>
+        
+        <div class="details-divider"></div>
+        
+        <div>
+          <h4 style="color:var(--primary); font-size:1.05rem; display:flex; align-items:center; gap:6px;"><i data-lucide="user"></i> Founder / Lead Scientist Biodata</h4>
+          <p id="tab-modal-scientist-name" style="font-size:0.9rem; font-weight:700; margin-top:4px;"></p>
+          <p id="tab-modal-scientist-bio" style="font-size:0.85rem; color:var(--text-muted); margin-top:2px; line-height:1.4;"></p>
+        </div>
+        
+        <div class="details-divider"></div>
+        
+        <div>
+          <h4 style="color:var(--primary); font-size:1.05rem; display:flex; align-items:center; gap:6px;"><i data-lucide="shopping-bag"></i> Where It Is Available</h4>
+          <ul id="tab-modal-availability" style="font-size:0.85rem; color:var(--text-muted); padding-left:20px; list-style-type:disc; margin-top:4px; line-height:1.4; display:flex; flex-direction:column; gap:4px;">
+            <!-- list of locations -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet Map Script -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  
+  <!-- Main Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>

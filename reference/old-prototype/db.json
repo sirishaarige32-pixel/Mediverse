@@ -1,0 +1,425 @@
+{
+  "profile": {
+    "name": "Aarav Sharma",
+    "age": 68,
+    "gender": "Male",
+    "bloodGroup": "O +ve",
+    "height": "172 cm",
+    "weight": "74 kg",
+    "emergencyContact": {
+      "name": "Priya Sharma (Daughter)",
+      "phone": "+91 98765 43210"
+    },
+    "address": "402, Green Glen Layout, Bellandur, Bengaluru, Karnataka - 560103",
+    "insurance": {
+      "provider": "Star Health Care Gold",
+      "policyNumber": "SHC-99882173",
+      "coverageLimit": "₹15,00,000",
+      "claimsUsed": "₹1,20,000",
+      "expiryDate": "2027-04-15"
+    },
+    "allergies": ["Penicillin", "Peanuts"],
+    "chronicDiseases": ["Hypertension", "Type 2 Diabetes"],
+    "organDonor": "Registered Donor (ID: OD-9921)"
+  },
+  "familyMembers": [
+    { "id": "fam_1", "name": "Kanta Sharma", "relation": "Spouse", "age": 64, "bloodGroup": "A +ve", "conditions": "Arthritis" },
+    { "id": "fam_2", "name": "Priya Sharma", "relation": "Daughter", "age": 35, "bloodGroup": "O +ve", "conditions": "None" },
+    { "id": "fam_3", "name": "Kabir Sharma", "relation": "Grandson", "age": 8, "bloodGroup": "O +ve", "conditions": "Asthma" }
+  ],
+  "hospitals": [
+    {
+      "id": "hosp_1",
+      "name": "Apollo Super Speciality Hospital",
+      "type": "Private",
+      "rating": 4.8,
+      "distance": "1.2 km",
+      "duration": "5 mins",
+      "phone": "+91 80 4668 8888",
+      "emergency": true,
+      "openStatus": "Open 24/7",
+      "coords": [12.9279, 77.6830],
+      "overview": "Apollo Super Speciality Hospital is a state-of-the-art multi-speciality tertiary care facility offering world-class medical treatments with advanced infrastructure.",
+      "departments": ["Cardiology", "Neurology", "Pediatrics", "Emergency Care", "Orthopedics", "General Surgery"],
+      "resources": {
+        "icuBeds": { "total": 45, "available": 12 },
+        "generalBeds": { "total": 200, "available": 48 },
+        "ventilatorBeds": { "total": 25, "available": 6 },
+        "privateRooms": { "total": 50, "available": 9 },
+        "emergencyBeds": { "total": 15, "available": 4 },
+        "oxygenCylinders": 180,
+        "oxygenConcentrators": 45,
+        "mriSlots": 3,
+        "ctScanSlots": 5,
+        "xRaySlots": 12
+      },
+      "bloodBank": { "A+": "12 Units", "B+": "8 Units", "O+": "15 Units", "AB+": "4 Units", "O-": "2 Units" },
+      "facilities": ["Ambulance Service", "24/7 Pharmacy", "Cafeteria", "Valet Parking", "Cashless Insurance Partner"],
+      "images": ["/assets/hosp1_1.jpg", "/assets/hosp1_2.jpg"]
+    },
+    {
+      "id": "hosp_2",
+      "name": "Metro Government Medical College",
+      "type": "Government",
+      "rating": 4.2,
+      "distance": "2.8 km",
+      "duration": "12 mins",
+      "phone": "+91 80 2222 0101",
+      "emergency": true,
+      "openStatus": "Open 24/7",
+      "coords": [12.9360, 77.6740],
+      "overview": "Metro Government Medical College provides high-capacity, subsidized quality healthcare services to the general public. It houses top clinical academic experts and robust emergency trauma setups.",
+      "departments": ["General Medicine", "Pediatrics", "Obstetrics & Gynecology", "Trauma & Emergency", "Pulmonology"],
+      "resources": {
+        "icuBeds": { "total": 30, "available": 2 },
+        "generalBeds": { "total": 500, "available": 142 },
+        "ventilatorBeds": { "total": 15, "available": 1 },
+        "privateRooms": { "total": 10, "available": 0 },
+        "emergencyBeds": { "total": 30, "available": 8 },
+        "oxygenCylinders": 340,
+        "oxygenConcentrators": 90,
+        "mriSlots": 1,
+        "ctScanSlots": 2,
+        "xRaySlots": 15
+      },
+      "bloodBank": { "A+": "35 Units", "B+": "28 Units", "O+": "40 Units", "AB+": "10 Units", "O-": "5 Units" },
+      "facilities": ["24/7 Blood Bank", "Ambulance", "Subsidized Pharmacy", "Public Parking"],
+      "images": ["/assets/hosp2_1.jpg"]
+    },
+    {
+      "id": "hosp_3",
+      "name": "Fortis Health Heart Institute",
+      "type": "Private",
+      "rating": 4.7,
+      "distance": "3.5 km",
+      "duration": "15 mins",
+      "phone": "+91 80 6622 2333",
+      "emergency": true,
+      "openStatus": "Open 24/7",
+      "coords": [12.9210, 77.6950],
+      "overview": "Fortis Heart Institute is a premier cardiology and cardiac surgery hospital specializing in acute coronary emergencies, structural heart repairs, and complex vascular surgeries.",
+      "departments": ["Cardiology", "Cardiothoracic Surgery", "Vascular Surgery", "Emergency Medicine"],
+      "resources": {
+        "icuBeds": { "total": 35, "available": 18 },
+        "generalBeds": { "total": 120, "available": 34 },
+        "ventilatorBeds": { "total": 20, "available": 11 },
+        "privateRooms": { "total": 40, "available": 15 },
+        "emergencyBeds": { "total": 10, "available": 7 },
+        "oxygenCylinders": 150,
+        "oxygenConcentrators": 30,
+        "mriSlots": 4,
+        "ctScanSlots": 4,
+        "xRaySlots": 8
+      },
+      "bloodBank": { "A+": "18 Units", "B+": "12 Units", "O+": "25 Units", "AB+": "6 Units", "O-": "8 Units" },
+      "facilities": ["Cardiac Ambulance with ICU setup", "24/7 Emergency Rooms", "Cafeteria", "Pharmacy", "Insurance Helpdesk"],
+      "images": ["/assets/hosp3_1.jpg"]
+    }
+  ],
+  "doctors": [
+    {
+      "id": "doc_1",
+      "hospitalId": "hosp_1",
+      "name": "Dr. Sandeep Mehta",
+      "specialization": "Cardiologist",
+      "qualification": "MBBS, MD (Medicine), DM (Cardiology)",
+      "experience": "18 Years",
+      "rating": 4.9,
+      "consultationFee": 800,
+      "onlineConsult": true,
+      "offlineConsult": true,
+      "languages": ["English", "Hindi", "Punjabi"],
+      "biography": "Dr. Sandeep Mehta is a highly acclaimed cardiologist specializing in interventional cardiology, coronary angioplasty, and cardiac pacing devices.",
+      "education": "MD from AIIMS New Delhi, Fellowship in Cardiology from Mount Sinai, USA.",
+      "awards": "National Health Excellence Award 2023, Cardiologist of the Year.",
+      "workingHours": "09:00 AM - 04:00 PM",
+      "availability": "Available Today",
+      "nextSlot": "Tomorrow 10:15 AM",
+      "patientsWaiting": 3,
+      "queue": ["Aarav S.", "Raman D.", "Mohit K."]
+    },
+    {
+      "id": "doc_2",
+      "hospitalId": "hosp_1",
+      "name": "Dr. Anjali Rao",
+      "specialization": "Pediatrician",
+      "qualification": "MBBS, DCH, DNB (Pediatrics)",
+      "experience": "12 Years",
+      "rating": 4.8,
+      "consultationFee": 600,
+      "onlineConsult": true,
+      "offlineConsult": true,
+      "languages": ["English", "Kannada", "Telugu"],
+      "biography": "Dr. Anjali Rao is dedicated to providing high-quality healthcare for infants, kids, and adolescents. She has authored multiple papers on pediatric nutrition.",
+      "education": "MBBS from BMC Bangalore, DCH from Madras Medical College.",
+      "awards": "Rising Star in Pediatrics 2021",
+      "workingHours": "10:00 AM - 05:00 PM",
+      "availability": "On Leave",
+      "leaveReason": "Attending Medical Seminar",
+      "expectedReturn": "2026-07-10",
+      "nextSlot": "July 10, 10:00 AM",
+      "patientsWaiting": 0,
+      "queue": []
+    },
+    {
+      "id": "doc_3",
+      "hospitalId": "hosp_2",
+      "name": "Dr. Rajesh Gowda",
+      "specialization": "General Physician",
+      "qualification": "MBBS, MD (Internal Medicine)",
+      "experience": "22 Years",
+      "rating": 4.6,
+      "consultationFee": 200,
+      "onlineConsult": false,
+      "offlineConsult": true,
+      "languages": ["English", "Kannada", "Hindi", "Telugu"],
+      "biography": "Dr. Rajesh Gowda is a veteran internist managing acute and chronic multi-system diseases, infectious diseases, and eldercare medicine.",
+      "education": "MD from KMC Mangalore.",
+      "awards": "Public Health Service Star 2022",
+      "workingHours": "08:00 AM - 02:00 PM",
+      "availability": "Available Today",
+      "nextSlot": "Today 11:30 AM",
+      "patientsWaiting": 14,
+      "queue": ["Live Patient Queue - 14 in waiting"]
+    },
+    {
+      "id": "doc_4",
+      "hospitalId": "hosp_3",
+      "name": "Dr. Vikram Kirtane",
+      "specialization": "Cardiologist",
+      "qualification": "MBBS, MD, MCh (Cardiothoracic Surgery)",
+      "experience": "25 Years",
+      "rating": 4.9,
+      "consultationFee": 1000,
+      "onlineConsult": true,
+      "offlineConsult": true,
+      "languages": ["English", "Marathi", "Gujarati"],
+      "biography": "Dr. Vikram Kirtane is a leading cardiothoracic surgeon with over 5,000 successful open heart operations, heart transplants, and bypass surgeries.",
+      "education": "MCh from Grant Medical College, Mumbai; Fellowship at Royal College of Surgeons, UK.",
+      "awards": "Dhanvantari Award for Surgery",
+      "workingHours": "11:00 AM - 06:00 PM",
+      "availability": "Available Today",
+      "nextSlot": "Today 02:00 PM",
+      "patientsWaiting": 1,
+      "queue": ["Neelam G."]
+    }
+  ],
+  "medicines": [
+    {
+      "id": "med_1",
+      "name": "Metformin 500mg",
+      "type": "Diabetes",
+      "composition": "Metformin Hydrochloride",
+      "price": 45.0,
+      "discount": 10,
+      "availability": true,
+      "genericAlternative": "Glycomet 500mg (Price: ₹15.0)",
+      "uses": "Type 2 Diabetes mellitus treatment, helping control high blood sugar levels.",
+      "dosage": "Usually taken with meals as directed by doctor. Once or twice daily.",
+      "sideEffects": "Nausea, diarrhea, stomach upset, metallic taste.",
+      "warnings": "Avoid excessive alcohol intake while taking Metformin to prevent lactic acidosis.",
+      "storage": "Store in a cool dry place below 30°C.",
+      "manufacturer": "Cipla Ltd",
+      "expiry": "2028-09"
+    },
+    {
+      "id": "med_2",
+      "name": "Telmisartan 40mg",
+      "type": "Hypertension",
+      "composition": "Telmisartan",
+      "price": 85.0,
+      "discount": 15,
+      "availability": true,
+      "genericAlternative": "Telma 40 (Price: ₹35.0)",
+      "uses": "High blood pressure treatment and reducing cardiovascular risks.",
+      "dosage": "Once daily, with or without food. Preferable at the same time each day.",
+      "sideEffects": "Dizziness, fatigue, sinus pain, back pain.",
+      "warnings": "Not safe during pregnancy. Monitor kidney function and potassium levels.",
+      "storage": "Protect from moisture and heat.",
+      "manufacturer": "Sun Pharma Ltd",
+      "expiry": "2027-12"
+    },
+    {
+      "id": "med_3",
+      "name": "Atorvastatin 10mg",
+      "type": "Cholesterol",
+      "composition": "Atorvastatin Calcium",
+      "price": 110.0,
+      "discount": 5,
+      "availability": true,
+      "genericAlternative": "Atorva 10 (Price: ₹42.0)",
+      "uses": "Lowers 'bad' cholesterol (LDL) and triglycerides; raises 'good' cholesterol (HDL).",
+      "dosage": "Once daily at night, before or after food.",
+      "sideEffects": "Muscle pain, weakness, mild digestive complaints, altered blood sugar.",
+      "warnings": "Inform doctor immediately if you experience unexplained muscle pain or brown urine.",
+      "storage": "Keep away from children. Store below 25°C.",
+      "manufacturer": "Lupin Ltd",
+      "expiry": "2028-03"
+    },
+    {
+      "id": "med_4",
+      "name": "Amoxicillin 500mg",
+      "type": "Antibiotic",
+      "composition": "Amoxicillin Trihydrate",
+      "price": 72.0,
+      "discount": 20,
+      "availability": true,
+      "genericAlternative": "Mox 500 (Price: ₹25.0)",
+      "uses": "Bacterial infections including ears, throat, lungs, and urinary tract.",
+      "dosage": "Every 8 or 12 hours. Complete the full course even if you feel better.",
+      "sideEffects": "Nausea, skin rash, diarrhea.",
+      "warnings": "Do not take if you have a history of penicillin allergy.",
+      "storage": "Store in dry place, protect from light.",
+      "manufacturer": "Abbott India",
+      "expiry": "2027-06"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "apt_101",
+      "patientName": "Aarav Sharma",
+      "hospitalName": "Apollo Super Speciality Hospital",
+      "doctorName": "Dr. Sandeep Mehta",
+      "specialization": "Cardiologist",
+      "date": "2026-07-08",
+      "time": "10:15 AM",
+      "status": "Confirmed",
+      "qrCode": "APT-101-VAL-992",
+      "fee": 800
+    }
+  ],
+  "medicalRecords": [
+    {
+      "id": "rec_01",
+      "date": "2026-07-01",
+      "category": "Prescription",
+      "hospital": "Apollo Super Speciality Hospital (EHR Uploaded)",
+      "doctor": "Dr. Sandeep Mehta",
+      "diseaseName": "Type 2 Diabetes Mellitus & Hypertension",
+      "tablets": [
+        { "name": "Metformin 500mg", "timing": "Morning (After Food) & Afternoon (With Food)" },
+        { "name": "Telmisartan 40mg", "timing": "Morning (Before Food)" }
+      ],
+      "notes": "Vitals stable. Self-monitor BP weekly and fasting sugar once a week.",
+      "fileName": "prescription_july_apollo.pdf"
+    },
+    {
+      "id": "rec_02",
+      "date": "2026-06-12",
+      "category": "Prescription",
+      "hospital": "Fortis Health Heart Institute (EHR Uploaded)",
+      "doctor": "Dr. Vikram Kirtane",
+      "diseaseName": "Mild Ischemic Cardiac Strain",
+      "tablets": [
+        { "name": "Atorvastatin 10mg", "timing": "Night (After Food)" }
+      ],
+      "notes": "Limit fatty diets. Daily cardiac walks of 30 minutes advised.",
+      "fileName": "prescription_june_fortis.pdf"
+    }
+  ],
+  "reminders": [
+    { "id": "rem_1", "medName": "Telmisartan 40mg", "time": "Morning (08:30 AM)", "status": "Taken", "foodRelation": "After Food", "lastUpdated": "2026-07-07" },
+    { "id": "rem_2", "medName": "Metformin 500mg", "time": "Afternoon (01:30 PM)", "status": "Taken", "foodRelation": "With Food", "lastUpdated": "2026-07-07" },
+    { "id": "rem_3", "medName": "Atorvastatin 10mg", "time": "Night (09:00 PM)", "status": "Missed", "foodRelation": "After Food", "lastUpdated": "2026-07-06" }
+  ],
+  "discoveries": [
+    {
+      "id": "disc_1",
+      "name": "Cardiotech Stem-Z",
+      "disease": "Congestive Heart Failure",
+      "discoveryDate": "2026-01-14",
+      "trialStatus": "Phase III Clinical Trials",
+      "approvalStatus": "FDA Fast Track Approved",
+      "country": "United States",
+      "institute": "Harvard Stem Cell Institute",
+      "leadScientist": "Dr. Elizabeth Vance",
+      "scientistBio": "Dr. Vance is a Professor of Stem Cell Biology at Harvard. Winner of Lasker Award 2025. Over 120 peer-reviewed papers on myocardial cellular division.",
+      "ingredients": "microRNA-142 activator molecules, synthetic polypeptide-G3 factors, lipid nanoparticle carriers, sucrose buffers.",
+      "whereAvailable": ["Apollo Super Speciality Pharmacy (Bellandur Branch)", "St. Jude Trauma Pharmacy Store", "MediVerse Premier online prescription hub"],
+      "howItWorks": "Triggers local stem cells inside the myocardium to divide and form new functional muscle tissue.",
+      "price": "Expected ₹2.4 Lakhs per course"
+    },
+    {
+      "id": "disc_2",
+      "name": "AmyloShield-D",
+      "disease": "Alzheimer's Disease",
+      "discoveryDate": "2025-10-08",
+      "trialStatus": "Phase II Trial Complete",
+      "approvalStatus": "Pending Approval",
+      "country": "Germany",
+      "institute": "Max Planck Institute of Neurobiology",
+      "leadScientist": "Prof. Hans-Werner Kock",
+      "scientistBio": "Prof. Kock is the Director of Neuro-degeneration research at Max Planck Institute, Leipzig. Recipient of Brain Prize 2024.",
+      "ingredients": "Beta-Amyloid targeting monoclonal antibody, microcrystalline cellulose, monohydrate lactose binders.",
+      "whereAvailable": ["Fortis Central Heart Pharmacy (Koramangala Branch)", "MediVerse Premier online prescription hub", "Metro Government College Main Dispensary"],
+      "howItWorks": "A monoclonal antibody that targets and dismantles beta-amyloid plaques.",
+      "price": "Expected ₹1.8 Lakhs per dose"
+    }
+  ],
+  "diseases": [
+    {
+      "id": "dis_1",
+      "name": "Hypertension (High Blood Pressure)",
+      "symptoms": ["Headaches", "Shortness of breath", "Nosebleeds", "Dizziness", "Chest pain"],
+      "causes": "High salt intake, lack of physical exercise, obesity, genetics, chronic stress, smoking.",
+      "stages": "Stage 1: 130-139 / 80-89 mmHg. Stage 2: 140/90 mmHg or higher. Crisis: >180 / >120 mmHg.",
+      "diagnosis": "Regular blood pressure monitoring, Electrocardiogram (ECG), kidney function testing.",
+      "treatment": "Lifestyle modifications (DASH diet, exercise), medications (ACE inhibitors, Beta blockers, ARBs like Telmisartan).",
+      "prevention": "Maintain healthy weight, limit sodium (salt) below 1,500mg per day, manage stress.",
+      "doctors": ["Dr. Sandeep Mehta", "Dr. Vikram Kirtane"],
+      "hospitals": ["Apollo Super Speciality Hospital", "Fortis Health Heart Institute"],
+      "faqs": [
+        { "q": "Can hypertension be cured?", "a": "It can rarely be completely 'cured' but can be fully managed through lifestyle changes and regular medication." },
+        { "q": "What is the best exercise for BP?", "a": "Aerobic exercises like brisk walking, cycling, and swimming for 30 minutes daily are highly recommended." }
+      ]
+    },
+    {
+      "id": "dis_2",
+      "name": "Type 2 Diabetes Mellitus",
+      "symptoms": ["Increased thirst", "Frequent urination", "Extreme hunger", "Unexplained weight loss", "Fatigue", "Blurry vision"],
+      "causes": "Insulin resistance where body cells fail to respond effectively to insulin, often combined with obesity and inactivity.",
+      "stages": "Prediabetes (HbA1c 5.7% - 6.4%), Active Diabetes (HbA1c 6.5% or higher).",
+      "diagnosis": "Fast Blood Sugar test, HbA1c test, Oral Glucose Tolerance Test.",
+      "treatment": "Diet planning, regular monitoring, oral medicines (Metformin), insulin therapy if advanced.",
+      "prevention": "Eat fiber-rich foods, exercise regularly, lose excess visceral fat.",
+      "doctors": ["Dr. Rajesh Gowda"],
+      "hospitals": ["Metro Government Medical College"],
+      "faqs": [
+        { "q": "Does sugar cause diabetes directly?", "a": "Eating sugar does not directly cause diabetes, but a high-calorie diet leads to obesity, which is the primary driver of insulin resistance." }
+      ]
+    }
+  ],
+  "orders": [],
+  "sosAlerts": [],
+  "bills": [
+    {
+      "id": "bill_01",
+      "provider": "Apollo Super Speciality Hospital",
+      "type": "Clinical Consultation & Vitals",
+      "date": "2026-07-06",
+      "amount": 1200,
+      "items": ["Cardiology Consult (Dr. Sandeep Mehta): ₹800", "ECG Scan Telemetry: ₹400"],
+      "status": "Unpaid"
+    },
+    {
+      "id": "bill_02",
+      "provider": "Fortis Health Diagnostics",
+      "type": "Laboratory Scan",
+      "date": "2026-06-25",
+      "amount": 6490,
+      "items": ["MRI Brain Scan (Contrast): ₹6490"],
+      "status": "Paid",
+      "transactionId": "TXN-998821",
+      "paidVia": "Star Health Insurance"
+    },
+    {
+      "id": "bill_03",
+      "provider": "MediVerse Pharmacy",
+      "type": "Prescription Delivery",
+      "date": "2026-07-07",
+      "amount": 130,
+      "items": ["Telmisartan 40mg (1 strip): ₹85", "Metformin 500mg (1 strip): ₹45"],
+      "status": "Unpaid"
+    }
+  ]
+}
