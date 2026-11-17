@@ -21,7 +21,11 @@ import {
   HeartPulse,
   Bed,
   Activity,
-  QrCode
+  QrCode,
+  ShoppingBag,
+  Percent,
+  TrendingDown,
+  Pill
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext.js';
 import { useAuth } from '../../context/AuthContext.js';
@@ -38,7 +42,6 @@ export const PatientHome: React.FC = () => {
 
   const [selectedHospital, setSelectedHospital] = useState<Hospital | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [queueProgress, setQueueProgress] = useState(14); // current token serving is 12, user is 14
 
   // Sample verified hospitals nearby
   const verifiedHospitals: Hospital[] = [
@@ -95,6 +98,40 @@ export const PatientHome: React.FC = () => {
     },
   ];
 
+  // Featured Pharmacy Discounts for the Home Radar
+  const featuredDiscounts = [
+    {
+      name: 'Augmentin 625 Duo Tablet',
+      brand: 'GSK Pharmaceuticals',
+      mrp: 204.00,
+      price: 153.00,
+      discount: 25,
+      savings: 51.00,
+      pharmacy: 'Apollo Pharmacy',
+      pack: 'Strip of 10 tablets',
+    },
+    {
+      name: 'Telma 40 Tablet',
+      brand: 'Glenmark Pharmaceuticals',
+      mrp: 290.00,
+      price: 203.00,
+      discount: 30,
+      savings: 87.00,
+      pharmacy: 'MedPlus Health',
+      pack: 'Strip of 30 tablets',
+    },
+    {
+      name: 'Pan-D Capsule PR',
+      brand: 'Alkem Laboratories',
+      mrp: 220.00,
+      price: 154.00,
+      discount: 30,
+      savings: 66.00,
+      pharmacy: 'Netmeds Partner',
+      pack: 'Strip of 15 capsules',
+    },
+  ];
+
   const handleAnnounceToken = () => {
     const speechMap = {
       en: 'Token number 12 is currently being served by Doctor Ramesh Kumar in Room 204. Your token is number 14. Estimated wait time is approximately 8 minutes.',
@@ -132,7 +169,7 @@ export const PatientHome: React.FC = () => {
               Welcome back, <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyanAccent-400 to-brand-400">{user?.fullName || 'Arigela Patient'}</span>
             </h1>
             <p className="text-sm text-slate-300">
-              Discover verified local hospitals, book OPD doctor slots, track live tokens in your language, and control your medical records securely.
+              Discover verified local hospitals, compare discounted pharmacy prices, track live tokens in your language, and control your medical records securely.
             </p>
           </div>
 
@@ -155,7 +192,7 @@ export const PatientHome: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search hospitals by name, specialty, pin code, or doctor..."
+              placeholder="Search hospitals, doctors, medicines, or specialties..."
               className="w-full pl-12 pr-28 py-3.5 rounded-2xl bg-navy-950/80 border border-navy-700 text-white placeholder-slate-400 focus:outline-none focus:border-cyanAccent-400 focus:ring-2 focus:ring-cyanAccent-400/20 text-sm transition-all"
             />
             <button
@@ -167,13 +204,17 @@ export const PatientHome: React.FC = () => {
           </div>
           <div className="flex flex-wrap items-center gap-2 mt-2.5 text-xs text-slate-400">
             <span className="text-slate-400 font-medium">Quick Suggestions:</span>
-            {['Cardiologist', 'Apollo Hospital', 'Pediatrician', 'ICU Beds Near Me', 'General OPD'].map((tag) => (
+            {['Cardiologist', 'Apollo Hospital', 'Medicine Discounts', 'ICU Beds Near Me', 'General OPD'].map((tag) => (
               <button
                 key={tag}
                 type="button"
                 onClick={() => {
                   setSearchQuery(tag);
-                  navigate(`/patient/hospitals?search=${encodeURIComponent(tag)}`);
+                  if (tag === 'Medicine Discounts') {
+                    navigate('/patient/pharmacy');
+                  } else {
+                    navigate(`/patient/hospitals?search=${encodeURIComponent(tag)}`);
+                  }
                 }}
                 className="px-2.5 py-1 rounded-lg bg-navy-800/80 hover:bg-navy-700/80 border border-navy-700 text-slate-300 hover:text-cyanAccent-400 transition"
               >
@@ -294,7 +335,7 @@ export const PatientHome: React.FC = () => {
         </div>
       </div>
 
-      {/* 3. Quick Action Feature Grid */}
+      {/* 3. Quick Action Feature Grid (6 Balanced Columns) */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
@@ -325,6 +366,15 @@ export const PatientHome: React.FC = () => {
               iconColor: 'text-brand-400'
             },
             {
+              to: '/patient/pharmacy',
+              icon: ShoppingBag,
+              title: 'Pharmacy Marketplace',
+              subtitle: 'Compare & Save up to 70%',
+              glow: 'hover:border-emerald-500/50 hover:bg-emerald-500/5',
+              badge: 'Best Discounts',
+              iconColor: 'text-emerald-400'
+            },
+            {
               to: '/patient/appointments',
               icon: Calendar,
               title: t('my_appointments'),
@@ -350,15 +400,6 @@ export const PatientHome: React.FC = () => {
               glow: 'hover:border-purple-500/50 hover:bg-purple-500/5',
               badge: 'Encrypted',
               iconColor: 'text-purple-400'
-            },
-            {
-              to: '/patient/assistant',
-              icon: Bot,
-              title: t('ai_voice_assistant'),
-              subtitle: 'Trilingual AI Help',
-              glow: 'hover:border-rose-500/50 hover:bg-rose-500/5',
-              badge: 'Voice & Text',
-              iconColor: 'text-rose-400'
             },
           ].map((item, idx) => {
             const Icon = item.icon;
@@ -388,7 +429,69 @@ export const PatientHome: React.FC = () => {
         </div>
       </div>
 
-      {/* 4. Verified Hospitals Nearby (With Live Bed Availability) */}
+      {/* 4. Best Pharmacy Discounts & Generic Alternatives Section */}
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <Percent className="h-5 w-5 text-emerald-400" />
+              <span>Pharmacy Discounts & Generic Savings</span>
+            </h2>
+            <p className="text-xs text-slate-400">
+              Verified daily medicine prices compared across licensed pharmacies (Apollo, MedPlus, Jan Aushadhi)
+            </p>
+          </div>
+          <Link
+            to="/patient/pharmacy"
+            className="text-xs text-cyanAccent-400 hover:text-cyanAccent-300 font-semibold flex items-center gap-1"
+          >
+            <span>Explore All Medicines</span>
+            <ChevronRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {featuredDiscounts.map((med, i) => (
+            <Link
+              key={i}
+              to="/patient/pharmacy"
+              className="rounded-2xl border border-navy-700 bg-navy-900/90 p-5 flex flex-col justify-between hover:border-navy-600 transition shadow-md group"
+            >
+              <div className="space-y-2">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="space-y-0.5 truncate">
+                    <h3 className="font-bold text-white text-sm group-hover:text-cyanAccent-300 transition truncate">
+                      {med.name}
+                    </h3>
+                    <p className="text-[11px] text-slate-400 truncate">{med.brand} · {med.pack}</p>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-extrabold shrink-0">
+                    {med.discount}% OFF
+                  </span>
+                </div>
+
+                <div className="p-2.5 rounded-xl bg-navy-850 border border-navy-800 flex items-center justify-between text-xs">
+                  <span className="text-slate-400 truncate">{med.pharmacy}</span>
+                  <span className="text-brand-400 font-bold">Save ₹{med.savings.toFixed(2)}</span>
+                </div>
+              </div>
+
+              <div className="pt-3 mt-3 border-t border-navy-800 flex items-center justify-between">
+                <div>
+                  <span className="text-xl font-mono font-black text-white">₹{med.price.toFixed(2)}</span>
+                  <span className="text-xs text-slate-400 line-through ml-2">MRP ₹{med.mrp.toFixed(2)}</span>
+                </div>
+                <span className="text-xs font-bold text-cyanAccent-400 flex items-center gap-0.5">
+                  <span>Compare</span>
+                  <ChevronRight className="h-3 w-3" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* 5. Verified Hospitals Nearby (With Live Bed Availability) */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
@@ -486,7 +589,7 @@ export const PatientHome: React.FC = () => {
         </div>
       </div>
 
-      {/* 5. Health Tip & Multilingual Voice Guidance Callout */}
+      {/* 6. Health Tip Notice */}
       <div className="rounded-2xl border border-navy-700 bg-gradient-to-r from-navy-900 via-navy-850 to-navy-900 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5">
           <div className="p-3 rounded-2xl bg-brand-500/10 border border-brand-500/30 text-brand-400 shrink-0">

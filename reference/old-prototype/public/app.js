@@ -872,7 +872,7 @@ async function fetchMedicines(query) {
 }
 
 async function fetchReminders() {
-  state.reminders = await apiFetch('/api/reminders');
+  state.reminders = [];
 }
 
 async function fetchRecords() {

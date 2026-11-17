@@ -222,17 +222,7 @@
           <!-- Quick Action Panels Grid -->
           <div class="dashboard-grid">
             
-            <!-- Medicine Reminders -->
-            <div class="grid-card glass">
-              <div class="card-header">
-                <h3><i data-lucide="bell-ring"></i> Medicine Reminders</h3>
-                <span class="badge badge-success" id="reminder-count">2 Today</span>
-              </div>
-              <div class="card-body" id="dashboard-reminders">
-                <!-- Dynamic Content -->
-              </div>
-              <button class="btn-full text-link" onclick="openScreen('reminders-screen')">Manage Schedules <i data-lucide="arrow-right"></i></button>
-            </div>
+
 
             <!-- Nearby Hospitals Card -->
             <div class="grid-card glass">
@@ -592,27 +582,7 @@
           </div>
         </section>
 
-        <!-- ==================== SCREEN 8: REMINDERS MANAGEMENT ==================== -->
-        <section id="reminders-screen" class="app-screen">
-          <div class="screen-header">
-            <h2>Daily Medication Tracker & Reminders</h2>
-            <button class="btn-primary" onclick="openAddReminderModal()"><i data-lucide="plus"></i> Add New Dose</button>
-          </div>
-          <div class="reminders-schedule-layout">
-            <div class="schedule-column glass" id="rem-morning">
-              <h3><i data-lucide="sunrise" class="morning-icon"></i> Morning</h3>
-              <div class="rem-list"></div>
-            </div>
-            <div class="schedule-column glass" id="rem-afternoon">
-              <h3><i data-lucide="sun" class="afternoon-icon"></i> Afternoon</h3>
-              <div class="rem-list"></div>
-            </div>
-            <div class="schedule-column glass" id="rem-evening">
-              <h3><i data-lucide="sunset" class="evening-icon"></i> Evening/Night</h3>
-              <div class="rem-list"></div>
-            </div>
-          </div>
-        </section>
+
 
         <!-- ==================== SCREEN 9: LAB BOOKING ==================== -->
         <section id="lab-screen" class="app-screen">
@@ -923,42 +893,7 @@
     </div>
   </div>
 
-  <!-- Add Reminder Modal -->
-  <div id="reminder-modal" class="modal-overlay hidden">
-    <div class="modal-content glass">
-      <div class="modal-header">
-        <h3>Add New Medicine Reminder</h3>
-        <button class="icon-btn" onclick="closeAddReminderModal()"><i data-lucide="x"></i></button>
-      </div>
-      <div class="modal-body">
-        <div class="form-group">
-          <label>Medicine Name</label>
-          <input type="text" id="rem-add-name" placeholder="e.g. Metformin 500mg">
-        </div>
-        <div class="form-group">
-          <label>Select Dose Time</label>
-          <select id="rem-add-time">
-            <option value="Morning (08:30 AM)">Morning (08:30 AM)</option>
-            <option value="Afternoon (01:30 PM)">Afternoon (01:30 PM)</option>
-            <option value="Evening (06:00 PM)">Evening (06:00 PM)</option>
-            <option value="Night (09:00 PM)">Night (09:00 PM)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Food Relation</label>
-          <select id="rem-add-food">
-            <option value="After Food">After Food</option>
-            <option value="Before Food">Before Food</option>
-            <option value="With Food">With Food</option>
-          </select>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-secondary" onclick="closeAddReminderModal()">Cancel</button>
-        <button class="btn-primary" onclick="submitNewReminder()">Set Reminder</button>
-      </div>
-    </div>
-  </div>
+
 
   <!-- Tablet Details Modal -->
   <div id="tablet-detail-modal" class="modal-overlay hidden">

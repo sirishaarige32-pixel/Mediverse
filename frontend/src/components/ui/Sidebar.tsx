@@ -22,7 +22,8 @@ import {
   FileBadge,
   Eye,
   Settings,
-  ShieldAlert
+  ShieldAlert,
+  ShoppingBag
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.js';
 import { useLanguage } from '../../context/LanguageContext.js';
@@ -41,6 +42,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenVoiceAssistant }) => {
     { to: '/patient', label: 'Home Dashboard', icon: LayoutDashboard, end: true },
     { to: '/patient/hospitals', label: 'Hospital Finder', icon: Building2 },
     { to: '/patient/doctors', label: 'Doctor Finder', icon: UserCheck },
+    { to: '/patient/pharmacy', label: 'Pharmacy & Discounts', icon: ShoppingBag },
     { to: '/patient/appointments', label: 'Appointments', icon: Calendar },
     { to: '/patient/queue', label: 'Live Queue Tokens', icon: Layers },
     { to: '/patient/records', label: 'Medical Records', icon: FileText },

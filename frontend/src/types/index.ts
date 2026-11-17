@@ -95,3 +95,66 @@ export interface MedicalRecord {
   doctorName?: string;
   hospitalName?: string;
 }
+
+export interface PharmacyOffering {
+  pharmacyId: string;
+  pharmacyName: string;
+  isVerified: boolean;
+  distanceKm?: number;
+  sellingPrice: number;
+  mrp: number;
+  discountPercent: number;
+  savings: number;
+  stockStatus: 'IN_STOCK' | 'LOW_STOCK' | 'OUT_OF_STOCK';
+  deliveryAvailable: boolean;
+  deliveryTime?: string;
+  isSponsored?: boolean;
+}
+
+export interface Medicine {
+  id: string;
+  name: string;
+  brand: string;
+  genericName: string;
+  activeIngredient: string;
+  strength: string;
+  dosageForm: 'TABLET' | 'CAPSULE' | 'SYRUP' | 'INJECTION' | 'INHALER' | 'DROPS' | 'OINTMENT';
+  packSize: string;
+  mrp: number;
+  sellingPrice: number;
+  discountPercent: number;
+  savings: number;
+  pharmacyName: string;
+  pharmacyId: string;
+  stockStatus: 'IN_STOCK' | 'LOW_STOCK' | 'OUT_OF_STOCK';
+  prescriptionRequired: boolean;
+  lastPriceUpdate: string;
+  rating?: number;
+  reviewsCount?: number;
+  popularityScore: number;
+  category: 'CARDIOLOGY' | 'DIABETES' | 'ANTIBIOTIC' | 'ANALGESIC' | 'GASTRO' | 'RESPIRATORY' | 'VITAMINS' | 'SKINCARE';
+  manufacturer: string;
+  description: string;
+  safetyAdvice?: {
+    warnings: string[];
+    sideEffects: string[];
+    dosageInstruction: string;
+  };
+  pharmacyOfferings: PharmacyOffering[];
+  genericEquivalent?: {
+    id: string;
+    name: string;
+    brand: string;
+    mrp: number;
+    sellingPrice: number;
+    discountPercent: number;
+    savings: number;
+    pharmacyName: string;
+  };
+}
+
+export interface CartItem {
+  medicine: Medicine;
+  quantity: number;
+  selectedPharmacy: PharmacyOffering;
+}

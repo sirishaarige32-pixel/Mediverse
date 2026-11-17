@@ -204,33 +204,7 @@ app.get('/api/medicines', (req, res) => {
   res.json(filtered);
 });
 
-// 6. Medicine Reminders
-app.get('/api/reminders', (req, res) => {
-  res.json(db.reminders);
-});
 
-app.post('/api/reminders/:id/status', (req, res) => {
-  const reminder = db.reminders.find(r => r.id === req.params.id);
-  if (!reminder) return res.status(404).json({ error: "Reminder not found" });
-  reminder.status = req.body.status; // Taken, Skipped, Missed
-  reminder.lastUpdated = new Date().toISOString().split('T')[0];
-  writeDB(db);
-  res.json({ success: true, reminder });
-});
-
-app.post('/api/reminders', (req, res) => {
-  const newReminder = {
-    id: 'rem_' + Date.now(),
-    medName: req.body.medName,
-    time: req.body.time,
-    status: 'Scheduled',
-    foodRelation: req.body.foodRelation || 'After Food',
-    lastUpdated: new Date().toISOString().split('T')[0]
-  };
-  db.reminders.push(newReminder);
-  writeDB(db);
-  res.status(201).json({ success: true, reminder: newReminder });
-});
 
 // 7. Medical Records
 app.get('/api/medical-records', (req, res) => {

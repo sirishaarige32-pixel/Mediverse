@@ -12,6 +12,7 @@ import { FamilyProfiles } from './portals/patient/FamilyProfiles.js';
 import { PatientProfile } from './portals/patient/PatientProfile.js';
 import { VoiceAssistant } from './portals/patient/VoiceAssistant.js';
 import { EmergencySos } from './portals/patient/EmergencySos.js';
+import { PharmacyMarketplace } from './portals/patient/PharmacyMarketplace.js';
 import { DoctorDashboard } from './portals/doctor/DoctorDashboard.js';
 import { HospitalDashboard } from './portals/hospital/HospitalDashboard.js';
 import { AdminDashboard } from './portals/admin/AdminDashboard.js';
@@ -27,6 +28,7 @@ export const App: React.FC = () => {
         <Route path="/patient" element={<PatientHome />} />
         <Route path="/patient/hospitals" element={<HospitalFinder />} />
         <Route path="/patient/doctors" element={<DoctorDirectory />} />
+        <Route path="/patient/pharmacy" element={<PharmacyMarketplace />} />
         <Route path="/patient/appointments" element={<AppointmentsPage />} />
         <Route path="/patient/book" element={<AppointmentsPage />} />
         <Route path="/patient/queue" element={<QueueTokens />} />

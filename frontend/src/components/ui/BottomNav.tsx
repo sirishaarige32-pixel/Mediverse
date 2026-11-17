@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Building2, UserCheck, Calendar, Layers, Bot, Activity } from 'lucide-react';
+import { LayoutDashboard, Building2, UserCheck, Calendar, Layers, Bot, Activity, ShoppingBag } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext.js';
 import { useAuth } from '../../context/AuthContext.js';
 
@@ -12,7 +12,7 @@ export const BottomNav: React.FC = () => {
     { to: '/patient', label: 'Home', icon: LayoutDashboard, end: true },
     { to: '/patient/hospitals', label: 'Hospitals', icon: Building2 },
     { to: '/patient/doctors', label: 'Doctors', icon: UserCheck },
-    { to: '/patient/appointments', label: 'Bookings', icon: Calendar },
+    { to: '/patient/pharmacy', label: 'Pharmacy', icon: ShoppingBag },
     { to: '/patient/queue', label: 'Tokens', icon: Layers },
     { to: '/patient/assistant', label: 'AI Voice', icon: Bot },
   ];
