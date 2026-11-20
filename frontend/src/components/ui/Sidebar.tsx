@@ -23,7 +23,17 @@ import {
   Eye,
   Settings,
   ShieldAlert,
-  ShoppingBag
+  ShoppingBag,
+  FlaskConical,
+  CreditCard,
+  BookOpen,
+  Microscope,
+  CheckCircle2,
+  History,
+  Network,
+  UserCog,
+  HeartPulse,
+  Receipt
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.js';
 import { useLanguage } from '../../context/LanguageContext.js';
@@ -47,9 +57,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenVoiceAssistant }) => {
     { to: '/patient/queue', label: 'Live Queue Tokens', icon: Layers },
     { to: '/patient/records', label: 'Medical Records', icon: FileText },
     { to: '/patient/consent', label: 'Consent Management', icon: ShieldCheck },
+    { to: '/patient/discovery', label: 'Discovery Center', icon: Microscope },
+    { to: '/patient/wiki', label: 'Disease Wiki', icon: BookOpen },
+    { to: '/patient/bills', label: 'Bills & Payments', icon: CreditCard },
     { to: '/patient/family', label: 'Family Profiles', icon: Users },
     { to: '/patient/assistant', label: 'AI Health Assistant', icon: Bot },
     { to: '/patient/profile', label: 'My Profile', icon: User },
+    { to: '/patient/settings', label: 'Settings', icon: Settings },
   ];
 
   // 2. Doctor Portal Navigation
@@ -59,6 +73,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenVoiceAssistant }) => {
     { to: '/doctor/appointments', label: 'Consultations Roster', icon: Calendar },
     { to: '/doctor/schedule', label: 'My OPD Schedule', icon: Clock },
     { to: '/doctor/requests', label: 'Schedule Requests', icon: ClipboardList },
+    { to: '/doctor/lab-orders', label: 'Lab Orders & Prescriptions', icon: FlaskConical },
     { to: '/doctor/records', label: 'Authorized Records', icon: FileText },
     { to: '/doctor/profile', label: 'Doctor Credentials', icon: UserCheck },
   ];
@@ -70,15 +85,33 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenVoiceAssistant }) => {
     { to: '/hospital/opd', label: 'OPD Slots & Schedule', icon: Calendar },
     { to: '/hospital/tokens', label: 'Walk-In Dispenser', icon: PlusCircle },
     { to: '/hospital/doctors', label: 'Staff Doctors', icon: UserCheck },
+    { to: '/hospital/staff', label: 'Hospital Staff', icon: UserCog },
     { to: '/hospital/leaves', label: 'Leave Approvals', icon: ClipboardList },
+    { to: '/hospital/lab', label: 'Hospital Diagnostic Lab', icon: FlaskConical },
+    { to: '/hospital/bills', label: 'Billing Console', icon: Receipt },
+    { to: '/hospital/analytics', label: 'Hospital Analytics & Beds', icon: HeartPulse },
     { to: '/hospital/verification', label: 'Hospital Accreditation', icon: FileBadge },
   ];
 
-  // 4. Platform Admin Navigation
+  // 4. Laboratory Diagnostics Portal Navigation
+  const labLinks = [
+    { to: '/lab', label: 'Laboratory Overview', icon: LayoutDashboard, end: true },
+    { to: '/lab/orders', label: 'Test Orders Management', icon: ClipboardList },
+    { to: '/lab/specimens', label: 'Sample Collection', icon: Microscope },
+    { to: '/lab/upload', label: 'Upload & Enter Results', icon: PlusCircle },
+    { to: '/lab/approvals', label: 'Supervisor Approvals', icon: CheckCircle2 },
+    { to: '/lab/reports', label: 'Finalized Reports', icon: FileText },
+    { to: '/lab/history', label: 'Report Version History', icon: History },
+    { to: '/lab/integrations', label: 'LIS & Connectors', icon: Network },
+    { to: '/lab/staff', label: 'Lab Staff & Privileges', icon: Users },
+  ];
+
+  // 5. Platform Admin Navigation
   const adminLinks = [
     { to: '/admin', label: 'Platform Console', icon: LayoutDashboard, end: true },
     { to: '/admin/hospitals', label: 'Hospital Verifications', icon: Building2 },
     { to: '/admin/doctors', label: 'Doctor Registrations', icon: UserCheck },
+    { to: '/admin/integrations', label: 'Integration Status', icon: Network },
     { to: '/admin/audit', label: 'Security & Audit Trail', icon: ShieldAlert },
     { to: '/admin/metrics', label: 'Ecosystem Analytics', icon: Activity },
   ];
@@ -86,8 +119,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenVoiceAssistant }) => {
   const currentLinks =
     role === 'DOCTOR'
       ? doctorLinks
-      : role === 'HOSPITAL_ADMIN'
+      : role === 'HOSPITAL_ADMIN' || role === 'HOSPITAL_STAFF' || role === 'RECEPTIONIST'
       ? hospitalLinks
+      : role === 'LAB_SUPERVISOR' || role === 'LAB_TECHNICIAN'
+      ? labLinks
       : role === 'PLATFORM_ADMIN'
       ? adminLinks
       : patientLinks;
@@ -110,7 +145,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenVoiceAssistant }) => {
       {/* Navigation List */}
       <div className="flex-1 py-4 px-3 space-y-1 overflow-y-auto">
         <div className={`px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 ${collapsed ? 'text-center' : ''}`}>
-          {collapsed ? 'NAV' : `${role.replace('_ADMIN', '')} NAVIGATION`}
+          {collapsed ? 'NAV' : `${role.replace('_ADMIN', '').replace(/_/g, ' ')} NAVIGATION`}
         </div>
 
         {currentLinks.map((link) => {

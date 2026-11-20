@@ -1,0 +1,55 @@
+{
+  "overview": {
+    "title": "डॉक्टर क्लिनिकल डेस्क व ओपीडी कमांड",
+    "subtitle": "अपनी लाइव कतार प्रबंधित करें, स्वास्थ्य रिकॉर्ड देखें और पर्चे जारी करें।",
+    "doctor_switcher": "सक्रिय डॉक्टर प्रोफ़ाइल",
+    "specialization_label": "विशेषज्ञता",
+    "room_label": "परामर्श कक्ष",
+    "today_opd_summary": "आज का क्लीनिक विवरण",
+    "patients_waiting_count": "लाउंज में प्रतीक्षारत",
+    "completed_count": "पूर्ण परामर्श",
+    "in_cabin_title": "केबिन में वर्तमान मरीज",
+    "seated_time": "{mins} मिनट से उपस्थित",
+    "patient_name": "मरीज का नाम",
+    "patient_vitals": "वाइटल्स: BP {bp} | पल्स {pulse} bpm | SpO2 {spo2}% | तापमान {temp}°F",
+    "chief_complaint": "मुख्य शिकायत",
+    "no_patient_in_cabin": "केबिन वर्तमान में खाली है। कतार आगे बढ़ाने के लिए 'अगले मरीज को बुलाएं' दबाएं।",
+    "completed_today": "आज पूर्ण परामर्श",
+    "patients_waiting": "कतार में प्रतीक्षारत मरीज",
+    "call_next": "अगले मरीज को बुलाएं"
+  },
+  "prescription": {
+    "pad_title": "क्लिनिकल पर्चा पैड",
+    "pad_subtitle": "लैब और फार्मेसी से जुड़ा सत्यापित डिजिटल पर्चा जारी करें।",
+    "diagnosis_label": "रोग निदान व क्लिनिकल निष्कर्ष",
+    "diagnosis_placeholder": "क्लिनिकल मूल्यांकन या नोट्स दर्ज करें...",
+    "medications_title": "निर्धारित दवाएं",
+    "drug_name": "दवा का नाम व शक्ति",
+    "dosage": "मात्रा (उदा: 1 गोली)",
+    "frequency": "लेने का समय (उदा: दिन में 2 बार भोजन के बाद)",
+    "duration": "अवधि (उदा: 5 दिन)",
+    "add_drug_btn": "+ दवा जोड़ें",
+    "order_labs_title": "लैब जांच का आदेश दें",
+    "doctor_notes": "चिकित्सक की सलाह व निर्देश",
+    "sign_prescription_btn": "डिजिटल हस्ताक्षर कर पर्चा जारी करें",
+    "digital_signature_stamp": "सत्यापित डिजिटल प्रमाणपत्र संलग्न"
+  },
+  "queue": {
+    "table_title": "आज का ओपीडी कतार रजिस्टर",
+    "token_col": "टोकन",
+    "patient_col": "मरीज का नाम",
+    "age_gender_col": "आयु/लिंग",
+    "scheduled_time_col": "समय",
+    "priority_col": "प्राथमिकता",
+    "status_col": "कतार स्थिति",
+    "actions_col": "कार्यवाही",
+    "call_btn": "बुलाएं",
+    "skip_btn": "छोड़ें",
+    "complete_btn": "पूर्ण करें"
+  },
+  "history": {
+    "records_title": "मरीज का स्वास्थ्य इतिहास व पिछली जांचें",
+    "consent_granted_badge": "ABDM मरीज की अनुमति सत्यापित",
+    "consent_missing_alert": "पुराने रिकॉर्ड्स देखने के लिए मरीज की सहमति अनिवार्य है।"
+  }
+}

@@ -666,4 +666,132 @@ describe('MediVerse AI - PostgreSQL Schema v0.3 Automated Test Suite', () => {
     expect(hist.new_status).toBe('VERIFIED');
     expect(hist.reviewer_user_id).toBe(adminUser);
   });
+
+  // 21. Lab Specimen Collection Workflow Test
+  it('21. Test Lab Specimen Collection: updating specimen status automatically updates lab_order to SAMPLE_COLLECTED', () => {
+    const hospId = crypto.randomUUID();
+    const patientUser = crypto.randomUUID();
+    const patientId = crypto.randomUUID();
+    const orderId = crypto.randomUUID();
+    const specimenId = crypto.randomUUID();
+    const techUser = crypto.randomUUID();
+
+    db.public.none(`
+      INSERT INTO hospital (id, name, registration_number, phone, address_line, city, district, state, pin_code)
+      VALUES ('${hospId}', 'Diagnostic Hub Hospital', 'REG-DHUB-1', '+918011223344', '12 Lab Rd', 'Hyderabad', 'Hyderabad', 'Telangana', '500001');
+
+      INSERT INTO app_user (id, phone, full_name, role)
+      VALUES ('${patientUser}', '+919876543201', 'Lab Patient Test', 'PATIENT');
+
+      INSERT INTO patient (id, user_id, full_name)
+      VALUES ('${patientId}', '${patientUser}', 'Lab Patient Test');
+
+      INSERT INTO app_user (id, phone, full_name, role)
+      VALUES ('${techUser}', '+919876543202', 'Lab Tech Kumar', 'HOSPITAL_STAFF');
+
+      INSERT INTO lab_order (id, order_number, hospital_id, patient_id, test_name, test_code, category, priority, status)
+      VALUES ('${orderId}', 'ORD-LAB-001', '${hospId}', '${patientId}', 'Complete Blood Count (CBC)', 'CBC-001', 'Hematology', 'ROUTINE', 'ORDERED');
+
+      INSERT INTO lab_specimen (id, lab_order_id, specimen_type, status, barcode)
+      VALUES ('${specimenId}', '${orderId}', 'WHOLE_BLOOD', 'PENDING', 'SPEC-BARCODE-999');
+    `);
+
+    // Perform specimen collection
+    db.public.none(`SELECT record_sample_collection('${specimenId}', '${techUser}');`);
+
+    // Check specimen status
+    const spec = db.public.one(`SELECT status, collected_by_id FROM lab_specimen WHERE id = '${specimenId}';`);
+    expect(spec.status).toBe('COLLECTED');
+    expect(spec.collected_by_id).toBe(techUser);
+
+    // Check order status updated
+    const order = db.public.one(`SELECT status FROM lab_order WHERE id = '${orderId}';`);
+    expect(order.status).toBe('SAMPLE_COLLECTED');
+  });
+
+  // 22. Lab Report Upload & Versioning Workflow Test
+  it('22. Test Lab Report Upload: uploading report creates medical record version and requires supervisor approval', () => {
+    const hospId = crypto.randomUUID();
+    const patientUser = crypto.randomUUID();
+    const patientId = crypto.randomUUID();
+    const orderId = crypto.randomUUID();
+    const techUser = crypto.randomUUID();
+    const fileId = crypto.randomUUID();
+
+    db.public.none(`
+      INSERT INTO hospital (id, name, registration_number, phone, address_line, city, district, state, pin_code)
+      VALUES ('${hospId}', 'Diagnostic Hub Hospital 2', 'REG-DHUB-2', '+918011223345', '14 Lab Rd', 'Hyderabad', 'Hyderabad', 'Telangana', '500001');
+
+      INSERT INTO app_user (id, phone, full_name, role)
+      VALUES ('${patientUser}', '+919876543203', 'Lab Patient Test 2', 'PATIENT');
+
+      INSERT INTO patient (id, user_id, full_name)
+      VALUES ('${patientId}', '${patientUser}', 'Lab Patient Test 2');
+
+      INSERT INTO app_user (id, phone, full_name, role)
+      VALUES ('${techUser}', '+919876543204', 'Lab Tech Sarah', 'HOSPITAL_STAFF');
+
+      INSERT INTO file_object (id, storage_bucket, storage_key, file_name, file_size_bytes, mime_type, sha256_hash, uploaded_by)
+      VALUES ('${fileId}', 'mediverse-lab', 'lab/cbc-report.pdf', 'cbc-report.pdf', 1024, 'application/pdf', 'hash123', '${techUser}');
+
+      INSERT INTO lab_order (id, order_number, hospital_id, patient_id, test_name, test_code, category, priority, status)
+      VALUES ('${orderId}', 'ORD-LAB-002', '${hospId}', '${patientId}', 'Lipid Panel', 'LIP-001', 'Biochemistry', 'ROUTINE', 'SAMPLE_COLLECTED');
+    `);
+
+    // Upload lab report
+    const uploadRes = db.public.one(`
+      SELECT upload_lab_report('${orderId}', '${fileId}', '${techUser}', 'Lipid panel results within normal range') AS record_id;
+    `);
+    const recordId = uploadRes.record_id;
+    expect(recordId).toBeDefined();
+
+    // Verify medical record exists
+    const rec = db.public.one(`SELECT * FROM medical_record WHERE id = '${recordId}';`);
+    expect(rec.record_category).toBe('LAB_REPORT');
+    expect(rec.patient_id).toBe(patientId);
+
+    // Verify medical record version exists
+    const ver = db.public.one(`SELECT * FROM medical_record_version WHERE medical_record_id = '${recordId}';`);
+    expect(ver.version_number).toBe(1);
+    expect(ver.verification_source).toBe('PENDING_VERIFICATION');
+
+    // Verify lab_order transitioned to PENDING_SUPERVISOR_APPROVAL
+    const order = db.public.one(`SELECT status FROM lab_order WHERE id = '${orderId}';`);
+    expect(order.status).toBe('PENDING_SUPERVISOR_APPROVAL');
+  });
+
+  // 23. Lab Supervisor Approval Workflow Test
+  it('23. Test Lab Supervisor Approval: supervisor approval finalizes the report', () => {
+    const hospId = crypto.randomUUID();
+    const patientUser = crypto.randomUUID();
+    const patientId = crypto.randomUUID();
+    const orderId = crypto.randomUUID();
+    const supUser = crypto.randomUUID();
+
+    db.public.none(`
+      INSERT INTO hospital (id, name, registration_number, phone, address_line, city, district, state, pin_code)
+      VALUES ('${hospId}', 'Diagnostic Hub Hospital 3', 'REG-DHUB-3', '+918011223346', '16 Lab Rd', 'Hyderabad', 'Hyderabad', 'Telangana', '500001');
+
+      INSERT INTO app_user (id, phone, full_name, role)
+      VALUES ('${patientUser}', '+919876543205', 'Lab Patient Test 3', 'PATIENT');
+
+      INSERT INTO patient (id, user_id, full_name)
+      VALUES ('${patientId}', '${patientUser}', 'Lab Patient Test 3');
+
+      INSERT INTO app_user (id, phone, full_name, role)
+      VALUES ('${supUser}', '+919876543206', 'Dr. Supervisor Rao', 'HOSPITAL_ADMIN');
+
+      INSERT INTO lab_order (id, order_number, hospital_id, patient_id, test_name, test_code, category, priority, status)
+      VALUES ('${orderId}', 'ORD-LAB-003', '${hospId}', '${patientId}', 'HbA1c Glycated Hemoglobin', 'HBA1C-01', 'Biochemistry', 'ROUTINE', 'PENDING_SUPERVISOR_APPROVAL');
+    `);
+
+    // Approve report
+    db.public.none(`
+      SELECT supervisor_review_report('${orderId}', '${supUser}', 'APPROVE', 'Results verified against calibration standards');
+    `);
+
+    // Verify status is FINALIZED
+    const order = db.public.one(`SELECT status FROM lab_order WHERE id = '${orderId}';`);
+    expect(order.status).toBe('FINALIZED');
+  });
 });

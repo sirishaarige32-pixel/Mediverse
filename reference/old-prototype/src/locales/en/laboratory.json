@@ -1,0 +1,42 @@
+{
+  "overview": {
+    "title": "Diagnostic Laboratory & Pathology Management",
+    "subtitle": "Sample tracking, analytical parameter entry, and supervisor review desk.",
+    "active_orders": "Active Test Orders",
+    "collection_pending": "Collection Pending",
+    "awaiting_signoff": "Awaiting Pathologist Sign-off",
+    "finalized_today": "Finalized & Released Reports"
+  },
+  "orders": {
+    "title": "Diagnostic Test Orders Register",
+    "order_id": "Order ID",
+    "patient": "Patient",
+    "test_profile": "Test Profile",
+    "prescribed_by": "Referred By",
+    "sample_type": "Specimen",
+    "status": "LIS Status",
+    "actions": "Actions",
+    "checkin_sample": "Check-in Sample",
+    "enter_results": "Enter Results",
+    "view_report": "View Report"
+  },
+  "parameter_entry": {
+    "title": "Analytical Findings & Reference Range Entry",
+    "test_name": "Investigation: {name}",
+    "parameter_col": "Biomarker Parameter",
+    "value_col": "Observed Value",
+    "unit_col": "Unit",
+    "reference_col": "Normal Reference Range",
+    "evaluation_col": "Clinical Status",
+    "technician_notes": "Technician Observations",
+    "anti_self_approval_note": "Technician Self-Approval Guard: All uploaded findings must be independently approved by Chief Pathologist.",
+    "submit_btn": "Submit to Chief Pathologist"
+  },
+  "review": {
+    "title": "Pathologist Review & Digital Verification",
+    "subtitle": "Review technician analytical results and apply authorized digital signature.",
+    "approve_btn": "Approve & Release Report",
+    "reject_btn": "Reject & Request Retest",
+    "supervisor_badge": "NABL Certified Pathologist Sign-off"
+  }
+}

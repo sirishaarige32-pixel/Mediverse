@@ -1,0 +1,23 @@
+{
+  "name": "mediverse-ai",
+  "version": "1.0.0",
+  "description": "MediVerse AI — Autonomous Clinical Ecosystem & Next-Gen EMR",
+  "main": "reference/old-prototype/server.js",
+  "scripts": {
+    "start": "node reference/old-prototype/server.js",
+    "test": "node reference/old-prototype/test_hospital_map_leaflet.js",
+    "test:all": "cd reference/old-prototype && node test_hospital_map_leaflet.js && node test_resend_integration.js && node test_openfda_integration.js && node test_gemini_integration.js && node test_module3_appointments_doctors_schedules.js && node scripts/test_17_workflows.js"
+  },
+  "keywords": [
+    "healthcare",
+    "emr",
+    "gemini-ai",
+    "openfda",
+    "resend",
+    "leaflet",
+    "openstreetmap",
+    "dpdp-act"
+  ],
+  "author": "MediVerse AI Team",
+  "license": "UNLICENSED"
+}

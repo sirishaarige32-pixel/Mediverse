@@ -1,0 +1,55 @@
+{
+  "overview": {
+    "title": "Physician Clinical Desk & OPD Command",
+    "subtitle": "Manage your live queue, review electronic health records, and issue signed prescriptions.",
+    "doctor_switcher": "Active Doctor Profile",
+    "specialization_label": "Specialization",
+    "room_label": "Consultation Cabin",
+    "today_opd_summary": "Today's Clinic Telemetry",
+    "patients_waiting_count": "Waiting in Lounge",
+    "completed_count": "Consultations Completed",
+    "in_cabin_title": "Current Patient in Cabin",
+    "seated_time": "Seated for {mins} mins",
+    "patient_name": "Patient Name",
+    "patient_vitals": "Clinical Vitals: BP {bp} | Pulse {pulse} bpm | SpO2 {spo2}% | Temp {temp}°F",
+    "chief_complaint": "Chief Complaint",
+    "no_patient_in_cabin": "Cabin is currently empty. Click 'Call Next Patient' to advance queue.",
+    "completed_today": "Consultations Completed Today",
+    "patients_waiting": "Patients in Waiting Queue",
+    "call_next": "Call Next Patient"
+  },
+  "prescription": {
+    "pad_title": "Clinical Prescription Pad",
+    "pad_subtitle": "Issue verifiable digital prescription with automated pharmacy and lab dispatch.",
+    "diagnosis_label": "Clinical Diagnosis & Findings",
+    "diagnosis_placeholder": "Enter clinical assessment, differential diagnosis or notes...",
+    "medications_title": "Prescribed Medications",
+    "drug_name": "Medication & Strength",
+    "dosage": "Dosage (e.g. 1 Tablet)",
+    "frequency": "Frequency (e.g. Twice daily after meals)",
+    "duration": "Duration (e.g. 5 days)",
+    "add_drug_btn": "+ Add Drug Item",
+    "order_labs_title": "Order Laboratory Investigations",
+    "doctor_notes": "Physician Advice & Follow-up Instructions",
+    "sign_prescription_btn": "Sign & Issue Digital Prescription",
+    "digital_signature_stamp": "Attending Physician Digital Certificate Attached"
+  },
+  "queue": {
+    "table_title": "Today's OPD Queue Register",
+    "token_col": "Token",
+    "patient_col": "Patient",
+    "age_gender_col": "Age/Gender",
+    "scheduled_time_col": "Slot",
+    "priority_col": "Priority",
+    "status_col": "Queue Status",
+    "actions_col": "Action",
+    "call_btn": "Call",
+    "skip_btn": "Skip",
+    "complete_btn": "Complete"
+  },
+  "history": {
+    "records_title": "Patient Health Vault & Diagnostic History",
+    "consent_granted_badge": "ABDM Patient Consent Verified Active",
+    "consent_missing_alert": "Patient consent required to access historical cross-hospital records."
+  }
+}

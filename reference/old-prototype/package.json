@@ -4,11 +4,16 @@
   "description": "MediVerse AI - Next Gen Digital Healthcare Ecosystem",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "db:seed:demo": "node scripts/seed_demo.js",
+    "db:clean:demo": "node scripts/clean_demo.js"
   },
   "dependencies": {
+    "argon2": "^0.45.2",
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
-    "express": "^4.19.2"
+    "express": "^4.19.2",
+    "firebase-admin": "^14.5.1"
   },
   "author": "Antigravity",
   "license": "ISC"

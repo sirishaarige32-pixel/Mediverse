@@ -1,0 +1,39 @@
+{
+  "overview": {
+    "title": "Platform Administration & Governance",
+    "subtitle": "System-wide hospital verification, statutory compliance, and audit log analysis.",
+    "total_hospitals": "Registered Hospitals",
+    "active_doctors": "Active Doctors",
+    "consultations_today": "Consultations Completed Today",
+    "abdm_status": "ABDM Sandbox Bridge Status",
+    "security_status": "Platform Security: NOMINAL",
+    "completed_today": "Completed Today",
+    "patients_waiting": "Patients Waiting",
+    "active_opd_sessions": "Active OPD Sessions"
+  },
+  "hospitals": {
+    "title": "Hospital Verification & Provisioning",
+    "invite_title": "Provision New Hospital Account",
+    "hospital_name": "Hospital Entity Name",
+    "city": "City / District",
+    "email": "Superintendent Official Email",
+    "phone": "Official Telephone",
+    "invite_btn": "Issue Official Activation Token",
+    "pending_review_title": "Pending Statutory Verifications",
+    "license_no": "Clinical Establishment Reg. No.",
+    "nabh_status": "NABH Accreditation Status",
+    "review_docs_btn": "Review Regulatory Filings",
+    "approve_btn": "Grant Verified Status",
+    "reject_btn": "Reject Verification"
+  },
+  "audit": {
+    "title": "Immutable Security & Consent Audit Trail",
+    "subtitle": "Cryptographically verified trail of all cross-hospital records access and administrative actions.",
+    "timestamp": "Timestamp",
+    "actor": "Executing Actor",
+    "action": "Security Event",
+    "target": "Target Resource",
+    "status": "Result",
+    "hipaa_notice": "Compliant with Digital Personal Data Protection Act & ABDM Security Guidelines"
+  }
+}

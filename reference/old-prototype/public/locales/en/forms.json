@@ -1,0 +1,10 @@
+{
+  "validation": {
+    "required": "This field is required.",
+    "invalid_email": "Please enter a valid email address.",
+    "invalid_phone": "Please enter a valid 10-digit mobile number.",
+    "select_doctor": "Please select an attending doctor.",
+    "select_department": "Please select a department.",
+    "enter_patient_name": "Patient name cannot be empty."
+  }
+}

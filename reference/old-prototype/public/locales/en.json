@@ -1,0 +1,406 @@
+{
+  "common": {
+    "brand": "MediVerse AI",
+    "tagline": "Your Comprehensive Digital Health Ecosystem",
+    "buttons": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "confirm": "Confirm & Execute",
+      "close": "Close",
+      "delete": "Delete",
+      "edit": "Edit",
+      "submit": "Submit",
+      "search": "Search",
+      "filter": "Filter",
+      "download": "Download",
+      "view": "View Details",
+      "print": "Print Slip",
+      "back": "Back",
+      "next": "Next",
+      "refresh": "Refresh Data",
+      "book_now": "Book Now",
+      "call_next": "Call Next Patient",
+      "complete_visit": "Complete Consultation",
+      "mark_delayed": "Mark Delayed",
+      "sign_prescription": "Sign & Issue Prescription",
+      "dispense_token": "Dispense Walk-in Token",
+      "approve": "Approve & Sign",
+      "reject": "Reject Report",
+      "add_to_cart": "Add to Cart",
+      "checkout": "Proceed to Checkout",
+      "grant_consent": "Grant Consent",
+      "revoke_consent": "Revoke Access"
+    },
+    "status": {
+      "confirmed": "Confirmed",
+      "pending": "Pending",
+      "waiting": "Waiting in Queue",
+      "in_consultation": "In Consultation",
+      "in_progress": "In Progress",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "delayed": "Delayed",
+      "no_show": "No Show",
+      "verified": "Verified",
+      "unverified": "Unverified",
+      "active": "Active",
+      "inactive": "Inactive",
+      "normal": "Normal Range",
+      "borderline": "Borderline",
+      "critical": "Critical Alert",
+      "urgent": "Urgent Priority",
+      "paid": "Paid",
+      "unpaid": "Unpaid",
+      "pending_approval": "Awaiting Sign-off",
+      "finalized": "Report Finalized",
+      "collection_pending": "Collection Pending"
+    },
+    "portal_names": {
+      "patient": "Patient Portal",
+      "doctor": "Doctor Portal",
+      "hospital": "Hospital Portal",
+      "laboratory": "Laboratory Portal",
+      "admin": "Platform Admin"
+    },
+    "roles": {
+      "patient": "Patient",
+      "doctor": "Attending Doctor",
+      "hospital": "Hospital Administrator",
+      "laboratory": "Lab Technician",
+      "pathologist": "Chief Pathologist",
+      "admin": "System Administrator"
+    },
+    "time": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "yesterday": "Yesterday",
+      "mins": "mins",
+      "hours": "hours",
+      "days": "days",
+      "now": "Just now"
+    },
+    "general": {
+      "loading": "Loading information...",
+      "error": "An error occurred",
+      "success": "Action completed successfully",
+      "warning": "Attention Required",
+      "empty": "No records found",
+      "not_available": "N/A",
+      "required": "Required",
+      "optional": "Optional",
+      "total": "Total",
+      "actions": "Actions",
+      "status": "Status",
+      "date": "Date",
+      "time": "Time"
+    }
+  },
+  "patient": {
+    "dashboard": {
+      "welcome": "Welcome back, {name}",
+      "subtitle": "Here is your live health overview and clinic schedule.",
+      "active_appointment_title": "Active OPD Consultation",
+      "no_active_appointment": "You have no active appointment scheduled for today.",
+      "book_new_appointment": "Book OPD Appointment",
+      "recent_lab_reports": "Recent Laboratory Reports",
+      "verified_hospitals_nearby": "Nearby Verified Hospitals",
+      "pharmacy_savings": "Pharmacy & Generic Savings",
+      "medical_vault_summary": "Encrypted Health Vault",
+      "vitals_bp": "Blood Pressure",
+      "vitals_sugar": "Blood Glucose",
+      "vitals_hba1c": "HbA1c Trend"
+    },
+    "appointments": {
+      "title": "My Appointments & Live OPD Queue",
+      "subtitle": "Manage your consultations and track your real-time clinic queue token.",
+      "token_number": "Your Token Number",
+      "patients_ahead": "Patients Ahead",
+      "estimated_wait": "Estimated Waiting Time",
+      "current_serving": "Current Serving Token",
+      "doctor_label": "Consulting Specialist",
+      "department_label": "Department",
+      "room_label": "Consultation Room",
+      "appointment_date": "Appointment Date",
+      "appointment_time": "Scheduled Slot",
+      "scheduled_title": "Scheduled Consultations",
+      "history_title": "Completed Consultation History",
+      "view_pass": "View Digital Pass",
+      "track_queue": "Track Live Queue",
+      "cancel_btn": "Cancel Appointment",
+      "empty_appointments": "No upcoming appointments found. Book with our verified specialists.",
+      "prescription_available": "Prescription Signed & Available",
+      "view_prescription": "View Prescription"
+    },
+    "queue_stepper": {
+      "step_booked": "Token Dispensed",
+      "step_checked_in": "Checked In at Clinic",
+      "step_waiting": "Waiting in Lounge",
+      "step_called": "Called to Cabin",
+      "step_in_consultation": "In Consultation",
+      "step_completed": "Visit Completed"
+    },
+    "finder": {
+      "title": "GPS Hospital & Emergency Finder",
+      "subtitle": "Locate verified hospitals, check real-time ICU beds, and book OPD slots.",
+      "search_placeholder": "Search hospital name, specialty or city...",
+      "emergency_filter": "24/7 Emergency Only",
+      "icu_filter": "Available ICU Beds",
+      "distance_km": "{dist} away",
+      "icu_beds_count": "ICU Beds: {avail}/{total} Available",
+      "general_beds_count": "General Ward: {avail}/{total} Available",
+      "book_consultation": "Book Consultation"
+    },
+    "pharmacy": {
+      "title": "Verified Pharmacy Marketplace & Savings",
+      "subtitle": "Compare branded medicines with PMBJP Jan Aushadhi generic equivalents.",
+      "search_placeholder": "Search by brand name, salt composition, or symptom...",
+      "best_discounts": "Best Discounts Today",
+      "highest_savings": "Highest ₹ Savings",
+      "generic_alternatives": "Government-Certified Jan Aushadhi Generics",
+      "save_percent": "Save up to {percent}%",
+      "branded_price": "Branded MRP: ₹{price}",
+      "generic_price": "Generic Price: ₹{price}",
+      "order_generic": "Order Generic Alternative",
+      "cart_total": "Cart Total: ₹{total}"
+    },
+    "records": {
+      "title": "Encrypted Medical Records Vault",
+      "subtitle": "ABDM-compliant digital health locker for blood reports, scans and prescriptions.",
+      "upload_btn": "Upload Medical File",
+      "filter_all": "All Documents",
+      "filter_blood": "Diagnostic Reports",
+      "filter_scans": "Imaging Scans",
+      "filter_rx": "Prescriptions",
+      "category_label": "Category",
+      "facility_label": "Healthcare Facility",
+      "doctor_label": "Authorizing Doctor",
+      "download_btn": "Download Document",
+      "grant_cross_hospital": "Manage Cross-Hospital Access"
+    },
+    "lab_booking": {
+      "title": "Direct Diagnostic Laboratory Booking",
+      "subtitle": "Search NABL-accredited test profiles, compare rates, and book home collection.",
+      "test_catalogue": "Diagnostic Test Catalogue",
+      "fasting_instructions": "Preparation Protocol: {instructions}",
+      "accreditation": "NABL Accredited & Certified",
+      "book_test_btn": "Book Diagnostic Test",
+      "turnaround_time": "Turnaround Time: {hours} Hours"
+    }
+  },
+  "doctor": {
+    "overview": {
+      "title": "Physician Clinical Desk & OPD Command",
+      "subtitle": "Manage your live queue, review electronic health records, and issue signed prescriptions.",
+      "doctor_switcher": "Active Doctor Profile",
+      "specialization_label": "Specialization",
+      "room_label": "Consultation Cabin",
+      "today_opd_summary": "Today's Clinic Telemetry",
+      "patients_waiting_count": "Waiting in Lounge",
+      "completed_count": "Consultations Completed",
+      "in_cabin_title": "Current Patient in Cabin",
+      "seated_time": "Seated for {mins} mins",
+      "patient_name": "Patient Name",
+      "patient_vitals": "Clinical Vitals: BP {bp} | Pulse {pulse} bpm | SpO2 {spo2}% | Temp {temp}°F",
+      "chief_complaint": "Chief Complaint",
+      "no_patient_in_cabin": "Cabin is currently empty. Click 'Call Next Patient' to advance queue."
+    },
+    "prescription": {
+      "pad_title": "Clinical Prescription Pad",
+      "pad_subtitle": "Issue verifiable digital prescription with automated pharmacy and lab dispatch.",
+      "diagnosis_label": "Clinical Diagnosis & Findings",
+      "diagnosis_placeholder": "Enter clinical assessment, differential diagnosis or notes...",
+      "medications_title": "Prescribed Medications",
+      "drug_name": "Medication & Strength",
+      "dosage": "Dosage (e.g. 1 Tablet)",
+      "frequency": "Frequency (e.g. Twice daily after meals)",
+      "duration": "Duration (e.g. 5 days)",
+      "add_drug_btn": "+ Add Drug Item",
+      "order_labs_title": "Order Laboratory Investigations",
+      "doctor_notes": "Physician Advice & Follow-up Instructions",
+      "sign_prescription_btn": "Sign & Issue Digital Prescription",
+      "digital_signature_stamp": "Attending Physician Digital Certificate Attached"
+    },
+    "queue": {
+      "table_title": "Today's OPD Queue Register",
+      "token_col": "Token",
+      "patient_col": "Patient",
+      "age_gender_col": "Age/Gender",
+      "scheduled_time_col": "Slot",
+      "priority_col": "Priority",
+      "status_col": "Queue Status",
+      "actions_col": "Action",
+      "call_btn": "Call",
+      "skip_btn": "Skip",
+      "complete_btn": "Complete"
+    },
+    "history": {
+      "records_title": "Patient Health Vault & Diagnostic History",
+      "consent_granted_badge": "ABDM Patient Consent Verified Active",
+      "consent_missing_alert": "Patient consent required to access historical cross-hospital records."
+    }
+  },
+  "hospital": {
+    "overview": {
+      "title": "Hospital Operations & Bed Resource Command",
+      "subtitle": "Real-time bed allocation, walk-in token dispensation, and duty roster control.",
+      "select_hospital": "Select Hospital Facility",
+      "total_beds_title": "Bed & ICU Resource Tracker",
+      "general_ward": "General Ward Beds",
+      "icu_beds": "Critical Care ICU Beds",
+      "ventilator_beds": "Ventilator Supported Beds",
+      "oxygen_cylinders": "Medical Oxygen Reserves",
+      "available_count": "{avail} Vacant",
+      "total_capacity": "{total} Total",
+      "save_and_broadcast": "Save & Broadcast Resource Updates"
+    },
+    "walkin": {
+      "title": "OPD Walk-in Registration & Slip Dispenser",
+      "subtitle": "Generate instant queue tokens for walk-in patients visiting clinic counters.",
+      "patient_name": "Patient Full Name",
+      "phone_number": "Contact Number",
+      "age_gender": "Age & Gender",
+      "department": "Clinical Department",
+      "doctor": "Consulting Specialist",
+      "priority": "Triage Priority Level",
+      "normal": "Normal (Standard Queue)",
+      "senior": "Senior Citizen (Priority)",
+      "emergency": "Emergency (Immediate Triage)",
+      "dispense_btn": "Dispense Walk-in Token & Print Slip",
+      "token_slip_title": "Official OPD Token Pass",
+      "scan_qr_instruction": "Scan QR code at clinic entrance to track live queue position."
+    },
+    "roster": {
+      "title": "Doctor Duty Roster & OPD Cabin Allocation",
+      "duty_doctor": "Physician on Duty",
+      "shift_timing": "Consultation Shift",
+      "cabin_no": "Assigned Cabin",
+      "queue_load": "Current Queue Load"
+    },
+    "ambulance": {
+      "title": "Emergency Ambulance Fleet Tracking",
+      "vehicle_number": "Ambulance Vehicle ID",
+      "driver_contact": "Emergency Driver Contact",
+      "life_support": "Equipment Status",
+      "dispatch_btn": "Dispatch Squad"
+    },
+    "settings": {
+      "title": "Hospital Configuration & Queue Modes",
+      "kiosk_mode_label": "Walk-in Registration Policy",
+      "receptionist_only": "Receptionist Only (Strict Desk Check-in)",
+      "kiosk_enabled": "Self-Registration Kiosks Allowed",
+      "save_policy_btn": "Update Hospital Operating Policy"
+    }
+  },
+  "laboratory": {
+    "overview": {
+      "title": "Diagnostic Laboratory & Pathology Management",
+      "subtitle": "Sample tracking, analytical parameter entry, and supervisor review desk.",
+      "active_orders": "Active Test Orders",
+      "collection_pending": "Collection Pending",
+      "awaiting_signoff": "Awaiting Pathologist Sign-off",
+      "finalized_today": "Finalized & Released Reports"
+    },
+    "orders": {
+      "title": "Diagnostic Test Orders Register",
+      "order_id": "Order ID",
+      "patient": "Patient",
+      "test_profile": "Test Profile",
+      "prescribed_by": "Referred By",
+      "sample_type": "Specimen",
+      "status": "LIS Status",
+      "actions": "Actions",
+      "checkin_sample": "Check-in Sample",
+      "enter_results": "Enter Results",
+      "view_report": "View Report"
+    },
+    "parameter_entry": {
+      "title": "Analytical Findings & Reference Range Entry",
+      "test_name": "Investigation: {name}",
+      "parameter_col": "Biomarker Parameter",
+      "value_col": "Observed Value",
+      "unit_col": "Unit",
+      "reference_col": "Normal Reference Range",
+      "evaluation_col": "Clinical Status",
+      "technician_notes": "Technician Observations",
+      "anti_self_approval_note": "Technician Self-Approval Guard: All uploaded findings must be independently approved by Chief Pathologist.",
+      "submit_btn": "Submit to Chief Pathologist"
+    },
+    "review": {
+      "title": "Pathologist Review & Digital Verification",
+      "subtitle": "Review technician analytical results and apply authorized digital signature.",
+      "approve_btn": "Approve & Release Report",
+      "reject_btn": "Reject & Request Retest",
+      "supervisor_badge": "NABL Certified Pathologist Sign-off"
+    }
+  },
+  "admin": {
+    "overview": {
+      "title": "Platform Administration & Governance",
+      "subtitle": "System-wide hospital verification, statutory compliance, and audit log analysis.",
+      "total_hospitals": "Registered Hospitals",
+      "active_doctors": "Verified Physicians",
+      "consultations_today": "Consultations Completed Today",
+      "abdm_status": "ABDM Sandbox Bridge Status",
+      "security_status": "Platform Security: NOMINAL"
+    },
+    "hospitals": {
+      "title": "Hospital Verification & Provisioning",
+      "invite_title": "Provision New Hospital Account",
+      "hospital_name": "Hospital Entity Name",
+      "city": "City / District",
+      "email": "Superintendent Official Email",
+      "phone": "Official Telephone",
+      "invite_btn": "Issue Official Activation Token",
+      "pending_review_title": "Pending Statutory Verifications",
+      "license_no": "Clinical Establishment Reg. No.",
+      "nabh_status": "NABH Accreditation Status",
+      "review_docs_btn": "Review Regulatory Filings",
+      "approve_btn": "Grant Verified Status",
+      "reject_btn": "Reject Verification"
+    },
+    "audit": {
+      "title": "Immutable Security & Consent Audit Trail",
+      "subtitle": "Cryptographically verified trail of all cross-hospital records access and administrative actions.",
+      "timestamp": "Timestamp",
+      "actor": "Executing Actor",
+      "action": "Security Event",
+      "target": "Target Resource",
+      "status": "Result",
+      "hipaa_notice": "Compliant with Digital Personal Data Protection Act & ABDM Security Guidelines"
+    }
+  },
+  "notifications": {
+    "title": "Notification Center & Clinic Alerts",
+    "mark_all_read": "Mark all as read",
+    "unread_count": "{count} New Alerts",
+    "empty": "You have no unread notifications.",
+    "types": {
+      "queue_token": "OPD Queue Token Dispensed",
+      "appointment": "Appointment Confirmed",
+      "lab_booking": "Laboratory Booking Confirmed",
+      "lab_approved": "Diagnostic Report Finalized",
+      "pharmacy_order": "Pharmacy Order Dispatched",
+      "consent_request": "Cross-Hospital Access Request",
+      "consent_granted": "Patient Granted Record Access",
+      "emergency_sos": "Emergency SOS Alert Dispatched"
+    }
+  },
+  "forms": {
+    "validation": {
+      "required": "This field is required.",
+      "invalid_email": "Please enter a valid email address.",
+      "invalid_phone": "Please enter a valid 10-digit mobile number.",
+      "select_doctor": "Please select an attending doctor.",
+      "select_department": "Please select a department.",
+      "enter_patient_name": "Patient name cannot be empty."
+    }
+  },
+  "errors": {
+    "ERR_AUTH_FORBIDDEN": "Security Violation: You do not have permission to perform this action.",
+    "ERR_CONSENT_REQUIRED": "Cross-Hospital Access Blocked: Patient has not authorized record sharing.",
+    "ERR_SELF_APPROVAL_BLOCKED": "Safety Rule: Lab technicians cannot self-approve their own uploaded analytical findings.",
+    "ERR_PUBLIC_REG_BLOCKED": "Direct public registration is disabled. Hospital accounts must be provisioned by Platform Administrators.",
+    "ERR_KIOSK_DISABLED": "Walk-in kiosk registration is currently disabled by hospital administration.",
+    "ERR_NETWORK": "Network error: Unable to reach MediVerse server. Working in offline fallback mode."
+  }
+}

@@ -15,7 +15,8 @@ import {
   Moon,
   Sparkles,
   User,
-  ShieldAlert
+  ShieldAlert,
+  FlaskConical
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext.js';
 import { useAuth } from '../../context/AuthContext.js';
@@ -64,10 +65,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAuthModal, onOpenVoiceAssi
     { key: 'PATIENT', label: 'Patient Portal', path: '/patient', icon: User },
     { key: 'DOCTOR', label: 'Doctor Portal', path: '/doctor', icon: UserCheck },
     { key: 'HOSPITAL_ADMIN', label: 'Hospital Management', path: '/hospital', icon: Activity },
+    { key: 'LAB_SUPERVISOR', label: 'Laboratory Diagnostics', path: '/lab', icon: FlaskConical },
     { key: 'PLATFORM_ADMIN', label: 'Platform Admin', path: '/admin', icon: Shield },
   ];
 
-  const currentPortal = portals.find((p) => p.key === role) || portals[0];
+  const currentPortal =
+    portals.find((p) => p.key === role) ||
+    (role === 'LAB_TECHNICIAN' ? portals[3] : undefined) ||
+    (role === 'HOSPITAL_STAFF' || role === 'RECEPTIONIST' ? portals[2] : undefined) ||
+    portals[0];
 
   const handlePortalSwitch = (newRole: UserRole, path: string) => {
     switchRole(newRole);

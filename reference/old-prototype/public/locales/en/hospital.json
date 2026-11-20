@@ -1,0 +1,52 @@
+{
+  "overview": {
+    "title": "Hospital Operations & Bed Resource Command",
+    "subtitle": "Real-time bed allocation, walk-in token dispensation, and duty roster control.",
+    "select_hospital": "Select Hospital Facility",
+    "total_beds_title": "Bed & ICU Resource Tracker",
+    "general_ward": "General Ward Beds",
+    "icu_beds": "Critical Care ICU Beds",
+    "ventilator_beds": "Ventilator Supported Beds",
+    "oxygen_cylinders": "Medical Oxygen Reserves",
+    "available_count": "{avail} Vacant",
+    "total_capacity": "{total} Total",
+    "save_and_broadcast": "Save & Broadcast Resource Updates"
+  },
+  "walkin": {
+    "title": "OPD Walk-in Registration & Slip Dispenser",
+    "subtitle": "Generate instant queue tokens for walk-in patients visiting clinic counters.",
+    "patient_name": "Patient Full Name",
+    "phone_number": "Contact Number",
+    "age_gender": "Age & Gender",
+    "department": "Clinical Department",
+    "doctor": "Consulting Specialist",
+    "priority": "Triage Priority Level",
+    "normal": "Normal (Standard Queue)",
+    "senior": "Senior Citizen (Priority)",
+    "emergency": "Emergency (Immediate Triage)",
+    "dispense_btn": "Dispense Walk-in Token & Print Slip",
+    "token_slip_title": "Official OPD Token Pass",
+    "scan_qr_instruction": "Scan QR code at clinic entrance to track live queue position."
+  },
+  "roster": {
+    "title": "Doctor Duty Roster & OPD Cabin Allocation",
+    "duty_doctor": "Physician on Duty",
+    "shift_timing": "Consultation Shift",
+    "cabin_no": "Assigned Cabin",
+    "queue_load": "Current Queue Load"
+  },
+  "ambulance": {
+    "title": "Emergency Ambulance Fleet Tracking",
+    "vehicle_number": "Ambulance Vehicle ID",
+    "driver_contact": "Emergency Driver Contact",
+    "life_support": "Equipment Status",
+    "dispatch_btn": "Dispatch Squad"
+  },
+  "settings": {
+    "title": "Hospital Configuration & Queue Modes",
+    "kiosk_mode_label": "Walk-in Registration Policy",
+    "receptionist_only": "Receptionist Only (Strict Desk Check-in)",
+    "kiosk_enabled": "Self-Registration Kiosks Allowed",
+    "save_policy_btn": "Update Hospital Operating Policy"
+  }
+}

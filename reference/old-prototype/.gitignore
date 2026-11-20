@@ -1,0 +1,28 @@
+# Environment configuration (Contains sensitive credentials)
+.env
+.env.*
+*.env
+!.env.example
+
+# Service account private keys & credentials
+*.pem
+*serviceAccountKey*.json
+*firebase-key*.json
+service-account*.json
+credentials/
+
+# Dependencies
+node_modules/
+
+# Logs & temp files
+*.log
+*.tmp
+*.tmp.*
+
+# Backups & snapshots
+*.bak
+**/*.bak
+*_backup*
+**/*_backup*
+*.pre_*
+**/*.pre_*

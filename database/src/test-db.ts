@@ -739,6 +739,62 @@ export function createTestDatabase(): IMemoryDb {
     },
   });
 
+  // 18. record_sample_collection Function
+  db.public.registerFunction({
+    name: 'record_sample_collection',
+    args: [DataType.uuid, DataType.uuid],
+    returns: DataType.void,
+    implementation: (specimen_id: string, collected_by: string) => {
+      const spec = db.public.one(`SELECT lab_order_id FROM lab_specimen WHERE id = '${specimen_id}';`);
+      db.public.none(`
+        UPDATE lab_specimen
+        SET status = 'COLLECTED', collected_at = CURRENT_TIMESTAMP, collected_by_id = '${collected_by}'
+        WHERE id = '${specimen_id}';
+        UPDATE lab_order
+        SET status = 'SAMPLE_COLLECTED', updated_at = CURRENT_TIMESTAMP
+        WHERE id = '${spec.lab_order_id}';
+      `);
+    },
+  });
+
+  // 19. upload_lab_report Function
+  db.public.registerFunction({
+    name: 'upload_lab_report',
+    args: [DataType.uuid, DataType.uuid, DataType.uuid, DataType.text],
+    returns: DataType.uuid,
+    implementation: (order_id: string, file_object_id: string, uploader_id: string, summary: string) => {
+      const order = db.public.one(`SELECT * FROM lab_order WHERE id = '${order_id}';`);
+      const recordId = crypto.randomUUID();
+      const summaryText = (summary && summary.trim().length > 0) ? summary : (order.test_name || 'Lab Report');
+      db.public.none(`
+        INSERT INTO medical_record (id, patient_id, record_category, clinical_summary, file_object_id)
+        VALUES ('${recordId}', '${order.patient_id}', 'LAB_REPORT', '${summaryText}', '${file_object_id}');
+        INSERT INTO medical_record_version (medical_record_id, version_number, file_object_id, verification_source, uploaded_by_id, change_summary)
+        VALUES ('${recordId}', 1, '${file_object_id}', 'PENDING_VERIFICATION', '${uploader_id}', 'Initial report upload');
+        UPDATE lab_order SET status = 'PENDING_SUPERVISOR_APPROVAL', updated_at = CURRENT_TIMESTAMP WHERE id = '${order_id}';
+      `);
+      return recordId;
+    },
+  });
+
+  // 20. supervisor_review_report Function
+  db.public.registerFunction({
+    name: 'supervisor_review_report',
+    args: [DataType.uuid, DataType.uuid, DataType.text, DataType.text],
+    returns: DataType.void,
+    implementation: (order_id: string, supervisor_id: string, decision: string, reason?: string) => {
+      if (decision === 'APPROVE') {
+        db.public.none(`
+          UPDATE lab_order SET status = 'FINALIZED', updated_at = CURRENT_TIMESTAMP WHERE id = '${order_id}';
+        `);
+      } else {
+        db.public.none(`
+          UPDATE lab_order SET status = 'REJECTED', updated_at = CURRENT_TIMESTAMP WHERE id = '${order_id}';
+        `);
+      }
+    },
+  });
+
   return db;
 }
 

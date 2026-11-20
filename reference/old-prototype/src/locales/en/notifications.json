@@ -1,0 +1,16 @@
+{
+  "title": "Notification Center & Clinic Alerts",
+  "mark_all_read": "Mark all as read",
+  "unread_count": "{count} New Alerts",
+  "empty": "You have no unread notifications.",
+  "types": {
+    "queue_token": "OPD Queue Token Dispensed",
+    "appointment": "Appointment Confirmed",
+    "lab_booking": "Laboratory Booking Confirmed",
+    "lab_approved": "Diagnostic Report Finalized",
+    "pharmacy_order": "Pharmacy Order Dispatched",
+    "consent_request": "Cross-Hospital Access Request",
+    "consent_granted": "Patient Granted Record Access",
+    "emergency_sos": "Emergency SOS Alert Dispatched"
+  }
+}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Building2, UserCheck, Calendar, Layers, Bot, Activity, ShoppingBag } from 'lucide-react';
+import { LayoutDashboard, Building2, UserCheck, Calendar, Layers, Bot, Activity, ShoppingBag, FlaskConical, ClipboardList } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext.js';
 import { useAuth } from '../../context/AuthContext.js';
 
@@ -31,6 +31,13 @@ export const BottomNav: React.FC = () => {
     { to: '/hospital/doctors', label: 'Doctors', icon: UserCheck },
   ];
 
+  const labNav = [
+    { to: '/lab', label: 'Overview', icon: LayoutDashboard, end: true },
+    { to: '/lab/orders', label: 'Orders', icon: ClipboardList },
+    { to: '/lab/upload', label: 'Upload', icon: FlaskConical },
+    { to: '/lab/reports', label: 'Reports', icon: Activity },
+  ];
+
   const adminNav = [
     { to: '/admin', label: 'Console', icon: LayoutDashboard, end: true },
     { to: '/admin/hospitals', label: 'Hospitals', icon: Building2 },
@@ -41,8 +48,10 @@ export const BottomNav: React.FC = () => {
   const navItems =
     role === 'DOCTOR'
       ? doctorNav
-      : role === 'HOSPITAL_ADMIN'
+      : role === 'HOSPITAL_ADMIN' || role === 'HOSPITAL_STAFF' || role === 'RECEPTIONIST'
       ? hospitalNav
+      : role === 'LAB_SUPERVISOR' || role === 'LAB_TECHNICIAN'
+      ? labNav
       : role === 'PLATFORM_ADMIN'
       ? adminNav
       : patientNav;

@@ -1,0 +1,8 @@
+{
+  "ERR_AUTH_FORBIDDEN": "Security Violation: You do not have permission to perform this action.",
+  "ERR_CONSENT_REQUIRED": "Cross-Hospital Access Blocked: Patient has not authorized record sharing.",
+  "ERR_SELF_APPROVAL_BLOCKED": "Safety Rule: Lab technicians cannot self-approve their own uploaded analytical findings.",
+  "ERR_PUBLIC_REG_BLOCKED": "Direct public registration is disabled. Hospital accounts must be provisioned by Platform Administrators.",
+  "ERR_KIOSK_DISABLED": "Walk-in kiosk registration is currently disabled by hospital administration.",
+  "ERR_NETWORK": "Network error: Unable to reach MediVerse server. Working in offline fallback mode."
+}
