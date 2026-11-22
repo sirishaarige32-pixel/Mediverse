@@ -123,6 +123,9 @@ function evaluateRecordAccess(user, targetPatientId, db, options = {}) {
 
   // 4. Doctor Access Evaluation (Correction 4)
   if (user.role === 'DOCTOR') {
+    if (user.status === 'PENDING_APPROVAL' || user.roleApproved === false) {
+      return { granted: false, reason: 'Doctor role accreditation is pending administrative approval', decision: 'DENIED' };
+    }
     const doctor = (db.doctors || []).find(d => d.id === user.id || d.name === user.name);
     
     // Pillar 1: Verified Practitioner

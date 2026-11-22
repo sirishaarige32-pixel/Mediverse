@@ -10,6 +10,7 @@
  */
 
 const crypto = require('crypto');
+const { verifyFirebaseIdToken } = require('./firebase_admin');
 
 // Server-side session store: sessionId -> sessionData
 const sessionStore = new Map();
@@ -104,6 +105,11 @@ function createSession(res, user, req, oldSessionId = null) {
     patientId: user.patientId || (user.role === 'PATIENT' ? 'MV-DEMO-001' : null),
     role: user.role || 'PATIENT',
     name: user.name,
+    email: user.email || '',
+    phone: user.phone || '',
+    status: user.status || 'ACTIVE',
+    roleApproved: user.roleApproved !== false,
+    requestedRole: user.requestedRole || null,
     csrfToken,
     createdAt: now,
     lastActiveAt: now,
@@ -172,13 +178,14 @@ function destroySession(req, res) {
 }
 
 /**
- * Middleware: Cookie parsing + Session authentication.
+ * Middleware: Cookie parsing + Firebase ID Token + Session authentication.
  * Attaches req.user, req.session, req.cookies.
  */
-function sessionAuthMiddleware(req, res, next) {
+async function sessionAuthMiddleware(req, res, next) {
   req.cookies = parseCookies(req.headers.cookie);
   const sessionId = req.cookies[COOKIE_NAME_SESSION];
 
+  // 1. Check HttpOnly session cookie
   if (sessionId && sessionStore.has(sessionId)) {
     const session = sessionStore.get(sessionId);
     const now = Date.now();
@@ -193,27 +200,58 @@ function sessionAuthMiddleware(req, res, next) {
       req.session = session;
       req.user = {
         id: session.userId,
+        uid: session.userId,
         patientId: session.patientId,
         role: session.role,
         name: session.name,
+        email: session.email || '',
+        phone: session.phone || '',
+        status: session.status || 'ACTIVE',
+        roleApproved: session.roleApproved !== false,
         familyMembers: session.familyMembers
       };
       return next();
     }
   }
 
-  // Gated Demo / Dev Legacy Fallback: ONLY active in development / demo mode!
-  // In production (or when simulating production), unauthenticated requests are NEVER bypassed.
-  const isProd = process.env.NODE_ENV === 'production' || req.headers['x-simulate-prod'] === 'true';
-  const isDemoPermitted = !isProd && (process.env.NODE_ENV !== 'production' || process.env.ENABLE_DEMO_MODE === 'true');
+  // 2. Check Authorization Bearer Header (Firebase ID Token)
+  const authHeader = req.headers['authorization'];
+  if (authHeader && authHeader.startsWith('Bearer ')) {
+    const idToken = authHeader.substring(7).trim();
+    if (idToken) {
+      try {
+        const decoded = await verifyFirebaseIdToken(idToken);
+        if (decoded && decoded.uid) {
+          req.user = {
+            id: decoded.uid,
+            uid: decoded.uid,
+            patientId: decoded.patientId || null,
+            email: decoded.email || null,
+            role: decoded.role || 'PATIENT',
+            name: decoded.name || decoded.email || 'MediVerse User',
+            status: decoded.status || 'ACTIVE',
+            roleApproved: decoded.roleApproved !== false,
+            emailVerified: !!decoded.email_verified,
+            firebaseToken: decoded
+          };
+          return next();
+        }
+      } catch (tokenErr) {
+        // Token invalid or expired - proceed as unauthenticated
+      }
+    }
+  }
 
-  if (isDemoPermitted) {
+  // 3. Isolated Test Harness Exemption (only when explicitly requested by local automated test runner)
+  if (process.env.NODE_ENV !== 'production' && req.headers['x-mediverse-test-legacy'] === 'true') {
     req.user = {
       id: 'usr_demo_pat_1',
+      uid: 'usr_demo_pat_1',
       patientId: 'MV-DEMO-001',
       role: 'PATIENT',
       name: 'Aarav Sharma',
-      isDemoFallback: true,
+      status: 'ACTIVE',
+      roleApproved: true,
       familyMembers: [
         { id: 'fam_1', patientId: 'MV-FAM-001', name: 'Kanta Sharma' },
         { id: 'fam_2', patientId: 'MV-FAM-002', name: 'Priya Sharma' },
@@ -223,6 +261,7 @@ function sessionAuthMiddleware(req, res, next) {
     return next();
   }
 
+  // Unauthenticated: No universal demo bypass allowed
   req.user = null;
   req.session = null;
   next();

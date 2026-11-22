@@ -4159,13 +4159,21 @@ function renderProfileDropdownList() {
 // --- LOGOUT CONTROLLER ---
 async function logoutUser() {
   showToast("Signing out of MediVerse AI...", "info");
-  try {
-    await apiFetch('/api/auth/session/logout', { method: 'POST' });
-  } catch (err) {
+  if (window.MediVerseAuth && typeof window.MediVerseAuth.logoutFromFirebase === 'function') {
     try {
-      await apiFetch('/api/auth/logout', { method: 'POST' });
+      await window.MediVerseAuth.logoutFromFirebase();
     } catch (e) {
-      console.warn("Logout API fallback:", e);
+      console.warn("Firebase signout error:", e);
+    }
+  } else {
+    try {
+      await apiFetch('/api/auth/session/logout', { method: 'POST' });
+    } catch (err) {
+      try {
+        await apiFetch('/api/auth/logout', { method: 'POST' });
+      } catch (e) {
+        console.warn("Logout API fallback:", e);
+      }
     }
   }
 
@@ -4174,23 +4182,12 @@ async function logoutUser() {
   localStorage.removeItem('mv_profile_name');
   localStorage.removeItem('mv_active_patient_id');
   state.activePatientId = 'MV-DEMO-001';
+  state.currentUser = null;
 
   // Close profile dropdown
   closeProfileDropdown();
 
   // Reset and display login overlay
-  const step1 = document.getElementById('login-step-1');
-  const step2 = document.getElementById('login-step-2');
-  const step3 = document.getElementById('login-step-3');
-  if (step1) step1.classList.remove('hidden');
-  if (step2) step2.classList.add('hidden');
-  if (step3) step3.classList.add('hidden');
-
-  const credInput = document.getElementById('login-input-credential');
-  if (credInput) credInput.value = '';
-  const otpInput = document.getElementById('login-input-otp');
-  if (otpInput) otpInput.value = '';
-
   const overlay = document.getElementById('login-overlay');
   if (overlay) overlay.classList.remove('hidden');
 
@@ -5287,91 +5284,327 @@ function processBillPayment() {
 }
 
 // --- LOGIN FLOW CONTROLLER ---
-function sendLoginOTP() {
-  const credential = document.getElementById('login-input-credential').value.trim();
-  if (!credential) {
-    showToast("Please enter email or mobile number.", "error");
+// --- SECURE FIREBASE AUTHENTICATION CONTROLLER ---
+
+function showAuthAlert(msg, type = 'error') {
+  const alertEl = document.getElementById('auth-login-alert');
+  if (!alertEl) return;
+  alertEl.className = type === 'success' ? 'auth-alert-success' : 'auth-alert-error';
+  alertEl.style.display = 'block';
+  alertEl.style.background = type === 'success' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)';
+  alertEl.style.color = type === 'success' ? '#34d399' : '#fca5a5';
+  alertEl.style.border = type === 'success' ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid rgba(239, 68, 68, 0.4)';
+  alertEl.innerText = msg;
+}
+
+function hideAuthAlert() {
+  const alertEl = document.getElementById('auth-login-alert');
+  if (alertEl) alertEl.style.display = 'none';
+}
+
+function switchLoginMethod(method) {
+  hideAuthAlert();
+  const emailForm = document.getElementById('form-login-email');
+  const phoneForm = document.getElementById('form-login-phone');
+  const emailBtn = document.getElementById('method-btn-email');
+  const phoneBtn = document.getElementById('method-btn-phone');
+
+  if (method === 'email') {
+    if (emailForm) emailForm.classList.remove('hidden');
+    if (phoneForm) phoneForm.classList.add('hidden');
+    if (emailBtn) { emailBtn.className = 'btn-sm btn-primary'; }
+    if (phoneBtn) { phoneBtn.className = 'btn-sm btn-outline text-muted'; }
+  } else {
+    if (emailForm) emailForm.classList.add('hidden');
+    if (phoneForm) phoneForm.classList.remove('hidden');
+    if (emailBtn) { emailBtn.className = 'btn-sm btn-outline text-muted'; }
+    if (phoneBtn) { phoneBtn.className = 'btn-sm btn-primary'; }
+    // Initialize reCAPTCHA if Firebase Auth available
+    if (window.MediVerseAuth && typeof window.MediVerseAuth.initPhoneRecaptcha === 'function') {
+      try { window.MediVerseAuth.initPhoneRecaptcha('recaptcha-container'); } catch (_) {}
+    }
+  }
+}
+
+function showForgotPasswordPanel() {
+  hideAuthAlert();
+  const signinPanel = document.getElementById('login-signin-panel');
+  const forgotPanel = document.getElementById('login-forgot-panel');
+  if (signinPanel) signinPanel.classList.add('hidden');
+  if (forgotPanel) forgotPanel.classList.remove('hidden');
+}
+
+function hideForgotPasswordPanel() {
+  hideAuthAlert();
+  const signinPanel = document.getElementById('login-signin-panel');
+  const forgotPanel = document.getElementById('login-forgot-panel');
+  if (signinPanel) signinPanel.classList.remove('hidden');
+  if (forgotPanel) forgotPanel.classList.add('hidden');
+}
+
+function togglePasswordVisibility(inputId, iconId) {
+  const input = document.getElementById(inputId);
+  const icon = document.getElementById(iconId);
+  if (!input) return;
+  if (input.type === 'password') {
+    input.type = 'text';
+    if (icon) icon.setAttribute('data-lucide', 'eye-off');
+  } else {
+    input.type = 'password';
+    if (icon) icon.setAttribute('data-lucide', 'eye');
+  }
+  if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+}
+
+function onRoleChanged(role) {
+  const notice = document.getElementById('reg-role-notice');
+  if (!notice) return;
+  if (['DOCTOR', 'HOSPITAL_ADMIN', 'PHARMACY', 'LABORATORY'].includes(role)) {
+    notice.classList.remove('hidden');
+  } else {
+    notice.classList.add('hidden');
+  }
+}
+
+async function handleEmailPasswordLogin(event) {
+  if (event) event.preventDefault();
+  hideAuthAlert();
+
+  const emailInput = document.getElementById('login-input-credential');
+  const passwordInput = document.getElementById('login-password');
+  const email = (emailInput?.value || '').trim();
+  const password = (passwordInput?.value || '');
+
+  if (!email || !password) {
+    showAuthAlert('Please enter both your email address and password.');
     return;
   }
-  
-  state.tempCredential = credential;
-  document.getElementById('otp-sent-message').innerText = `We've sent a 4-digit code to ${credential}. (Enter 1234 to verify)`;
-  
-  document.getElementById('login-step-1').classList.add('hidden');
-  document.getElementById('login-step-2').classList.remove('hidden');
-  showToast("Verification code sent!", "success");
+
+  const submitBtn = document.getElementById('btn-login-submit');
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Signing in...';
+    if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+  }
+
+  try {
+    let authResult;
+    // Prefer Firebase client authentication if available
+    if (window.MediVerseAuth && typeof window.MediVerseAuth.loginWithFirebase === 'function') {
+      try {
+        authResult = await window.MediVerseAuth.loginWithFirebase(email, password);
+      } catch (fbErr) {
+        // If Firebase network error, attempt backend login fallback
+        console.warn('[FirebaseAuth] Client login error, attempting server fallback:', fbErr.message);
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || fbErr.message);
+        }
+        authResult = data;
+      }
+    } else {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Authentication failed. Please check your credentials.');
+      }
+      authResult = data;
+    }
+
+    // Success! Update local state
+    const user = authResult.user;
+    state.currentUser = user;
+    if (state.profile) {
+      state.profile.name = user.name;
+    } else {
+      state.profile = { name: user.name };
+    }
+
+    const userNameEl = document.getElementById('user-name');
+    if (userNameEl) userNameEl.innerText = user.name;
+    const headerIdEl = document.getElementById('header-user-id');
+    if (headerIdEl) headerIdEl.innerText = `ID: ${user.patientId || user.id}`;
+
+    localStorage.setItem('mv_profile_name', user.name);
+    localStorage.setItem('mv_logged_in', 'true');
+
+    showAuthAlert(`Welcome back, ${user.name}! Accessing portal...`, 'success');
+    showToast(`Signed in successfully as ${user.name}`, 'success');
+
+    setTimeout(() => {
+      const overlay = document.getElementById('login-overlay');
+      if (overlay) overlay.classList.add('hidden');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i data-lucide="log-in"></i> Sign In to MediVerse';
+      }
+      if (typeof initApp === 'function') initApp();
+    }, 600);
+
+  } catch (err) {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i data-lucide="log-in"></i> Sign In to MediVerse';
+    }
+    showAuthAlert(err.message || 'Login failed. Please check your email and password.');
+  }
 }
 
-function backToStep1() {
-  document.getElementById('login-step-2').classList.add('hidden');
-  document.getElementById('login-step-1').classList.remove('hidden');
-}
+async function sendPhoneOtpCode() {
+  hideAuthAlert();
+  const codeSelect = document.getElementById('login-phone-country-code');
+  const digitsInput = document.getElementById('login-phone-digits');
+  const code = codeSelect ? codeSelect.value : '+91';
+  const digits = (digitsInput?.value || '').trim();
 
-function verifyLoginOTP() {
-  const otp = document.getElementById('login-input-otp').value.trim();
-  if (otp !== '1234') {
-    showToast("Invalid code! Please use 1234.", "error");
+  if (!digits || digits.length < 8) {
+    showAuthAlert('Please enter a valid mobile number.');
     return;
   }
-  
-  document.getElementById('login-step-2').classList.add('hidden');
-  document.getElementById('login-step-3').classList.remove('hidden');
-  showToast("OTP verified successfully!", "success");
-  
-  if (state.profile && state.profile.name) {
-    document.getElementById('login-input-name').value = state.profile.name;
+
+  const fullNumber = `${code}${digits}`;
+  const btn = document.getElementById('btn-send-phone-code');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Sending SMS code...';
+    if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+  }
+
+  try {
+    if (window.MediVerseAuth && typeof window.MediVerseAuth.sendPhoneOtp === 'function') {
+      await window.MediVerseAuth.sendPhoneOtp(fullNumber, 'recaptcha-container');
+    } else {
+      // Local development test dispatch
+      await fetch('/api/auth/otp/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: fullNumber })
+      });
+    }
+
+    document.getElementById('phone-auth-send-view').classList.add('hidden');
+    document.getElementById('phone-auth-verify-view').classList.remove('hidden');
+    showToast(`SMS verification code sent to ${fullNumber}!`, 'info');
+  } catch (err) {
+    showAuthAlert(err.message || 'Failed to send verification SMS.');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="send"></i> Send Verification Code';
+    }
   }
 }
 
-function completeLoginFlow() {
-  const name = document.getElementById('login-input-name').value.trim();
-  if (!name) {
-    showToast("Please enter your name.", "error");
+async function verifyPhoneOtpCode() {
+  hideAuthAlert();
+  const otpInput = document.getElementById('login-input-otp');
+  const otp = (otpInput?.value || '').trim();
+
+  if (!otp || otp.length < 6) {
+    showAuthAlert('Please enter the 6-digit code received on your phone.');
     return;
   }
-  
-  if (state.profile) {
-    state.profile.name = name;
+
+  const btn = document.getElementById('btn-verify-phone-code');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Verifying...';
   }
-  
-  document.getElementById('user-name').innerText = name;
-  
-  const welcomeHeading = document.getElementById('dash-welcome-text');
-  if (welcomeHeading) {
-    welcomeHeading.innerText = `Welcome back, ${name}`;
+
+  try {
+    let authResult;
+    if (window.MediVerseAuth && typeof window.MediVerseAuth.verifyPhoneOtp === 'function') {
+      authResult = await window.MediVerseAuth.verifyPhoneOtp(otp);
+    } else {
+      const codeSelect = document.getElementById('login-phone-country-code');
+      const digitsInput = document.getElementById('login-phone-digits');
+      const fullNumber = `${codeSelect?.value || '+91'}${(digitsInput?.value || '').trim()}`;
+      const res = await fetch('/api/auth/otp/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ phone: fullNumber, otp })
+      });
+      authResult = await res.json();
+      if (!res.ok || !authResult.success) throw new Error(authResult.error || 'Verification failed');
+    }
+
+    const user = authResult.user;
+    state.currentUser = user;
+    if (state.profile) state.profile.name = user.name;
+    localStorage.setItem('mv_profile_name', user.name);
+    localStorage.setItem('mv_logged_in', 'true');
+
+    showToast(`Phone verified! Welcome, ${user.name}`, 'success');
+    setTimeout(() => {
+      const overlay = document.getElementById('login-overlay');
+      if (overlay) overlay.classList.add('hidden');
+      if (typeof initApp === 'function') initApp();
+    }, 600);
+
+  } catch (err) {
+    showAuthAlert(err.message || 'Invalid or expired OTP code.');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="shield-check"></i> Verify Code &amp; Sign In';
+    }
   }
-  
-  localStorage.setItem('mv_profile_name', name);
-  localStorage.setItem('mv_logged_in', 'true');
-  
-  const overlay = document.getElementById('login-overlay');
-  if (overlay) overlay.classList.add('hidden');
-  showToast(`Profile activated: ${name}`, "success");
-  
-  apiFetch('/api/profile', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name: name })
-  });
 }
 
-function quickDemoLogin() {
-  const name = 'Aarav Sharma';
-  if (state.profile) {
-    state.profile.name = name;
+function resetPhoneStep() {
+  hideAuthAlert();
+  const sendView = document.getElementById('phone-auth-send-view');
+  const verifyView = document.getElementById('phone-auth-verify-view');
+  if (sendView) sendView.classList.remove('hidden');
+  if (verifyView) verifyView.classList.add('hidden');
+}
+
+async function handleForgotPasswordSubmit(event) {
+  if (event) event.preventDefault();
+  hideAuthAlert();
+  const emailInput = document.getElementById('forgot-password-email');
+  const email = (emailInput?.value || '').trim();
+
+  if (!email || !email.includes('@')) {
+    showAuthAlert('Please enter a valid email address.');
+    return;
   }
-  const userNameEl = document.getElementById('user-name');
-  if (userNameEl) userNameEl.innerText = name;
-  const welcomeHeading = document.getElementById('dash-welcome-text');
-  if (welcomeHeading) {
-    welcomeHeading.innerText = window.i18n ? window.i18n.t('patient.dashboard.welcome', { name }) : `Welcome back, ${name}`;
+
+  const btn = document.getElementById('btn-send-reset-link');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Sending link...';
   }
-  localStorage.setItem('mv_profile_name', name);
-  localStorage.setItem('mv_logged_in', 'true');
-  const overlay = document.getElementById('login-overlay');
-  if (overlay) overlay.classList.add('hidden');
-  showToast("Welcome to MediVerse AI (Demo Access)", "success");
-  if (typeof initApp === 'function') initApp();
+
+  try {
+    if (window.MediVerseAuth && typeof window.MediVerseAuth.sendFirebasePasswordReset === 'function') {
+      await window.MediVerseAuth.sendFirebasePasswordReset(email);
+    }
+    showToast('Password reset link sent to your email!', 'success');
+    showAuthAlert('Password reset email sent! Check your inbox to set a new password, then return to sign in.', 'success');
+    setTimeout(() => {
+      hideForgotPasswordPanel();
+    }, 3000);
+  } catch (err) {
+    showAuthAlert(err.message || 'Failed to send password reset email.');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="send"></i> Send Password Reset Link';
+    }
+  }
 }
 
 // ==========================================================================
@@ -5645,6 +5878,7 @@ async function submitRegistration(event) {
     fullName:          (document.getElementById('reg-fullname') || {}).value?.trim(),
     email:             (document.getElementById('reg-email') || {}).value?.trim(),
     phone:             fullPhone,
+    role:              (document.getElementById('reg-role') || {}).value || 'PATIENT',
     dateOfBirth:       (document.getElementById('reg-dob') || {}).value,
     gender:            (document.getElementById('reg-gender') || {}).value || null,
     password:          (document.getElementById('reg-password') || {}).value,
@@ -5655,33 +5889,59 @@ async function submitRegistration(event) {
   };
 
   try {
-    const response = await fetch('/api/auth/register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'same-origin',
-      body: JSON.stringify(payload)
-    });
-
-    const data = await response.json();
-
-    if (response.status === 409) {
-      // Duplicate account
-      setRegSubmitLoading(false);
-      if (data.field === 'email') showRegFieldError('reg-email', data.error);
-      else if (data.field === 'phone') showRegFieldError('reg-phone', data.error);
-      showRegAlert(data.error || 'An account with this email or phone already exists.', 'error');
-      return;
-    }
-
-    if (!response.ok || !data.success) {
-      setRegSubmitLoading(false);
-      // Show server validation errors if provided
-      if (data.errors && Array.isArray(data.errors)) {
-        showRegAlert(data.errors[0], 'error');
-      } else {
-        showRegAlert(data.error || 'Registration failed. Please try again.', 'error');
+    let data;
+    // Prefer Firebase client registration if available
+    if (window.MediVerseAuth && typeof window.MediVerseAuth.registerWithFirebase === 'function') {
+      try {
+        data = await window.MediVerseAuth.registerWithFirebase(payload);
+      } catch (fbRegErr) {
+        console.warn('[FirebaseAuth] Client registration error, falling back to server endpoint:', fbRegErr.message);
+        const response = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify(payload)
+        });
+        if (response.status === 409) {
+          const conflictData = await response.json();
+          setRegSubmitLoading(false);
+          if (conflictData.field === 'email') showRegFieldError('reg-email', conflictData.error);
+          else if (conflictData.field === 'phone') showRegFieldError('reg-phone', conflictData.error);
+          showRegAlert(conflictData.error || 'An account with this email or phone already exists.', 'error');
+          return;
+        }
+        data = await response.json();
+        if (!response.ok || !data.success) {
+          throw new Error(data.error || fbRegErr.message);
+        }
       }
-      return;
+    } else {
+      const response = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify(payload)
+      });
+
+      if (response.status === 409) {
+        const conflictData = await response.json();
+        setRegSubmitLoading(false);
+        if (conflictData.field === 'email') showRegFieldError('reg-email', conflictData.error);
+        else if (conflictData.field === 'phone') showRegFieldError('reg-phone', conflictData.error);
+        showRegAlert(conflictData.error || 'An account with this email or phone already exists.', 'error');
+        return;
+      }
+
+      data = await response.json();
+      if (!response.ok || !data.success) {
+        setRegSubmitLoading(false);
+        if (data.errors && Array.isArray(data.errors)) {
+          showRegAlert(data.errors[0], 'error');
+        } else {
+          showRegAlert(data.error || 'Registration failed. Please try again.', 'error');
+        }
+        return;
+      }
     }
 
     // --- Success! ---
@@ -5738,8 +5998,47 @@ async function submitRegistration(event) {
 // MULTI-PORTAL CONTROLLER: PATIENT, DOCTOR, HOSPITAL, LAB, ADMIN
 // ==========================================================================
 
-// Global Portal Switcher
+// Global Portal Switcher (Secured with RBAC for all 6 Portals)
 function switchPortal(portal) {
+  // Authorization Guard for Clinical & Admin Portals (Requirements 9, 10, 11)
+  const user = state.currentUser;
+  const userRole = (user?.role || '').toUpperCase();
+
+  if (portal !== 'patient') {
+    const requiredRoles = {
+      'doctor': ['DOCTOR', 'ADMIN', 'PLATFORM_ADMIN'],
+      'hospital': ['HOSPITAL_ADMIN', 'ADMIN', 'PLATFORM_ADMIN'],
+      'lab': ['LABORATORY', 'LAB_TECHNICIAN', 'ADMIN', 'PLATFORM_ADMIN'],
+      'admin': ['ADMIN', 'PLATFORM_ADMIN']
+    };
+
+    const allowed = requiredRoles[portal] || [];
+
+    // If user has not signed in, require authentication
+    if (!user) {
+      showToast('Please sign in to access clinical healthcare portals.', 'warning');
+      const overlay = document.getElementById('login-overlay');
+      if (overlay) overlay.classList.remove('hidden');
+      return;
+    }
+
+    // Check if role is authorized
+    if (!allowed.includes(userRole)) {
+      if (user.status === 'PENDING_APPROVAL' || user.roleApproved === false) {
+        showToast(`Role Pending: Your application for ${portal.toUpperCase()} is awaiting administrator verification.`, 'warning');
+      } else {
+        showToast(`Access Restricted: Clinical accreditation required for ${portal.toUpperCase()} Portal.`, 'error');
+      }
+      return;
+    }
+
+    // Check if approved
+    if (user.status === 'PENDING_APPROVAL' || user.roleApproved === false) {
+      showToast('Role Approval Pending: You cannot access clinical portal features until verified by an administrator.', 'warning');
+      return;
+    }
+  }
+
   state.currentPortal = portal;
   state.currentRole = portal === 'lab' ? 'laboratory' : portal;
   const roleBadge = document.getElementById('ai-role-badge');
