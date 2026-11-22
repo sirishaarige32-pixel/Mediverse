@@ -6876,10 +6876,14 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`========================================`);
-  console.log(`MediVerse AI backend server is running!`);
-  console.log(`Local URL: http://localhost:${PORT}`);
-  console.log(`Telemetry stream: http://localhost:${PORT}/api/stream`);
-  console.log(`========================================`);
-});
+if (!process.env.VERCEL && require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`========================================`);
+    console.log(`MediVerse AI backend server is running!`);
+    console.log(`Local URL: http://localhost:${PORT}`);
+    console.log(`Telemetry stream: http://localhost:${PORT}/api/stream`);
+    console.log(`========================================`);
+  });
+}
+
+module.exports = app;

@@ -704,19 +704,26 @@ body {
 }
 
 /* Map Screen Layout */
+#hospitals-screen {
+  min-height: 100%;
+}
+
 .map-view-layout {
   display: flex;
   flex: 1;
   gap: 16px;
-  overflow: hidden;
+  min-height: 480px;
+  height: calc(100vh - 280px);
+  position: relative;
 }
 
 .map-container-wrapper {
-  flex: 1.5;
+  flex: 1.4;
   position: relative;
   overflow: hidden;
   height: 100%;
-  min-height: 450px;
+  min-height: 420px;
+  border-radius: 16px;
 }
 
 #map {
@@ -729,10 +736,33 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
+  height: 100%;
+  max-height: 100%;
   overflow-y: auto;
-  max-height: calc(100vh - 200px);
-  padding-right: 4px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(6, 182, 212, 0.4) transparent;
+}
+
+.hospitals-cards-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hospitals-cards-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hospitals-cards-list::-webkit-scrollbar-thumb {
+  background: rgba(6, 182, 212, 0.35);
+  border-radius: 9999px;
+}
+
+.hospitals-cards-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.6);
 }
 
 .hospital-card {
@@ -2123,8 +2153,10 @@ body {
   .app-layout { flex-direction: column-reverse; }
   .sidebar { width: 100%; height: auto; flex-direction: row; justify-content: space-around; padding: 10px; }
   .sidebar-nav { flex-direction: row; width: 100%; justify-content: space-around; }
-  .map-view-layout { flex-direction: column; }
-  .map-container-wrapper { min-height: 280px; }
+  #hospitals-screen { height: auto; min-height: 100%; }
+  .map-view-layout { flex-direction: column; height: auto; min-height: unset; overflow: visible; gap: 16px; }
+  .map-container-wrapper { width: 100%; height: 320px; min-height: 320px; flex: none; }
+  .hospitals-cards-list { width: 100%; height: auto; max-height: none; overflow: visible; flex: none; padding-right: 0; }
   .ai-chat-panel { width: calc(100% - 32px); right: 16px; bottom: 84px; }
 }
 
@@ -11386,7 +11418,7 @@ function setupMap() {
       throw new Error("Leaflet library L is not loaded");
     }
     
-    state.map = L.map('map', { zoomControl: false }).setView(state.userLocation, 14);
+    state.map = L.map('map', { zoomControl: false, scrollWheelZoom: false }).setView(state.userLocation, 14);
 
     L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',

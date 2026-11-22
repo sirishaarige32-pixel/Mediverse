@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "mediverse-app": {
+      "root": "reference/old-prototype",
+      "framework": "express"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "mediverse-app"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "mediverse-app"
+      }
+    }
+  ]
+}

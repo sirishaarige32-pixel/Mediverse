@@ -1479,11 +1479,27 @@ function setupMap() {
     const hospitalsWithCoords = state.hospitals.filter(h => Array.isArray(h.coords) && h.coords.length === 2 && !isNaN(h.coords[0]) && !isNaN(h.coords[1]));
 
     // Default view: Bellandur, Bengaluru (matches state.userLocation)
+    // scrollWheelZoom: false prevents Leaflet from capturing page scroll events when the user scrolls past the map.
     state.map = L.map('map', {
       zoomControl: true,
-      scrollWheelZoom: true,
+      scrollWheelZoom: false,
       attributionControl: true
     }).setView(state.userLocation, 13);
+
+    // Cooperative scroll zoom: enable wheel zoom on explicit click/focus, disable on mouseleave
+    state.map.on('focus click', () => {
+      if (state.map && state.map.scrollWheelZoom && !state.map.scrollWheelZoom.enabled()) {
+        state.map.scrollWheelZoom.enable();
+      }
+    });
+    const mapEl = state.map.getContainer();
+    if (mapEl) {
+      mapEl.addEventListener('mouseleave', () => {
+        if (state.map && state.map.scrollWheelZoom && state.map.scrollWheelZoom.enabled()) {
+          state.map.scrollWheelZoom.disable();
+        }
+      });
+    }
 
     // CARTO Dark tile layer — uses OSM data, no Google billing, proper attribution required
     const tileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
@@ -1810,6 +1826,14 @@ function zoomToHospital(id) {
 
     state.map.fitBounds([state.userLocation, hospital.coords], { padding: [40, 40] });
     showToast('Showing route to ' + hospital.name + '. Est. travel time: ' + (hospital.duration || 'N/A') + '.', 'info');
+
+    // On mobile or narrow viewports, scroll map smoothly into view so user sees the route
+    if (window.innerWidth <= 768) {
+      const mapContainer = document.getElementById('map');
+      if (mapContainer) {
+        mapContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
   } else {
     showToast(hospital.name + ' does not have map coordinates.', 'info');
   }
