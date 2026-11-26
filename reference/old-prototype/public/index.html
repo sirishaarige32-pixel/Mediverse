@@ -434,10 +434,10 @@
           <!-- Patient Profile Dropdown Component -->
           <div class="profile-dropdown-wrap" id="header-profile-dropdown-wrap">
             <div class="profile-pill" id="header-profile-pill" onclick="toggleProfileDropdown(event)" title="Patient Profile & Settings">
-              <img id="user-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&h=100&q=80" alt="Avatar" class="avatar-img">
+              <img id="user-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&h=100&q=80" alt="Avatar" class="avatar-img">
               <div class="profile-details">
-                <span id="user-name">Aarav Sharma</span>
-                <span class="user-id" id="header-user-id">ID: MV-DEMO-001</span>
+                <span id="user-name">Patient Account</span>
+                <span class="user-id" id="header-user-id">ID: --</span>
               </div>
               <i data-lucide="chevron-down" id="header-profile-chevron"></i>
             </div>
@@ -446,13 +446,13 @@
             <div class="profile-dropdown-panel glass hidden" id="header-profile-panel" onclick="event.stopPropagation()">
               <div class="profile-dropdown-header">
                 <div style="display:flex; align-items:center; gap:10px;">
-                  <img id="dropdown-user-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&h=100&q=80" alt="Avatar" class="avatar-img" style="width:38px; height:38px;">
+                  <img id="dropdown-user-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&h=100&q=80" alt="Avatar" class="avatar-img" style="width:38px; height:38px;">
                   <div style="overflow:hidden;">
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                      <strong id="dropdown-user-name" style="color:#fff; font-size:0.9rem; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">Aarav Sharma</strong>
+                      <strong id="dropdown-user-name" style="color:#fff; font-size:0.9rem; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">Patient Account</strong>
                       <span class="badge badge-primary" id="dropdown-active-badge" style="font-size:0.65rem;">Primary Account</span>
                     </div>
-                    <span id="dropdown-user-id" style="color:var(--text-muted); font-size:0.75rem; font-family:monospace; display:block;">ID: MV-DEMO-001</span>
+                    <span id="dropdown-user-id" style="color:var(--text-muted); font-size:0.75rem; font-family:monospace; display:block;">ID: --</span>
                   </div>
                 </div>
               </div>
@@ -460,15 +460,23 @@
               <div class="profile-dropdown-menu">
                 <button class="profile-menu-item" onclick="openScreen('profile-screen'); closeProfileDropdown();">
                   <i data-lucide="user-check"></i>
-                  <span>My Health Profile & Insurance</span>
+                  <span>My Health Profile</span>
                 </button>
-                <button class="profile-menu-item" onclick="openScreen('appointments-screen'); closeProfileDropdown();">
-                  <i data-lucide="calendar"></i>
-                  <span>My Appointments & OPD</span>
+                <button class="profile-menu-item" onclick="openScreen('family-screen'); closeProfileDropdown();">
+                  <i data-lucide="users"></i>
+                  <span>My Family</span>
                 </button>
                 <button class="profile-menu-item" onclick="openScreen('records-screen'); closeProfileDropdown();">
                   <i data-lucide="folder-heart"></i>
-                  <span>Medical Records & Vault</span>
+                  <span>Medical Records</span>
+                </button>
+                <button class="profile-menu-item" onclick="openScreen('appointments-screen'); closeProfileDropdown();">
+                  <i data-lucide="calendar"></i>
+                  <span>Appointments</span>
+                </button>
+                <button class="profile-menu-item" onclick="openEditProfileModal(); closeProfileDropdown();">
+                  <i data-lucide="settings"></i>
+                  <span>Settings</span>
                 </button>
                 
                 <div class="profile-dropdown-divider"></div>
@@ -477,7 +485,7 @@
                   <span>Switch Patient Profile</span>
                 </div>
                 <div id="dropdown-family-list" class="dropdown-family-list">
-                  <!-- Populated by renderProfileDropdownList() -->
+                  <!-- Populated dynamically by renderProfileDropdownList() -->
                 </div>
                 
                 <div class="profile-dropdown-divider"></div>
@@ -522,6 +530,15 @@
             <button class="nav-item" onclick="openScreen('lab-screen')" id="nav-lab-tests">
               <i data-lucide="microscope"></i>
               <span data-i18n="common.nav.book_lab_tests">Book Lab Tests</span>
+            </button>
+            
+            <button class="nav-item" onclick="openScreen('family-screen')" id="nav-family">
+              <i data-lucide="users"></i>
+              <span>My Family & Health</span>
+            </button>
+            <button class="nav-item" onclick="openScreen('profile-screen')" id="nav-profile">
+              <i data-lucide="user"></i>
+              <span>My Health Profile</span>
             </button>
             
             <button class="nav-item" onclick="openScreen('discoveries-screen')" id="nav-discoveries">
@@ -625,7 +642,7 @@
                 <div style="font-size:0.95rem; font-weight:700; color:#fff;" id="dashboard-banner-text">Kanta Sharma (Spouse • ID: MV-FAM-001)</div>
               </div>
             </div>
-            <button class="btn-sm btn-primary" onclick="switchPatientProfile('MV-DEMO-001')" style="background:var(--primary); color:#000; font-weight:600; border:none; padding:6px 14px; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:6px; font-size:0.8rem;">
+            <button class="btn-sm btn-primary" onclick="switchToSelfProfile()" style="background:var(--primary); color:#000; font-weight:600; border:none; padding:6px 14px; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:6px; font-size:0.8rem;">
               <i data-lucide="repeat" style="width:14px;height:14px;"></i> Switch Profile (Primary Account)
             </button>
           </div>
@@ -633,7 +650,7 @@
           <!-- Hero Welcome Banner -->
           <div class="health-hero glass">
             <div class="welcome-banner">
-              <h2 id="dash-welcome-text" style="font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Welcome back, Aarav Sharma</h2>
+              <h2 id="dash-welcome-text" style="font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Welcome to MediVerse AI</h2>
               <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Your unified healthcare portal. Real-time appointments, clinic queue telemetry, and verified care.</p>
             </div>
             <div class="header-action-pills" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
@@ -771,7 +788,7 @@
           <!-- Map Attribution Bar -->
           <div class="map-controls-bar">
             <span id="map-location-status" class="map-location-pill"><i data-lucide="map-pin" style="width:12px;height:12px;"></i> Default location: Bellandur, Bengaluru</span>
-            <span class="map-tile-credit">Map tiles © <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a> &amp; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors</span>
+            <span class="map-tile-credit">Map tiles © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors</span><!-- Replaced CARTO basemap with OpenStreetMap -->
           </div>
 
           <div class="map-view-layout">
@@ -930,9 +947,9 @@
               </div>
               <div>
                 <div style="display:flex; align-items:center; gap:8px;">
-                  <strong style="color:#fff; font-size:1rem;" id="patient-identity-name">Aarav Sharma</strong>
+                  <strong style="color:#fff; font-size:1rem;" id="patient-identity-name">Patient Account</strong>
                   <span class="badge badge-success" style="font-size:0.7rem;">Verified Identity</span>
-                  <span class="badge badge-outline" style="font-size:0.7rem; border-color:var(--primary); color:var(--primary);" id="patient-identity-id">MV-DEMO-001</span>
+                  <span class="badge badge-outline" style="font-size:0.7rem; border-color:var(--primary); color:var(--primary);" id="patient-identity-id">--</span>
                 </div>
                 <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">
                   Permanent MediVerse ID • Single Account Across All Network Hospitals
@@ -1547,64 +1564,191 @@
 
         <!-- ==================== SCREEN 10: USER PROFILE ==================== -->
         <section id="profile-screen" class="app-screen">
-          <div class="screen-header">
-            <h2>My Health Profile & Insurance</h2>
+          <div class="screen-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+            <div>
+              <h2>My Health Profile & Identity</h2>
+              <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px;">Unified patient demographics, vital metrics, and verified clinical profile.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn-primary btn-compact" onclick="openEditProfileModal()">
+                <i data-lucide="edit-3"></i> Edit Profile
+              </button>
+              <button class="btn-secondary btn-compact" onclick="openScreen('family-screen')">
+                <i data-lucide="users"></i> Manage Family
+              </button>
+            </div>
           </div>
 
           <div class="profile-layout-grid">
             <div class="profile-card glass">
               <div class="profile-header-card">
-                <img id="profile-pic-large" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150&q=80" alt="Avatar">
-                <h3 id="profile-user-name">Aarav Sharma</h3>
-                <p>Blood Group: <strong id="profile-blood-group">O +ve</strong></p>
-                <div style="display:flex; gap:6px; justify-content:center; align-items:center; flex-wrap:wrap; margin-top:6px;">
-                  <span class="donor-badge" id="profile-donor-badge">Registered Organ Donor</span>
+                <img id="profile-pic-large" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150&q=80" alt="Avatar">
+                <h3 id="profile-user-name">Patient Account</h3>
+                <p>Blood Group: <strong id="profile-blood-group" style="color:var(--error);">—</strong></p>
+                <div style="display:flex; gap:6px; justify-content:center; align-items:center; flex-wrap:wrap; margin-top:8px;">
+                  <span class="donor-badge" id="profile-donor-badge">Not Registered</span>
                   <span class="badge badge-cyan" id="profile-account-type-badge">Primary Account</span>
                 </div>
               </div>
-              <div class="profile-vitals-inputs">
-                <div class="input-row"><span>Patient ID:</span><strong id="profile-patient-id" style="color:var(--primary); font-family:monospace;">MV-DEMO-001</strong></div>
-                <div class="input-row"><span>Age:</span><strong id="profile-age">68 Years</strong></div>
-                <div class="input-row"><span>Gender:</span><strong id="profile-gender">Male</strong></div>
-                <div class="input-row"><span>Height:</span><strong id="profile-height">172 cm</strong></div>
-                <div class="input-row"><span>Weight:</span><strong id="profile-weight">74 kg</strong></div>
-                <div class="input-row"><span>Chronic Conditions:</span><strong id="profile-conditions">Hypertension, Type 2 Diabetes</strong></div>
-                <div class="input-row"><span>Allergies:</span><strong id="profile-allergies">Penicillin, Peanuts</strong></div>
-                <div class="input-row"><span>Emergency Contact:</span><strong id="profile-emergency-contact">Priya Sharma (Daughter) — +91 98765 43210</strong></div>
+
+              <div class="profile-vitals-inputs" style="width:100%;">
+                <div class="input-row"><span>Patient ID:</span><strong id="profile-patient-id" style="color:var(--primary); font-family:monospace;">--</strong></div>
+                <div class="input-row"><span>Full Name:</span><strong id="profile-user-name-display">—</strong></div>
+                <div class="input-row"><span>Email:</span><strong id="profile-email" style="font-size:0.82rem;">—</strong></div>
+                <div class="input-row"><span>Phone:</span><strong id="profile-phone">—</strong></div>
+                <div class="input-row"><span>Date of Birth:</span><strong id="profile-dob">—</strong></div>
+                <div class="input-row"><span>Age:</span><strong id="profile-age">—</strong></div>
+                <div class="input-row"><span>Gender:</span><strong id="profile-gender">—</strong></div>
+                <div class="input-row"><span>Height:</span><strong id="profile-height">—</strong></div>
+                <div class="input-row"><span>Weight:</span><strong id="profile-weight">—</strong></div>
+                <div class="input-row"><span>Address:</span><strong id="profile-address" style="font-size:0.8rem; text-align:right;">—</strong></div>
+                <div class="input-row"><span>Emergency Contact:</span><strong id="profile-emergency-contact" style="font-size:0.82rem; text-align:right;">—</strong></div>
+                <div class="input-row"><span>Known Allergies:</span><strong id="profile-allergies" style="color:var(--error);">None</strong></div>
+                <div class="input-row"><span>Chronic Conditions:</span><strong id="profile-conditions">None</strong></div>
+                <div class="input-row"><span>Current Medications:</span><strong id="profile-medications">None</strong></div>
+                <div class="input-row"><span>Medical History Notes:</span><strong id="profile-history-notes" style="font-size:0.8rem; text-align:right;">None</strong></div>
+              </div>
+
+              <div style="width:100%; margin-top:20px;">
+                <button class="btn-sm btn-outline" style="width:100%;" onclick="openEditProfileModal()">
+                  <i data-lucide="edit"></i> Update Clinical Demographics
+                </button>
               </div>
             </div>
 
             <!-- Insurance Card & Family Accounts -->
             <div class="insurance-family-container">
               <div class="insurance-card-box glass">
-                <div class="card-header">
-                  <h3><i data-lucide="shield-alert"></i> Health Insurance Policy</h3>
+                <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+                  <h3 style="display:flex; align-items:center; gap:8px;"><i data-lucide="shield-alert" style="color:var(--primary);"></i> Health Insurance Policy</h3>
                   <span class="badge badge-success" id="profile-insurance-status">Cashless Active</span>
                 </div>
                 <div class="card-body">
-                  <div class="policy-details">
+                  <div class="policy-details" style="display:flex; flex-direction:column; gap:8px; margin:12px 0;">
                     <p>Provider: <strong id="profile-insurance-provider">Star Health Care Gold</strong></p>
                     <p>Policy Number: <strong id="profile-insurance-policy">SHC-99882173</strong></p>
                     <p>Coverage Limit: <strong id="profile-insurance-coverage">₹15,00,000</strong></p>
                     <p>Claims Used: <strong id="profile-insurance-claims">₹1,20,000</strong></p>
                     <p>Expiration: <strong id="profile-insurance-expiry">April 15, 2027</strong></p>
                   </div>
-                  <button class="btn-sm btn-primary" onclick="alert('Claim submitted. Verification code sent to Health Care API.')">Submit Direct Cashless Claim</button>
+                  <button class="btn-sm btn-primary" onclick="showToast('Verification code dispatched to Health Insurance API gateway.', 'info')">Submit Direct Cashless Claim</button>
                 </div>
               </div>
 
-              <!-- Family Members Accounts -->
+              <!-- Quick Family Members Accounts Overview -->
               <div class="family-card-box glass">
-                <div class="card-header">
-                  <h3><i data-lucide="users"></i> Family Members Profiles</h3>
-                  <button class="btn-sm" onclick="addNewFamilyMember()"><i data-lucide="plus"></i> Add</button>
+                <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+                  <h3 style="display:flex; align-items:center; gap:8px;"><i data-lucide="users" style="color:var(--primary);"></i> Family Members Profiles</h3>
+                  <div style="display:flex; gap:8px;">
+                    <button class="btn-sm btn-outline" onclick="openAddFamilyModal()"><i data-lucide="plus"></i> Add</button>
+                    <button class="btn-sm btn-primary" onclick="openScreen('family-screen')"><i data-lucide="external-link"></i> Full View</button>
+                  </div>
                 </div>
-                <div class="card-body">
+                <div class="card-body" style="margin-top:12px;">
                   <div class="family-grid-list" id="family-members-list">
                     <!-- Dynamic family list -->
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 11: MY FAMILY & HEALTH MANAGEMENT ==================== -->
+        <section id="family-screen" class="app-screen">
+          <div class="screen-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+            <div>
+              <h2>My Family & Health History</h2>
+              <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px;">Manage family dependent profiles, track hereditary health conditions, and switch active care contexts.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn-primary btn-compact" onclick="openAddFamilyModal()">
+                <i data-lucide="user-plus"></i> Add Family Member
+              </button>
+              <button class="btn-secondary btn-compact" onclick="openAddFamilyHistoryModal()">
+                <i data-lucide="plus-circle"></i> Record Family Condition
+              </button>
+            </div>
+          </div>
+
+          <!-- Family Health Summary KPI Cards -->
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:24px;">
+            <div class="glass" style="padding:16px 20px; border-radius:12px; border:1px solid rgba(6,182,212,0.3); background:rgba(6,182,212,0.05); display:flex; align-items:center; gap:16px;">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(6,182,212,0.15); display:flex; align-items:center; justify-content:center; color:var(--primary);">
+                <i data-lucide="users" style="width:24px;height:24px;"></i>
+              </div>
+              <div>
+                <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Total Family Members</span>
+                <div style="font-size:1.6rem; font-weight:800; color:#fff;" id="family-summary-count">0</div>
+              </div>
+            </div>
+
+            <div class="glass" style="padding:16px 20px; border-radius:12px; border:1px solid rgba(239,68,68,0.3); background:rgba(239,68,68,0.05); display:flex; align-items:center; gap:16px;">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(239,68,68,0.15); display:flex; align-items:center; justify-content:center; color:#ef4444;">
+                <i data-lucide="activity" style="width:24px;height:24px;"></i>
+              </div>
+              <div>
+                <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Reported Conditions</span>
+                <div style="font-size:1.6rem; font-weight:800; color:#fff;" id="family-summary-conditions">0</div>
+              </div>
+            </div>
+
+            <div class="glass" style="padding:16px 20px; border-radius:12px; border:1px solid rgba(16,185,129,0.3); background:rgba(16,185,129,0.05); display:flex; align-items:center; gap:16px;">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(16,185,129,0.15); display:flex; align-items:center; justify-content:center; color:#10b981;">
+                <i data-lucide="phone-call" style="width:24px;height:24px;"></i>
+              </div>
+              <div>
+                <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Emergency Contacts</span>
+                <div style="font-size:1.6rem; font-weight:800; color:#fff;" id="family-summary-emergency">0</div>
+              </div>
+            </div>
+
+            <div class="glass" style="padding:16px 20px; border-radius:12px; border:1px solid rgba(245,158,11,0.3); background:rgba(245,158,11,0.05); display:flex; align-items:center; gap:16px;">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(245,158,11,0.15); display:flex; align-items:center; justify-content:center; color:#f59e0b;">
+                <i data-lucide="alert-circle" style="width:24px;height:24px;"></i>
+              </div>
+              <div>
+                <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Profile Alerts</span>
+                <div style="font-size:1.6rem; font-weight:800; color:#fff;" id="family-summary-alerts">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section A: Primary & Registered Family Members -->
+          <div class="glass" style="padding:24px; border-radius:12px; margin-bottom:24px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h3 style="font-size:1.15rem; color:#fff; display:flex; align-items:center; gap:8px;">
+                  <i data-lucide="users" style="color:var(--primary);"></i> Registered Family Members & Dependents
+                </h3>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">Select any member to switch active patient records and manage appointments on their behalf.</p>
+              </div>
+              <button class="btn-primary btn-sm" onclick="openAddFamilyModal()">
+                <i data-lucide="user-plus"></i> Add Family Member
+              </button>
+            </div>
+
+            <div id="dedicated-family-members-list" style="display:flex; flex-direction:column; gap:12px;">
+              <!-- Populated dynamically by renderFamilyScreen() -->
+            </div>
+          </div>
+
+          <!-- Section B: Family Health History & Hereditary Conditions -->
+          <div class="glass" style="padding:24px; border-radius:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h3 style="font-size:1.15rem; color:#fff; display:flex; align-items:center; gap:8px;">
+                  <i data-lucide="heart-pulse" style="color:#ef4444;"></i> Family Health History & Hereditary Conditions
+                </h3>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">Document chronic or hereditary conditions (e.g. Diabetes, Hypertension, Cardiac disorders) to empower clinical assessments.</p>
+              </div>
+              <button class="btn-secondary btn-sm" onclick="openAddFamilyHistoryModal()">
+                <i data-lucide="plus-circle"></i> Record Family Condition
+              </button>
+            </div>
+
+            <div id="family-history-records-list">
+              <!-- Populated dynamically by renderFamilyHistory() -->
             </div>
           </div>
         </section>
@@ -3485,6 +3629,330 @@
       </div>
       <div class="modal-body" id="verified-pharmacy-order-body">
         <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Patient Profile Demographics Modal -->
+  <div id="edit-profile-modal" class="modal-overlay hidden">
+    <div class="modal-content glass" style="max-width: 680px; width: 94%; max-height: 90vh; overflow-y: auto;">
+      <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="font-size:1.2rem; color:#fff; display:flex; align-items:center; gap:8px; margin:0;">
+          <i data-lucide="user-check" style="color:var(--primary);"></i> Edit Health Profile Demographics
+        </h3>
+        <button class="icon-btn" onclick="closeEditProfileModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Full Legal Name *</label>
+            <input type="text" id="edit-profile-name" class="reg-input" placeholder="e.g. Sairam">
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Contact Phone *</label>
+            <input type="tel" id="edit-profile-phone" class="reg-input" placeholder="+91 98765 43210">
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Date of Birth</label>
+            <input type="date" id="edit-profile-dob" class="reg-input" onchange="calcProfileAgeFromDob()">
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Calculated Age</label>
+            <input type="text" id="edit-profile-age-calc" class="reg-input" placeholder="Auto-calculated" readonly style="opacity:0.75; cursor:not-allowed;">
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Gender</label>
+            <select id="edit-profile-gender" class="reg-input">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Blood Group</label>
+            <select id="edit-profile-blood" class="reg-input">
+              <option value="">Select Blood Group</option>
+              <option value="O +ve">O +ve</option>
+              <option value="O -ve">O -ve</option>
+              <option value="A +ve">A +ve</option>
+              <option value="A -ve">A -ve</option>
+              <option value="B +ve">B +ve</option>
+              <option value="B -ve">B -ve</option>
+              <option value="AB +ve">AB +ve</option>
+              <option value="AB -ve">AB -ve</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Height (cm)</label>
+            <input type="text" id="edit-profile-height" class="reg-input" placeholder="e.g. 175 cm">
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Weight (kg)</label>
+            <input type="text" id="edit-profile-weight" class="reg-input" placeholder="e.g. 70 kg">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Residential Address</label>
+          <input type="text" id="edit-profile-address" class="reg-input" placeholder="House/Flat, Street, City, State, PIN">
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Emergency Contact Name</label>
+            <input type="text" id="edit-profile-emg-name" class="reg-input" placeholder="e.g. Priya Sharma">
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Emergency Contact Phone</label>
+            <input type="tel" id="edit-profile-emg-phone" class="reg-input" placeholder="+91 98765 43210">
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Known Allergies (comma-separated)</label>
+            <input type="text" id="edit-profile-allergies" class="reg-input" placeholder="e.g. Penicillin, Peanuts (or None)">
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Chronic Conditions</label>
+            <input type="text" id="edit-profile-conditions" class="reg-input" placeholder="e.g. Hypertension, Diabetes (or None)">
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Current Medications</label>
+            <input type="text" id="edit-profile-medications" class="reg-input" placeholder="e.g. Metformin 500mg, Telmisartan 40mg">
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Medical History Notes</label>
+            <input type="text" id="edit-profile-notes" class="reg-input" placeholder="Prior surgeries, clinical history">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+        <button class="btn-secondary" onclick="closeEditProfileModal()">Cancel</button>
+        <button class="btn-primary" id="btn-save-user-profile" onclick="saveUserProfile()">
+          <i data-lucide="save"></i> Save Profile
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Family Member Modal -->
+  <div id="add-family-modal" class="modal-overlay hidden">
+    <div class="modal-content glass" style="max-width: 580px; width: 94%;">
+      <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="font-size:1.2rem; color:#fff; display:flex; align-items:center; gap:8px; margin:0;">
+          <i data-lucide="user-plus" style="color:var(--primary);"></i> Add Family Member / Dependent
+        </h3>
+        <button class="icon-btn" onclick="closeAddFamilyModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Full Name *</label>
+            <input type="text" id="add-fam-name" class="reg-input" placeholder="e.g. Rajesh Sharma">
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Relationship *</label>
+            <select id="add-fam-relation" class="reg-input">
+              <option value="">Select Relationship</option>
+              <option value="Spouse">Spouse</option>
+              <option value="Child">Child (Son/Daughter)</option>
+              <option value="Parent">Parent (Father/Mother)</option>
+              <option value="Sibling">Sibling (Brother/Sister)</option>
+              <option value="Grandparent">Grandparent</option>
+              <option value="Other">Other Dependent</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Date of Birth *</label>
+            <input type="date" id="add-fam-dob" class="reg-input" onchange="checkFamMinorConsent()">
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Gender</label>
+            <select id="add-fam-gender" class="reg-input">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Blood Group</label>
+            <select id="add-fam-blood" class="reg-input">
+              <option value="O +ve">O +ve</option>
+              <option value="O -ve">O -ve</option>
+              <option value="A +ve">A +ve</option>
+              <option value="A -ve">A -ve</option>
+              <option value="B +ve">B +ve</option>
+              <option value="B -ve">B -ve</option>
+              <option value="AB +ve">AB +ve</option>
+              <option value="AB -ve">AB -ve</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Emergency Contact Phone</label>
+          <input type="tel" id="add-fam-phone" class="reg-input" placeholder="+91 98765 43210">
+        </div>
+
+        <div class="form-group">
+          <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Known Chronic Conditions / Notes</label>
+          <input type="text" id="add-fam-conditions" class="reg-input" placeholder="e.g. Asthma, Allergy to Sulfa, or None">
+        </div>
+
+        <!-- Guardian Consent Confirmation (for minors < 18) -->
+        <div id="add-fam-minor-consent-group" style="display:none; padding:12px 14px; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.4); border-radius:8px;">
+          <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; font-size:0.8rem; color:#fde68a;">
+            <input type="checkbox" id="add-fam-guardian-consent" style="margin-top:2px;">
+            <span><strong>Guardian Consent:</strong> I confirm I am the legal parent or guardian authorized to register and manage medical care for this minor dependent.</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+        <button class="btn-secondary" onclick="closeAddFamilyModal()">Cancel</button>
+        <button class="btn-primary" id="btn-submit-add-family" onclick="submitNewFamilyMember()">
+          <i data-lucide="check"></i> Register Member
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Family Member Modal -->
+  <div id="edit-family-modal" class="modal-overlay hidden">
+    <div class="modal-content glass" style="max-width: 580px; width: 94%;">
+      <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="font-size:1.2rem; color:#fff; display:flex; align-items:center; gap:8px; margin:0;">
+          <i data-lucide="edit" style="color:var(--primary);"></i> Edit Family Member
+        </h3>
+        <button class="icon-btn" onclick="closeEditFamilyModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
+        <input type="hidden" id="edit-fam-id">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Full Name *</label>
+            <input type="text" id="edit-fam-name" class="reg-input">
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Relationship *</label>
+            <select id="edit-fam-relation" class="reg-input">
+              <option value="Spouse">Spouse</option>
+              <option value="Child">Child (Son/Daughter)</option>
+              <option value="Parent">Parent (Father/Mother)</option>
+              <option value="Sibling">Sibling (Brother/Sister)</option>
+              <option value="Grandparent">Grandparent</option>
+              <option value="Other">Other Dependent</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Date of Birth</label>
+            <input type="date" id="edit-fam-dob" class="reg-input">
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Gender</label>
+            <select id="edit-fam-gender" class="reg-input">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Blood Group</label>
+            <select id="edit-fam-blood" class="reg-input">
+              <option value="O +ve">O +ve</option>
+              <option value="O -ve">O -ve</option>
+              <option value="A +ve">A +ve</option>
+              <option value="A -ve">A -ve</option>
+              <option value="B +ve">B +ve</option>
+              <option value="B -ve">B -ve</option>
+              <option value="AB +ve">AB +ve</option>
+              <option value="AB -ve">AB -ve</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Emergency Contact Phone</label>
+          <input type="tel" id="edit-fam-phone" class="reg-input">
+        </div>
+
+        <div class="form-group">
+          <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Chronic Conditions / Notes</label>
+          <input type="text" id="edit-fam-conditions" class="reg-input">
+        </div>
+      </div>
+      <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+        <button class="btn-secondary" onclick="closeEditFamilyModal()">Cancel</button>
+        <button class="btn-primary" id="btn-submit-edit-family" onclick="submitEditFamilyMember()">
+          <i data-lucide="save"></i> Update Member
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Family Health History Modal -->
+  <div id="add-family-history-modal" class="modal-overlay hidden">
+    <div class="modal-content glass" style="max-width: 540px; width: 94%;">
+      <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="font-size:1.2rem; color:#fff; display:flex; align-items:center; gap:8px; margin:0;">
+          <i data-lucide="heart-pulse" style="color:#ef4444;"></i> Record Family Health Condition
+        </h3>
+        <button class="icon-btn" onclick="closeAddFamilyHistoryModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="form-group">
+          <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Condition Name *</label>
+          <input type="text" id="fam-history-condition" class="reg-input" placeholder="e.g. Type 2 Diabetes, Hypertension, Coronary Artery Disease, Asthma">
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Affected Relative / Member *</label>
+            <input type="text" id="fam-history-relative" class="reg-input" placeholder="e.g. Father, Mother, Sibling, Maternal Grandfather">
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Approximate Age of Onset</label>
+            <input type="number" id="fam-history-age" class="reg-input" placeholder="e.g. 48">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Condition Status</label>
+          <select id="fam-history-status" class="reg-input">
+            <option value="Active">Active</option>
+            <option value="Managed">Managed with Medication</option>
+            <option value="In Remission">In Remission</option>
+            <option value="Deceased">Deceased</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Clinical Notes / Lifestyle Factors</label>
+          <textarea id="fam-history-notes" class="reg-input" style="height:70px; resize:vertical;" placeholder="e.g. Diagnosed early, well-controlled on metformin, hereditary pattern observed"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+        <button class="btn-secondary" onclick="closeAddFamilyHistoryModal()">Cancel</button>
+        <button class="btn-primary" id="btn-submit-fam-history" onclick="submitFamilyHistory()">
+          <i data-lucide="check"></i> Save Condition
+        </button>
       </div>
     </div>
   </div>

@@ -18,6 +18,22 @@ const DEFAULT_DRIVER = 'json';
 const DB_PATH = path.join(__dirname, '..', 'db.json');
 
 /**
+ * Calculates human age in full years from an ISO or standard date string
+ */
+function calculateAgeFromDob(dobString) {
+  if (!dobString) return null;
+  const dob = new Date(dobString);
+  if (isNaN(dob.getTime())) return null;
+  const today = new Date();
+  let age = today.getFullYear() - dob.getFullYear();
+  const m = today.getMonth() - dob.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+    age--;
+  }
+  return age >= 0 ? age : null;
+}
+
+/**
  * Base Driver Interface (Contract for Storage Engines)
  */
 class BaseDriver {
@@ -61,11 +77,11 @@ class BaseDriver {
     throw new Error(`count() not implemented in ${this.name}`);
   }
 
-  async getProfile() {
+  async getProfile(userIdOrPatientId = null) {
     throw new Error(`getProfile() not implemented in ${this.name}`);
   }
 
-  async updateProfile(updates) {
+  async updateProfile(updates, userIdOrPatientId = null) {
     throw new Error(`updateProfile() not implemented in ${this.name}`);
   }
 
@@ -493,13 +509,120 @@ class JsonDriver extends BaseDriver {
     return list.length;
   }
 
-  async getProfile() {
+  async getProfile(userIdOrPatientId = null) {
     if (!this.data) await this.initialize();
+
+    // 1. Specific user or patient requested
+    if (userIdOrPatientId) {
+      // Check patientProfiles collection first
+      if (Array.isArray(this.data.patientProfiles)) {
+        const found = this.data.patientProfiles.find(p =>
+          p.ownerUid === userIdOrPatientId ||
+          p.id === userIdOrPatientId ||
+          p.patientId === userIdOrPatientId
+        );
+        if (found) {
+          const dob = found.dob || found.dateOfBirth;
+          if (dob && (found.age === undefined || found.age === null)) {
+            found.age = calculateAgeFromDob(dob);
+          }
+          return found;
+        }
+      }
+
+      // Check users collection
+      if (Array.isArray(this.data.users)) {
+        const u = this.data.users.find(user =>
+          user.id === userIdOrPatientId ||
+          user.firebaseUid === userIdOrPatientId ||
+          user.patientId === userIdOrPatientId
+        );
+        if (u) {
+          // If this is Aarav Sharma demo, return legacy profile
+          if (u.patientId === 'MV-DEMO-001' || u.id === 'usr_demo_pat_1') {
+            return this.data.profile || {};
+          }
+          const dob = u.dateOfBirth || null;
+          return {
+            id: u.id,
+            ownerUid: u.id,
+            patientId: u.patientId,
+            name: u.name,
+            email: u.email || '',
+            phone: u.phone || '',
+            dateOfBirth: dob,
+            age: dob ? calculateAgeFromDob(dob) : (u.age || null),
+            gender: u.gender || null,
+            bloodGroup: u.bloodGroup || null,
+            height: u.height || null,
+            weight: u.weight || null,
+            address: u.address || null,
+            emergencyContact: u.emergencyContact || null,
+            allergies: Array.isArray(u.allergies) ? u.allergies : (u.allergies ? [u.allergies] : []),
+            chronicConditions: Array.isArray(u.chronicConditions) ? u.chronicConditions : (u.conditions ? [u.conditions] : []),
+            medications: Array.isArray(u.medications) ? u.medications : [],
+            medicalHistory: u.medicalHistory || null,
+            insurance: u.insurance || null,
+            organDonor: u.organDonor || null,
+            avatar: u.avatar || null,
+            createdAt: u.createdAt || new Date().toISOString()
+          };
+        }
+      }
+    }
+
     return this.data.profile || {};
   }
 
-  async updateProfile(updates) {
+  async updateProfile(updates, userIdOrPatientId = null) {
     if (!this.data) await this.initialize();
+    if (!Array.isArray(this.data.patientProfiles)) this.data.patientProfiles = [];
+
+    const targetId = userIdOrPatientId || updates.ownerUid || updates.patientId || updates.id;
+    if (targetId && targetId !== 'MV-DEMO-001' && targetId !== 'usr_demo_pat_1') {
+      let idx = this.data.patientProfiles.findIndex(p =>
+        p.ownerUid === targetId || p.id === targetId || p.patientId === targetId
+      );
+      const existing = idx >= 0 ? this.data.patientProfiles[idx] : {};
+      const dobStr = updates.dob || updates.dateOfBirth || existing.dob || existing.dateOfBirth;
+      const calculatedAge = dobStr ? calculateAgeFromDob(dobStr) : null;
+      const updated = {
+        ...existing,
+        ...updates,
+        dob: dobStr,
+        dateOfBirth: dobStr,
+        age: updates.age !== undefined ? updates.age : (calculatedAge !== null ? calculatedAge : existing.age),
+        ownerUid: existing.ownerUid || targetId,
+        id: existing.id || targetId,
+        patientId: existing.patientId || updates.patientId || targetId,
+        updatedAt: new Date().toISOString()
+      };
+      if (idx >= 0) {
+        this.data.patientProfiles[idx] = updated;
+      } else {
+        this.data.patientProfiles.push(updated);
+      }
+
+      // Sync personal identity fields back to users collection if matching
+      if (Array.isArray(this.data.users)) {
+        const uIdx = this.data.users.findIndex(u => u.id === targetId || u.firebaseUid === targetId || u.patientId === targetId);
+        if (uIdx >= 0) {
+          this.data.users[uIdx] = {
+            ...this.data.users[uIdx],
+            name: updates.name || this.data.users[uIdx].name,
+            phone: updates.phone || this.data.users[uIdx].phone,
+            dateOfBirth: updates.dateOfBirth || this.data.users[uIdx].dateOfBirth,
+            gender: updates.gender || this.data.users[uIdx].gender,
+            bloodGroup: updates.bloodGroup || this.data.users[uIdx].bloodGroup,
+            updatedAt: new Date().toISOString()
+          };
+        }
+      }
+
+      await this._persist();
+      return updated;
+    }
+
     this.data.profile = { ...(this.data.profile || {}), ...updates };
     await this._persist();
     return this.data.profile;
@@ -815,8 +938,41 @@ class FirestoreDriver extends BaseDriver {
     return results.length;
   }
 
-  async getProfile() {
+  async getProfile(userIdOrPatientId = null) {
     if (!this._initialized) await this.initialize();
+    if (userIdOrPatientId && userIdOrPatientId !== 'MV-DEMO-001' && userIdOrPatientId !== 'usr_demo_pat_1') {
+      const snap = await this.firestore.collection('patientProfiles').doc(userIdOrPatientId).get();
+      if (snap.exists) return snap.data();
+      const userSnap = await this.firestore.collection('users').doc(userIdOrPatientId).get();
+      if (userSnap.exists) {
+        const u = userSnap.data();
+        const dob = u.dateOfBirth || null;
+        return {
+          id: u.id || userIdOrPatientId,
+          ownerUid: u.id || userIdOrPatientId,
+          patientId: u.patientId,
+          name: u.name,
+          email: u.email || '',
+          phone: u.phone || '',
+          dateOfBirth: dob,
+          age: dob ? calculateAgeFromDob(dob) : (u.age || null),
+          gender: u.gender || null,
+          bloodGroup: u.bloodGroup || null,
+          height: u.height || null,
+          weight: u.weight || null,
+          address: u.address || null,
+          emergencyContact: u.emergencyContact || null,
+          allergies: u.allergies || [],
+          chronicConditions: u.chronicConditions || [],
+          medications: u.medications || [],
+          medicalHistory: u.medicalHistory || null,
+          insurance: u.insurance || null,
+          organDonor: u.organDonor || null,
+          avatar: u.avatar || null,
+          createdAt: u.createdAt || new Date().toISOString()
+        };
+      }
+    }
     const docSnap = await this.firestore.collection('profile').doc('primary').get();
     if (docSnap.exists) {
       return docSnap.data();
@@ -828,9 +984,14 @@ class FirestoreDriver extends BaseDriver {
     return {};
   }
 
-  async updateProfile(updates) {
+  async updateProfile(updates, userIdOrPatientId = null) {
     if (!this._initialized) await this.initialize();
     const updatePayload = { ...updates, updatedAt: new Date().toISOString() };
+    const targetId = userIdOrPatientId || updates.ownerUid || updates.patientId || updates.id;
+    if (targetId && targetId !== 'MV-DEMO-001' && targetId !== 'usr_demo_pat_1') {
+      await this.firestore.collection('patientProfiles').doc(targetId).set(updatePayload, { merge: true });
+      return this.getProfile(targetId);
+    }
     await this.firestore.collection('profile').doc('primary').set(updatePayload, { merge: true });
     await this.firestore.collection('patients').doc('MV-DEMO-001').set(updatePayload, { merge: true });
     return this.getProfile();
@@ -966,21 +1127,25 @@ class DatabaseAdapter {
     return this.getDriver().runTransaction(txFunction);
   }
 
+  get patientProfiles() { return this.collection('patientProfiles'); }
+  get familyRelationships() { return this.collection('familyRelationships'); }
+  get familyHealthHistory() { return this.collection('familyHealthHistory'); }
+
   // Profile singleton helper
   get profile() {
     const driver = this.getDriver();
     return {
-      get: () => driver.getProfile(),
-      update: (updates) => driver.updateProfile(updates)
+      get: (id) => driver.getProfile(id),
+      update: (updates, id) => driver.updateProfile(updates, id)
     };
   }
 
-  async getProfile() {
-    return this.getDriver().getProfile();
+  async getProfile(userIdOrPatientId = null) {
+    return this.getDriver().getProfile(userIdOrPatientId);
   }
 
-  async updateProfile(updates) {
-    return this.getDriver().updateProfile(updates);
+  async updateProfile(updates, userIdOrPatientId = null) {
+    return this.getDriver().updateProfile(updates, userIdOrPatientId);
   }
 
   // Backward compatibility bridges for server.js transition

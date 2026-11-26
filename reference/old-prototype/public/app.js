@@ -909,8 +909,7 @@ function initializeLocalStorageDB() {
     localStorage.setItem('mv_db_version', CURRENT_VERSION);
   }
 
-  if (!localStorage.getItem('mv_profile')) localStorage.setItem('mv_profile', JSON.stringify(MOCK_DB.profile));
-  if (!localStorage.getItem('mv_family')) localStorage.setItem('mv_family', JSON.stringify(MOCK_DB.familyMembers));
+  // Note: mv_profile and mv_family are user-isolated and must not be seeded with hardcoded demo data
   if (!localStorage.getItem('mv_hospitals')) localStorage.setItem('mv_hospitals', JSON.stringify(MOCK_DB.hospitals));
   if (!localStorage.getItem('mv_doctors')) localStorage.setItem('mv_doctors', JSON.stringify(MOCK_DB.doctors));
   if (!localStorage.getItem('mv_medicines')) localStorage.setItem('mv_medicines', JSON.stringify(MOCK_DB.medicines));
@@ -1206,13 +1205,15 @@ function setupSSE() {
       if (state.hospitals && state.hospitals.length > 0) {
         const randomIndex = Math.floor(Math.random() * state.hospitals.length);
         const hospital = state.hospitals[randomIndex];
-        const change = Math.floor(Math.random() * 3) - 1; // -1 to +1
-        hospital.resources.icuBeds.available = Math.max(0, Math.min(hospital.resources.icuBeds.total, hospital.resources.icuBeds.available + change));
-        
-        updateLiveResourceUI({
-          hospitalId: hospital.id,
-          resources: hospital.resources
-        });
+        if (hospital && hospital.resources && hospital.resources.icuBeds) {
+          const change = Math.floor(Math.random() * 3) - 1; // -1 to +1
+          hospital.resources.icuBeds.available = Math.max(0, Math.min(hospital.resources.icuBeds.total, hospital.resources.icuBeds.available + change));
+          
+          updateLiveResourceUI({
+            hospitalId: hospital.id,
+            resources: hospital.resources
+          });
+        }
       }
     }, 8000);
     return;
@@ -1302,25 +1303,57 @@ function setupSSE() {
 
 // --- API COMMUNICATIONS ---
 async function fetchProfile(pid) {
-  const targetPid = pid || state.activePatientId || 'MV-DEMO-001';
-  state.profile = await apiFetch(`/api/profile?patientId=${encodeURIComponent(targetPid)}`);
-  const isPrimary = !targetPid || targetPid === 'MV-DEMO-001';
-  if (isPrimary) {
-    const storedName = localStorage.getItem('mv_profile_name');
-    if (storedName) {
-      state.profile.name = storedName;
+  const targetPid = pid || state.activePatientId || (state.currentUser ? (state.currentUser.patientId || state.currentUser.id) : null);
+  const endpoint = targetPid ? `/api/profile?patientId=${encodeURIComponent(targetPid)}` : '/api/profile';
+  try {
+    const prof = await apiFetch(endpoint);
+    if (prof) {
+      state.profile = prof;
+      if (state.currentUser && (!targetPid || targetPid === state.currentUser.patientId || targetPid === state.currentUser.id)) {
+        if (!state.profile.name || state.profile.name === 'Patient' || state.profile.name === 'Aarav Sharma') {
+          state.profile.name = state.currentUser.name;
+        }
+      }
     }
+  } catch (err) {
+    console.warn('Error fetching profile:', err);
   }
+
+  const currentName = (state.profile && state.profile.name) || (state.currentUser && state.currentUser.name) || 'Patient Account';
+  const currentId = (state.profile && state.profile.patientId) || (state.currentUser && (state.currentUser.patientId || state.currentUser.id)) || '--';
+
   const un = document.getElementById('user-name');
-  if (un && state.profile) un.innerText = state.profile.name;
+  if (un) un.innerText = currentName;
+  const headerId = document.getElementById('header-user-id');
+  if (headerId) headerId.innerText = `ID: ${currentId}`;
+
+  const dropdownUn = document.getElementById('dropdown-user-name');
+  if (dropdownUn) dropdownUn.innerText = currentName;
+  const dropdownId = document.getElementById('dropdown-user-id');
+  if (dropdownId) dropdownId.innerText = `ID: ${currentId}`;
+
+  const patientIdentityName = document.getElementById('patient-identity-name');
+  if (patientIdentityName) patientIdentityName.innerText = currentName;
+  const patientIdentityId = document.getElementById('patient-identity-id');
+  if (patientIdentityId) patientIdentityId.innerText = currentId;
+
   if (typeof renderProfileScreen === 'function' && state.profile) {
     renderProfileScreen(state.profile);
   }
 }
 
 async function fetchFamily() {
-  state.family = await apiFetch('/api/family');
+  try {
+    const res = await apiFetch('/api/family');
+    state.family = Array.isArray(res) ? res : [];
+  } catch (err) {
+    console.warn('Error fetching family:', err);
+    state.family = [];
+  }
   renderFamilyList();
+  if (typeof renderFamilyScreen === 'function') renderFamilyScreen();
+  if (typeof renderProfileDropdownList === 'function') renderProfileDropdownList();
+  if (typeof fetchFamilySummary === 'function') fetchFamilySummary();
 }
 
 async function fetchHospitals() {
@@ -1402,7 +1435,12 @@ function openScreen(screenId) {
   else if (screenId === 'hospitals-screen' || screenId === 'hospital-details-screen') {
     const el = document.getElementById('nav-hospitals');
     if (el) el.classList.add('active');
+    if (!state.map) {
+      setupMap();
+    }
+    setTimeout(() => { if (state.map) state.map.invalidateSize(); }, 50);
     setTimeout(() => { if (state.map) state.map.invalidateSize(); }, 200);
+    setTimeout(() => { if (state.map) state.map.invalidateSize(); }, 400);
   }
   else if (screenId === 'pharmacy-screen') {
     const el = document.getElementById('nav-pharmacy');
@@ -1465,8 +1503,10 @@ function openScreen(screenId) {
 
 function setupMap() {
   if (state.map) {
-    // Map already initialized — just invalidate size in case container resized
-    setTimeout(() => { state.map.invalidateSize(); }, 150);
+    // Map already initialized — invalidate size to ensure proper layout and rendering
+    setTimeout(() => { if (state.map) state.map.invalidateSize(); }, 50);
+    setTimeout(() => { if (state.map) state.map.invalidateSize(); }, 200);
+    setTimeout(() => { if (state.map) state.map.invalidateSize(); }, 400);
     return;
   }
 
@@ -1479,33 +1519,37 @@ function setupMap() {
     const hospitalsWithCoords = state.hospitals.filter(h => Array.isArray(h.coords) && h.coords.length === 2 && !isNaN(h.coords[0]) && !isNaN(h.coords[1]));
 
     // Default view: Bellandur, Bengaluru (matches state.userLocation)
-    // scrollWheelZoom: false prevents Leaflet from capturing page scroll events when the user scrolls past the map.
+    // Explicitly configure and enable all Leaflet map interaction handlers:
+    // scrollWheelZoom: true, dragging: true, touchZoom: true, doubleClickZoom: true, zoomControl: true
     state.map = L.map('map', {
       zoomControl: true,
-      scrollWheelZoom: false,
+      scrollWheelZoom: true,
+      dragging: true,
+      touchZoom: true,
+      doubleClickZoom: true,
+      boxZoom: true,
+      keyboard: true,
       attributionControl: true
     }).setView(state.userLocation, 13);
 
-    // Cooperative scroll zoom: enable wheel zoom on explicit click/focus, disable on mouseleave
-    state.map.on('focus click', () => {
-      if (state.map && state.map.scrollWheelZoom && !state.map.scrollWheelZoom.enabled()) {
-        state.map.scrollWheelZoom.enable();
-      }
-    });
-    const mapEl = state.map.getContainer();
-    if (mapEl) {
-      mapEl.addEventListener('mouseleave', () => {
-        if (state.map && state.map.scrollWheelZoom && state.map.scrollWheelZoom.enabled()) {
-          state.map.scrollWheelZoom.disable();
-        }
-      });
+    // Ensure all interaction handlers are active
+    if (state.map.scrollWheelZoom && !state.map.scrollWheelZoom.enabled()) {
+      state.map.scrollWheelZoom.enable();
+    }
+    if (state.map.dragging && !state.map.dragging.enabled()) {
+      state.map.dragging.enable();
+    }
+    if (state.map.touchZoom && !state.map.touchZoom.enabled()) {
+      state.map.touchZoom.enable();
+    }
+    if (state.map.doubleClickZoom && !state.map.doubleClickZoom.enabled()) {
+      state.map.doubleClickZoom.enable();
     }
 
-    // CARTO Dark tile layer — uses OSM data, no Google billing, proper attribution required
-    const tileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
-      subdomains: 'abcd',
-      maxZoom: 19
+    // Standard OpenStreetMap tile layer (reliable, zero API key required, full street & landmark details)
+    const tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
     });
 
     // Detect tile load failure and show fallback notice
@@ -3911,25 +3955,28 @@ function renderProfileScreen(profile) {
   const picEl = document.getElementById('profile-pic-large');
   if (picEl && profile.avatar) picEl.src = profile.avatar;
 
+  const displayName = profile.name || (state.currentUser && state.currentUser.name) || 'Patient Account';
   const nameEl = document.getElementById('profile-user-name');
-  if (nameEl) nameEl.innerText = profile.name || 'Aarav Sharma';
+  if (nameEl) nameEl.innerText = displayName;
+
+  const nameDisplayEl = document.getElementById('profile-user-name-display');
+  if (nameDisplayEl) nameDisplayEl.innerText = displayName;
 
   const bloodEl = document.getElementById('profile-blood-group');
-  if (bloodEl) bloodEl.innerText = profile.bloodGroup || 'O +ve';
+  if (bloodEl) {
+    bloodEl.innerText = profile.bloodGroup || 'Not added yet';
+    bloodEl.style.color = profile.bloodGroup ? 'var(--error)' : 'var(--text-muted)';
+  }
 
   const donorBadge = document.getElementById('profile-donor-badge');
   if (donorBadge) {
     donorBadge.innerText = profile.organDonor || 'Not Registered';
-    if (!profile.organDonor || profile.organDonor.includes('Not Registered')) {
-      donorBadge.style.opacity = '0.6';
-    } else {
-      donorBadge.style.opacity = '1';
-    }
+    donorBadge.style.opacity = (!profile.organDonor || profile.organDonor.includes('Not Registered')) ? '0.6' : '1';
   }
 
   const accountTypeBadge = document.getElementById('profile-account-type-badge');
   if (accountTypeBadge) {
-    const isPrimary = profile.isPrimary || profile.patientId === 'MV-DEMO-001' || !profile.relation || profile.relation === 'Self';
+    const isPrimary = profile.isPrimary || !profile.relation || profile.relation === 'Self';
     if (isPrimary) {
       accountTypeBadge.className = 'badge badge-cyan';
       accountTypeBadge.innerText = 'Primary Account';
@@ -3940,29 +3987,62 @@ function renderProfileScreen(profile) {
   }
 
   const pidEl = document.getElementById('profile-patient-id');
-  if (pidEl) pidEl.innerText = profile.patientId || 'MV-DEMO-001';
+  if (pidEl) pidEl.innerText = profile.patientId || (state.currentUser && (state.currentUser.patientId || state.currentUser.id)) || '--';
+
+  const emailEl = document.getElementById('profile-email');
+  if (emailEl) emailEl.innerText = profile.email || (state.currentUser && state.currentUser.email) || 'Not added yet';
+
+  const phoneEl = document.getElementById('profile-phone');
+  if (phoneEl) phoneEl.innerText = profile.phone || (state.currentUser && state.currentUser.phone) || 'Not added yet';
+
+  const dobEl = document.getElementById('profile-dob');
+  if (dobEl) dobEl.innerText = profile.dob || 'Not added yet';
 
   const ageEl = document.getElementById('profile-age');
-  if (ageEl) ageEl.innerText = profile.age ? `${profile.age} Years` : '—';
+  if (ageEl) ageEl.innerText = profile.age ? `${profile.age} Years` : 'Not added yet';
 
   const genderEl = document.getElementById('profile-gender');
-  if (genderEl) genderEl.innerText = profile.gender || '—';
+  if (genderEl) genderEl.innerText = profile.gender || 'Not added yet';
 
   const heightEl = document.getElementById('profile-height');
-  if (heightEl) heightEl.innerText = profile.height || '—';
+  if (heightEl) heightEl.innerText = profile.height || 'Not added yet';
 
   const weightEl = document.getElementById('profile-weight');
-  if (weightEl) weightEl.innerText = profile.weight || '—';
+  if (weightEl) weightEl.innerText = profile.weight || 'Not added yet';
 
-  const condEl = document.getElementById('profile-conditions');
-  if (condEl) condEl.innerText = profile.chronicConditions || profile.conditions || 'None';
-
-  const allergyEl = document.getElementById('profile-allergies');
-  if (allergyEl) allergyEl.innerText = Array.isArray(profile.allergies) ? profile.allergies.join(', ') : (profile.allergies || 'None');
+  const addrEl = document.getElementById('profile-address');
+  if (addrEl) addrEl.innerText = profile.address || 'Not added yet';
 
   const emergEl = document.getElementById('profile-emergency-contact');
-  if (emergEl && profile.emergencyContact) {
-    emergEl.innerText = `${profile.emergencyContact.name} — ${profile.emergencyContact.phone}`;
+  if (emergEl) {
+    if (profile.emergencyContact && (profile.emergencyContact.name || profile.emergencyContact.phone)) {
+      emergEl.innerText = `${profile.emergencyContact.name || 'Emergency Contact'} — ${profile.emergencyContact.phone || ''}`;
+    } else {
+      emergEl.innerText = 'Not added yet';
+    }
+  }
+
+  const condEl = document.getElementById('profile-conditions');
+  if (condEl) {
+    const conditions = Array.isArray(profile.chronicConditions) ? profile.chronicConditions.join(', ') : (profile.chronicConditions || profile.conditions || 'None');
+    condEl.innerText = conditions || 'None';
+  }
+
+  const allergyEl = document.getElementById('profile-allergies');
+  if (allergyEl) {
+    const allergies = Array.isArray(profile.allergies) ? profile.allergies.join(', ') : (profile.allergies || 'None');
+    allergyEl.innerText = allergies || 'None';
+  }
+
+  const medsEl = document.getElementById('profile-medications');
+  if (medsEl) {
+    const meds = Array.isArray(profile.medications) ? profile.medications.join(', ') : (profile.medications || 'None');
+    medsEl.innerText = meds || 'None';
+  }
+
+  const notesEl = document.getElementById('profile-history-notes');
+  if (notesEl) {
+    notesEl.innerText = profile.medicalHistoryNotes || profile.notes || 'None';
   }
 
   if (profile.insurance) {
@@ -3980,30 +4060,34 @@ function renderProfileScreen(profile) {
   }
 }
 
+// Quick Family List on Profile Screen
 function renderFamilyList() {
   const container = document.getElementById('family-members-list');
   if (!container) return;
   container.innerHTML = '';
 
-  const activeId = state.activePatientId || 'MV-DEMO-001';
-  const isPrimaryActive = activeId === 'MV-DEMO-001' || activeId === 'MV-99201' || activeId === 'usr_demo_pat_1';
+  const activeId = state.activePatientId || (state.currentUser ? (state.currentUser.patientId || state.currentUser.id) : 'MV-DEMO-001');
+  const primaryId = (state.currentUser && (state.currentUser.patientId || state.currentUser.id)) || (state.profile && state.profile.patientId) || 'MV-DEMO-001';
+  const primaryName = (state.currentUser && state.currentUser.name) || (state.profile && state.profile.name) || 'Primary Account';
+  const isPrimaryActive = !state.activePatientId || state.activePatientId === primaryId || state.activePatientId === (state.currentUser && state.currentUser.id);
 
-  // 1. Primary Account Item (Aarav Sharma - Self)
+  // 1. Primary Account Item (Self)
   const primaryPill = document.createElement('div');
   primaryPill.className = `family-member-pill ${isPrimaryActive ? 'active-profile' : ''}`;
+  const initials = primaryName.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
   primaryPill.innerHTML = `
     <div style="display:flex; align-items:center; gap:12px;">
       <div style="width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg, var(--primary), #3b82f6); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:0.85rem; box-shadow:0 2px 6px rgba(0,0,0,0.3);">
-        AS
+        ${initials || 'ME'}
       </div>
       <div>
         <div style="display:flex; align-items:center; gap:8px;">
-          <strong style="color:#fff; font-size:0.95rem;">Aarav Sharma</strong>
+          <strong style="color:#fff; font-size:0.95rem;">${primaryName}</strong>
           <span class="badge badge-cyan" style="font-size:0.68rem;">Primary Account (Self)</span>
           ${isPrimaryActive ? '<span class="badge badge-success" style="font-size:0.68rem; display:inline-flex; align-items:center; gap:4px;"><i data-lucide="check-circle" style="width:11px;height:11px;"></i> Active Profile</span>' : ''}
         </div>
         <p style="font-size:0.75rem; color:var(--text-muted); margin:3px 0 0 0;">
-          ID: MV-DEMO-001 | Age: 68 | Blood: O +ve | Conditions: Hypertension, Type 2 Diabetes
+          ID: ${primaryId} | Age: ${state.profile?.age || '--'} | Blood: ${state.profile?.bloodGroup || '--'}
         </p>
       </div>
     </div>
@@ -4013,7 +4097,7 @@ function renderFamilyList() {
           <i data-lucide="check" style="width:12px;height:12px;"></i> Active
         </span>
       ` : `
-        <button class="btn-sm btn-primary" style="background:var(--primary); color:#000; font-weight:600; border:none; padding:5px 14px; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; font-size:0.8rem;" onclick="switchPatientProfile('MV-DEMO-001')">
+        <button class="btn-sm btn-primary" style="background:var(--primary); color:#000; font-weight:600; border:none; padding:5px 14px; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; font-size:0.8rem;" onclick="switchPatientProfile('${primaryId}')">
           <i data-lucide="repeat" style="width:12px;height:12px;"></i> Switch Profile
         </button>
       `}
@@ -4022,19 +4106,19 @@ function renderFamilyList() {
   container.appendChild(primaryPill);
 
   // 2. Family Members
-  if (Array.isArray(state.family)) {
+  if (Array.isArray(state.family) && state.family.length > 0) {
     state.family.forEach(member => {
-      const isMemberActive = activeId === member.patientId || activeId === member.id || (activeId && member.name && activeId.toLowerCase() === member.name.toLowerCase());
+      const targetId = member.patientId || member.id;
+      const isMemberActive = activeId === targetId || (activeId && member.name && activeId.toLowerCase() === member.name.toLowerCase());
       const pill = document.createElement('div');
       pill.className = `family-member-pill ${isMemberActive ? 'active-profile' : ''}`;
       
-      const initials = member.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
-      const targetId = member.patientId || member.id;
+      const famInitials = member.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
 
       pill.innerHTML = `
         <div style="display:flex; align-items:center; gap:12px;">
           <div style="width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:0.85rem;">
-            ${initials}
+            ${famInitials || 'FM'}
           </div>
           <div>
             <div style="display:flex; align-items:center; gap:8px;">
@@ -4043,7 +4127,7 @@ function renderFamilyList() {
               ${isMemberActive ? '<span class="badge badge-success" style="font-size:0.68rem; display:inline-flex; align-items:center; gap:4px;"><i data-lucide="check-circle" style="width:11px;height:11px;"></i> Active Profile</span>' : ''}
             </div>
             <p style="font-size:0.75rem; color:var(--text-muted); margin:3px 0 0 0;">
-              ID: ${member.patientId || member.id} | Age: ${member.age} | Blood: ${member.bloodGroup} | Conditions: ${member.conditions || member.chronicConditions || 'None'}
+              ID: ${targetId} | Age: ${member.age || '--'} | Blood: ${member.bloodGroup || '--'} | Conditions: ${member.conditions || member.chronicConditions || 'None'}
             </p>
           </div>
         </div>
@@ -4061,10 +4145,166 @@ function renderFamilyList() {
       `;
       container.appendChild(pill);
     });
+  } else {
+    const emptyRow = document.createElement('div');
+    emptyRow.style.padding = '14px';
+    emptyRow.style.textAlign = 'center';
+    emptyRow.style.color = 'var(--text-muted)';
+    emptyRow.style.fontSize = '0.82rem';
+    emptyRow.innerHTML = `No family members added yet. <a href="javascript:void(0)" onclick="openAddFamilyModal()" style="color:var(--primary); font-weight:600;">+ Add Family Member</a>`;
+    container.appendChild(emptyRow);
   }
 
-  // Also update top-right dropdown quick switcher
+  // Also update top-right dropdown quick switcher & full family screen
   renderProfileDropdownList();
+  renderFamilyScreen();
+
+  if (typeof lucide !== 'undefined' && lucide.createIcons) {
+    lucide.createIcons();
+  }
+}
+
+// Full Dedicated Family Screen Controller
+function renderFamilyScreen() {
+  const container = document.getElementById('dedicated-family-members-list');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const activeId = state.activePatientId || (state.currentUser ? (state.currentUser.patientId || state.currentUser.id) : 'MV-DEMO-001');
+  const primaryId = (state.currentUser && (state.currentUser.patientId || state.currentUser.id)) || (state.profile && state.profile.patientId) || 'MV-DEMO-001';
+  const primaryName = (state.currentUser && state.currentUser.name) || (state.profile && state.profile.name) || 'Primary Account';
+  const isPrimaryActive = !state.activePatientId || state.activePatientId === primaryId || state.activePatientId === (state.currentUser && state.currentUser.id);
+
+  // 1. Primary Account (Self) Card
+  const primaryCard = document.createElement('div');
+  primaryCard.className = `glass ${isPrimaryActive ? 'active-profile' : ''}`;
+  primaryCard.style.padding = '18px 20px';
+  primaryCard.style.borderRadius = '12px';
+  primaryCard.style.border = isPrimaryActive ? '1.5px solid var(--primary)' : '1px solid var(--border-glass)';
+  primaryCard.style.background = isPrimaryActive ? 'rgba(6,182,212,0.08)' : 'rgba(255,255,255,0.02)';
+  primaryCard.style.display = 'flex';
+  primaryCard.style.justifyContent = 'space-between';
+  primaryCard.style.alignItems = 'center';
+  primaryCard.style.flexWrap = 'wrap';
+  primaryCard.style.gap = '14px';
+
+  const initials = primaryName.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+
+  primaryCard.innerHTML = `
+    <div style="display:flex; align-items:center; gap:14px;">
+      <div style="width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg, var(--primary), #3b82f6); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:1rem; box-shadow:0 3px 10px rgba(0,0,0,0.3);">
+        ${initials || 'ME'}
+      </div>
+      <div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="color:#fff; font-size:1.05rem;">${primaryName}</strong>
+          <span class="badge badge-cyan" style="font-size:0.72rem;">Primary Account (Self)</span>
+          ${isPrimaryActive ? '<span class="badge badge-success" style="font-size:0.72rem; display:inline-flex; align-items:center; gap:4px;"><i data-lucide="check-circle" style="width:12px;height:12px;"></i> Active Patient Context</span>' : ''}
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin:4px 0 0 0;">
+          Patient ID: <span style="color:var(--primary); font-family:monospace;">${primaryId}</span> | 
+          Age: ${state.profile?.age || '--'} | 
+          Blood: ${state.profile?.bloodGroup || '--'} | 
+          Gender: ${state.profile?.gender || '--'} | 
+          Emergency Contact: ${state.profile?.emergencyContact?.phone || state.currentUser?.phone || '--'}
+        </p>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      ${isPrimaryActive ? `
+        <span class="badge" style="background:rgba(6,182,212,0.18); color:var(--primary); border:1px solid var(--primary); padding:6px 14px; border-radius:6px; font-weight:700; font-size:0.8rem; display:inline-flex; align-items:center; gap:6px;">
+          <i data-lucide="check" style="width:14px;height:14px;"></i> Active Context
+        </span>
+      ` : `
+        <button class="btn-sm btn-primary" onclick="switchPatientProfile('${primaryId}')" style="display:inline-flex; align-items:center; gap:6px;">
+          <i data-lucide="repeat" style="width:14px;height:14px;"></i> Switch to Self
+        </button>
+      `}
+      <button class="btn-sm btn-outline" onclick="openEditProfileModal()" title="Edit Demographics">
+        <i data-lucide="edit-3"></i> Edit
+      </button>
+    </div>
+  `;
+  container.appendChild(primaryCard);
+
+  // 2. Family Members
+  if (Array.isArray(state.family) && state.family.length > 0) {
+    state.family.forEach(member => {
+      const targetId = member.patientId || member.id;
+      const isMemberActive = activeId === targetId || (activeId && member.name && activeId.toLowerCase() === member.name.toLowerCase());
+      const card = document.createElement('div');
+      card.className = `glass ${isMemberActive ? 'active-profile' : ''}`;
+      card.style.padding = '18px 20px';
+      card.style.borderRadius = '12px';
+      card.style.border = isMemberActive ? '1.5px solid var(--primary)' : '1px solid var(--border-glass)';
+      card.style.background = isMemberActive ? 'rgba(6,182,212,0.08)' : 'rgba(255,255,255,0.02)';
+      card.style.display = 'flex';
+      card.style.justifyContent = 'space-between';
+      card.style.alignItems = 'center';
+      card.style.flexWrap = 'wrap';
+      card.style.gap = '14px';
+
+      const famInitials = member.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+      const safeName = member.name.replace(/'/g, "\\'");
+
+      card.innerHTML = `
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div style="width:46px; height:46px; border-radius:50%; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:1rem;">
+            ${famInitials || 'FM'}
+          </div>
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="color:#fff; font-size:1.05rem;">${member.name}</strong>
+              <span class="badge badge-outline" style="font-size:0.72rem; color:var(--text-muted);">${member.relation}</span>
+              ${isMemberActive ? '<span class="badge badge-success" style="font-size:0.72rem; display:inline-flex; align-items:center; gap:4px;"><i data-lucide="check-circle" style="width:12px;height:12px;"></i> Active Patient Context</span>' : ''}
+            </div>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin:4px 0 0 0;">
+              Patient ID: <span style="color:var(--primary); font-family:monospace;">${targetId}</span> | 
+              Age: ${member.age || '--'} | 
+              Gender: ${member.gender || '--'} | 
+              Blood: ${member.bloodGroup || '--'} | 
+              Emergency: ${member.phone || '--'} | 
+              Conditions: ${member.conditions || member.chronicConditions || 'None'}
+            </p>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          ${isMemberActive ? `
+            <span class="badge" style="background:rgba(6,182,212,0.18); color:var(--primary); border:1px solid var(--primary); padding:6px 14px; border-radius:6px; font-weight:700; font-size:0.8rem; display:inline-flex; align-items:center; gap:6px;">
+              <i data-lucide="check" style="width:14px;height:14px;"></i> Active
+            </span>
+          ` : `
+            <button class="btn-sm btn-primary" onclick="switchPatientProfile('${targetId}')" style="display:inline-flex; align-items:center; gap:6px;">
+              <i data-lucide="repeat" style="width:14px;height:14px;"></i> Switch Profile
+            </button>
+          `}
+          <button class="btn-sm btn-outline" onclick="openEditFamilyModal('${member.id}')" title="Edit Member">
+            <i data-lucide="edit"></i> Edit
+          </button>
+          <button class="btn-sm btn-danger" onclick="removeFamilyMember('${member.id}', '${safeName}')" style="background:rgba(239,68,68,0.15); color:#ef4444; border:1px solid rgba(239,68,68,0.4);" title="Remove Member">
+            <i data-lucide="trash-2"></i> Remove
+          </button>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  } else {
+    const emptyBox = document.createElement('div');
+    emptyBox.style.textAlign = 'center';
+    emptyBox.style.padding = '36px 20px';
+    emptyBox.style.color = 'var(--text-muted)';
+    emptyBox.innerHTML = `
+      <div style="width:50px; height:50px; border-radius:50%; background:rgba(255,255,255,0.05); display:flex; align-items:center; justify-content:center; margin:0 auto 12px auto; color:var(--primary);">
+        <i data-lucide="users" style="width:28px;height:28px;"></i>
+      </div>
+      <h4 style="color:#fff; font-size:1.1rem; margin-bottom:4px;">No family members added yet</h4>
+      <p style="font-size:0.85rem; max-width:440px; margin:0 auto 16px auto;">Register family members to book appointments, review laboratory results, and monitor vital signs under one secure account.</p>
+      <button class="btn-primary btn-sm" onclick="openAddFamilyModal()">
+        <i data-lucide="user-plus"></i> Add First Family Member
+      </button>
+    `;
+    container.appendChild(emptyBox);
+  }
 
   if (typeof lucide !== 'undefined' && lucide.createIcons) {
     lucide.createIcons();
@@ -4078,7 +4318,6 @@ function toggleProfileDropdown(event) {
   if (!panel) return;
   const isHidden = panel.classList.contains('hidden');
 
-  // Close notification panel if open
   const notifPanel = document.getElementById('header-notif-panel');
   if (notifPanel && !notifPanel.classList.contains('hidden')) {
     notifPanel.classList.add('hidden');
@@ -4109,30 +4348,33 @@ function renderProfileDropdownList() {
   if (!container) return;
   container.innerHTML = '';
 
-  const activeId = state.activePatientId || 'MV-DEMO-001';
-  const isPrimaryActive = activeId === 'MV-DEMO-001' || activeId === 'MV-99201' || activeId === 'usr_demo_pat_1';
+  const activeId = state.activePatientId || (state.currentUser ? (state.currentUser.patientId || state.currentUser.id) : 'MV-DEMO-001');
+  const primaryId = (state.currentUser && (state.currentUser.patientId || state.currentUser.id)) || (state.profile && state.profile.patientId) || 'MV-DEMO-001';
+  const primaryName = (state.currentUser && state.currentUser.name) || (state.profile && state.profile.name) || 'Primary Account';
+  const isPrimaryActive = !state.activePatientId || state.activePatientId === primaryId || state.activePatientId === (state.currentUser && state.currentUser.id);
 
-  // 1. Primary Profile (Aarav Sharma)
+  // 1. Primary Profile (Self)
   const primaryItem = document.createElement('button');
   primaryItem.type = 'button';
   primaryItem.className = `dropdown-family-item ${isPrimaryActive ? 'active-item' : ''}`;
   primaryItem.innerHTML = `
     <div style="display:flex; align-items:center; gap:8px;">
       <i data-lucide="user" style="width:14px;height:14px; color:${isPrimaryActive ? 'var(--primary)' : 'var(--text-muted)'};"></i>
-      <span>Aarav Sharma (Self)</span>
+      <span>${primaryName} (Self)</span>
     </div>
     ${isPrimaryActive ? '<span class="badge badge-success" style="font-size:0.6rem; padding:2px 6px;">Active</span>' : '<span style="font-size:0.7rem; color:var(--primary); font-weight:600;">Switch</span>'}
   `;
   primaryItem.onclick = () => {
     closeProfileDropdown();
-    if (!isPrimaryActive) switchPatientProfile('MV-DEMO-001');
+    if (!isPrimaryActive) switchPatientProfile(primaryId);
   };
   container.appendChild(primaryItem);
 
   // 2. Family Members
-  if (Array.isArray(state.family)) {
+  if (Array.isArray(state.family) && state.family.length > 0) {
     state.family.forEach(member => {
-      const isMemberActive = activeId === member.patientId || activeId === member.id || (activeId && member.name && activeId.toLowerCase() === member.name.toLowerCase());
+      const targetId = member.patientId || member.id;
+      const isMemberActive = activeId === targetId || (activeId && member.name && activeId.toLowerCase() === member.name.toLowerCase());
       const item = document.createElement('button');
       item.type = 'button';
       item.className = `dropdown-family-item ${isMemberActive ? 'active-item' : ''}`;
@@ -4145,10 +4387,31 @@ function renderProfileDropdownList() {
       `;
       item.onclick = () => {
         closeProfileDropdown();
-        if (!isMemberActive) switchPatientProfile(member.patientId || member.id);
+        if (!isMemberActive) switchPatientProfile(targetId);
       };
       container.appendChild(item);
     });
+  } else {
+    const emptyRow = document.createElement('div');
+    emptyRow.style.padding = '8px 12px';
+    emptyRow.style.fontSize = '0.75rem';
+    emptyRow.style.color = 'var(--text-muted)';
+    emptyRow.style.textAlign = 'center';
+    emptyRow.innerText = 'No family members added yet.';
+    container.appendChild(emptyRow);
+
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'btn-sm btn-outline';
+    addBtn.style.width = '100%';
+    addBtn.style.marginTop = '4px';
+    addBtn.style.fontSize = '0.75rem';
+    addBtn.innerHTML = '<i data-lucide="user-plus"></i> Add Family Member';
+    addBtn.onclick = () => {
+      closeProfileDropdown();
+      openAddFamilyModal();
+    };
+    container.appendChild(addBtn);
   }
 
   if (typeof lucide !== 'undefined' && lucide.createIcons) {
@@ -4156,52 +4419,576 @@ function renderProfileDropdownList() {
   }
 }
 
-// --- LOGOUT CONTROLLER ---
-async function logoutUser() {
-  showToast("Signing out of MediVerse AI...", "info");
-  if (window.MediVerseAuth && typeof window.MediVerseAuth.logoutFromFirebase === 'function') {
-    try {
-      await window.MediVerseAuth.logoutFromFirebase();
-    } catch (e) {
-      console.warn("Firebase signout error:", e);
+// --- EDIT PROFILE MODAL & SAVE CONTROLLER ---
+function openEditProfileModal() {
+  const p = state.profile || {};
+  const user = state.currentUser || {};
+
+  document.getElementById('edit-profile-name').value = p.name || user.name || '';
+  document.getElementById('edit-profile-phone').value = p.phone || user.phone || '';
+  document.getElementById('edit-profile-dob').value = p.dob || '';
+  document.getElementById('edit-profile-gender').value = p.gender || '';
+  document.getElementById('edit-profile-blood').value = p.bloodGroup || '';
+  document.getElementById('edit-profile-height').value = p.height || '';
+  document.getElementById('edit-profile-weight').value = p.weight || '';
+  document.getElementById('edit-profile-address').value = p.address || '';
+  document.getElementById('edit-profile-emg-name').value = p.emergencyContact?.name || '';
+  document.getElementById('edit-profile-emg-phone').value = p.emergencyContact?.phone || '';
+  document.getElementById('edit-profile-allergies').value = Array.isArray(p.allergies) ? p.allergies.join(', ') : (p.allergies || '');
+  document.getElementById('edit-profile-conditions').value = Array.isArray(p.chronicConditions) ? p.chronicConditions.join(', ') : (p.chronicConditions || p.conditions || '');
+  document.getElementById('edit-profile-medications').value = Array.isArray(p.medications) ? p.medications.join(', ') : (p.medications || '');
+  document.getElementById('edit-profile-notes').value = p.medicalHistoryNotes || p.notes || '';
+
+  calcProfileAgeFromDob();
+
+  const modal = document.getElementById('edit-profile-modal');
+  if (modal) modal.classList.remove('hidden');
+  if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+}
+
+function closeEditProfileModal() {
+  const modal = document.getElementById('edit-profile-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function calcProfileAgeFromDob() {
+  const dobInput = document.getElementById('edit-profile-dob');
+  const ageDisplay = document.getElementById('edit-profile-age-calc');
+  if (!dobInput || !ageDisplay) return;
+
+  const val = dobInput.value;
+  if (!val) {
+    ageDisplay.value = '';
+    return;
+  }
+
+  const dob = new Date(val);
+  if (isNaN(dob.getTime())) {
+    ageDisplay.value = '';
+    return;
+  }
+
+  const today = new Date();
+  let age = today.getFullYear() - dob.getFullYear();
+  const m = today.getMonth() - dob.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+    age--;
+  }
+  ageDisplay.value = age >= 0 ? `${age} Years` : '';
+}
+
+async function saveUserProfile() {
+  const name = (document.getElementById('edit-profile-name').value || '').trim();
+  const phone = (document.getElementById('edit-profile-phone').value || '').trim();
+  const dob = document.getElementById('edit-profile-dob').value;
+  const gender = document.getElementById('edit-profile-gender').value;
+  const bloodGroup = document.getElementById('edit-profile-blood').value;
+  const height = (document.getElementById('edit-profile-height').value || '').trim();
+  const weight = (document.getElementById('edit-profile-weight').value || '').trim();
+  const address = (document.getElementById('edit-profile-address').value || '').trim();
+  const emgName = (document.getElementById('edit-profile-emg-name').value || '').trim();
+  const emgPhone = (document.getElementById('edit-profile-emg-phone').value || '').trim();
+  const allergiesRaw = (document.getElementById('edit-profile-allergies').value || '').trim();
+  const conditionsRaw = (document.getElementById('edit-profile-conditions').value || '').trim();
+  const medsRaw = (document.getElementById('edit-profile-medications').value || '').trim();
+  const notes = (document.getElementById('edit-profile-notes').value || '').trim();
+
+  if (!name) {
+    showToast('Please enter your full legal name.', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('btn-save-user-profile');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i data-lucide="loader-2" class="spin"></i> Saving...';
+  }
+
+  try {
+    const payload = {
+      name,
+      phone,
+      dob,
+      gender,
+      bloodGroup,
+      height,
+      weight,
+      address,
+      emergencyContact: { name: emgName, phone: emgPhone },
+      allergies: allergiesRaw ? allergiesRaw.split(',').map(s => s.trim()).filter(Boolean) : [],
+      chronicConditions: conditionsRaw ? conditionsRaw.split(',').map(s => s.trim()).filter(Boolean) : [],
+      medications: medsRaw ? medsRaw.split(',').map(s => s.trim()).filter(Boolean) : [],
+      medicalHistoryNotes: notes
+    };
+
+    const res = await apiFetch('/api/profile', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res || !res.success) {
+      throw new Error(res?.error || 'Failed to update profile.');
     }
+
+    if (state.currentUser) {
+      state.currentUser.name = name;
+      if (phone) state.currentUser.phone = phone;
+    }
+    localStorage.setItem('mv_profile_name', name);
+
+    await fetchProfile();
+    closeEditProfileModal();
+    showToast('Health profile updated successfully.', 'success');
+  } catch (err) {
+    console.error('Error saving profile:', err);
+    showToast(`Failed to update profile: ${err.message}`, 'error');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="save"></i> Save Profile';
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+  }
+}
+
+// --- ADD FAMILY MEMBER CONTROLLER ---
+function openAddFamilyModal() {
+  document.getElementById('add-fam-name').value = '';
+  document.getElementById('add-fam-relation').value = '';
+  document.getElementById('add-fam-dob').value = '';
+  document.getElementById('add-fam-gender').value = 'Male';
+  document.getElementById('add-fam-blood').value = 'O +ve';
+  document.getElementById('add-fam-phone').value = '';
+  document.getElementById('add-fam-conditions').value = '';
+  const consentBox = document.getElementById('add-fam-guardian-consent');
+  if (consentBox) consentBox.checked = false;
+  const consentGroup = document.getElementById('add-fam-minor-consent-group');
+  if (consentGroup) consentGroup.style.display = 'none';
+
+  const modal = document.getElementById('add-family-modal');
+  if (modal) modal.classList.remove('hidden');
+  if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+}
+
+function closeAddFamilyModal() {
+  const modal = document.getElementById('add-family-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function checkFamMinorConsent() {
+  const dobVal = document.getElementById('add-fam-dob')?.value;
+  const consentGroup = document.getElementById('add-fam-minor-consent-group');
+  if (!consentGroup || !dobVal) return;
+
+  const dob = new Date(dobVal);
+  if (isNaN(dob.getTime())) return;
+
+  const today = new Date();
+  let age = today.getFullYear() - dob.getFullYear();
+  const m = today.getMonth() - dob.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+
+  if (age < 18) {
+    consentGroup.style.display = 'block';
   } else {
-    try {
-      await apiFetch('/api/auth/session/logout', { method: 'POST' });
-    } catch (err) {
-      try {
-        await apiFetch('/api/auth/logout', { method: 'POST' });
-      } catch (e) {
-        console.warn("Logout API fallback:", e);
+    consentGroup.style.display = 'none';
+  }
+}
+
+async function submitNewFamilyMember() {
+  const name = (document.getElementById('add-fam-name').value || '').trim();
+  const relation = document.getElementById('add-fam-relation').value;
+  const dob = document.getElementById('add-fam-dob').value;
+  const gender = document.getElementById('add-fam-gender').value;
+  const bloodGroup = document.getElementById('add-fam-blood').value;
+  const phone = (document.getElementById('add-fam-phone').value || '').trim();
+  const conditions = (document.getElementById('add-fam-conditions').value || '').trim();
+  const consentBox = document.getElementById('add-fam-guardian-consent');
+
+  if (!name || !relation) {
+    showToast('Please enter full name and select a relationship.', 'error');
+    return;
+  }
+
+  // If minor, require guardian consent
+  if (dob) {
+    const d = new Date(dob);
+    if (!isNaN(d.getTime())) {
+      const today = new Date();
+      let age = today.getFullYear() - d.getFullYear();
+      const m = today.getMonth() - d.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < d.getDate())) age--;
+      if (age < 18 && consentBox && !consentBox.checked) {
+        showToast('Guardian consent confirmation is required for minor dependents.', 'error');
+        return;
       }
     }
   }
 
-  // Clear client-side session identity and tokens
-  localStorage.removeItem('mv_logged_in');
-  localStorage.removeItem('mv_profile_name');
-  localStorage.removeItem('mv_active_patient_id');
-  state.activePatientId = 'MV-DEMO-001';
-  state.currentUser = null;
+  const btn = document.getElementById('btn-submit-add-family');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i data-lucide="loader-2" class="spin"></i> Registering...';
+  }
 
-  // Close profile dropdown
-  closeProfileDropdown();
+  try {
+    const payload = {
+      name,
+      relation,
+      dob,
+      gender,
+      bloodGroup,
+      phone,
+      conditions: conditions || 'None',
+      guardianConsent: consentBox ? consentBox.checked : false
+    };
 
-  // Reset and display login overlay
-  const overlay = document.getElementById('login-overlay');
-  if (overlay) overlay.classList.remove('hidden');
+    const res = await apiFetch('/api/family', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
 
-  showToast("You have been signed out successfully.", "success");
+    if (!res || !res.success) {
+      throw new Error(res?.error || 'Failed to register family member.');
+    }
+
+    closeAddFamilyModal();
+    showToast(`${name} registered in your family circle.`, 'success');
+    await fetchFamily();
+  } catch (err) {
+    console.error('Error adding family member:', err);
+    showToast(`Failed to add family member: ${err.message}`, 'error');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="check"></i> Register Member';
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+  }
+}
+
+// --- EDIT FAMILY MEMBER CONTROLLER ---
+function openEditFamilyModal(memberId) {
+  const member = (state.family || []).find(f => f.id === memberId || f.patientId === memberId);
+  if (!member) {
+    showToast('Family member record not found.', 'error');
+    return;
+  }
+
+  document.getElementById('edit-fam-id').value = member.id;
+  document.getElementById('edit-fam-name').value = member.name || '';
+  document.getElementById('edit-fam-relation').value = member.relation || 'Dependent';
+  document.getElementById('edit-fam-dob').value = member.dob || '';
+  document.getElementById('edit-fam-gender').value = member.gender || 'Male';
+  document.getElementById('edit-fam-blood').value = member.bloodGroup || 'O +ve';
+  document.getElementById('edit-fam-phone').value = member.phone || '';
+  document.getElementById('edit-fam-conditions').value = member.conditions || member.chronicConditions || '';
+
+  const modal = document.getElementById('edit-family-modal');
+  if (modal) modal.classList.remove('hidden');
+  if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+}
+
+function closeEditFamilyModal() {
+  const modal = document.getElementById('edit-family-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+async function submitEditFamilyMember() {
+  const id = document.getElementById('edit-fam-id').value;
+  const name = (document.getElementById('edit-fam-name').value || '').trim();
+  const relation = document.getElementById('edit-fam-relation').value;
+  const dob = document.getElementById('edit-fam-dob').value;
+  const gender = document.getElementById('edit-fam-gender').value;
+  const bloodGroup = document.getElementById('edit-fam-blood').value;
+  const phone = (document.getElementById('edit-fam-phone').value || '').trim();
+  const conditions = (document.getElementById('edit-fam-conditions').value || '').trim();
+
+  if (!id || !name) {
+    showToast('Full name is required.', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('btn-submit-edit-family');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i data-lucide="loader-2" class="spin"></i> Updating...';
+  }
+
+  try {
+    const payload = {
+      name,
+      relation,
+      dob,
+      gender,
+      bloodGroup,
+      phone,
+      conditions: conditions || 'None'
+    };
+
+    const res = await apiFetch(`/api/family/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res || !res.success) {
+      throw new Error(res?.error || 'Failed to update family member.');
+    }
+
+    closeEditFamilyModal();
+    showToast('Family member profile updated.', 'success');
+    await fetchFamily();
+  } catch (err) {
+    console.error('Error updating family member:', err);
+    showToast(`Failed to update member: ${err.message}`, 'error');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="save"></i> Update Member';
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+  }
+}
+
+// --- REMOVE FAMILY MEMBER CONTROLLER ---
+async function removeFamilyMember(id, name) {
+  if (!confirm(`Are you sure you want to remove ${name} from your family circle?\n\nTheir historical medical records will remain safely preserved in the database.`)) {
+    return;
+  }
+
+  try {
+    const res = await apiFetch(`/api/family/${encodeURIComponent(id)}`, {
+      method: 'DELETE'
+    });
+
+    if (!res || !res.success) {
+      throw new Error(res?.error || 'Failed to remove family member.');
+    }
+
+    showToast(`${name} removed from your family circle.`, 'info');
+
+    // If currently viewing this member, switch back to self
+    const currentMember = (state.family || []).find(f => f.id === id);
+    if (currentMember && state.activePatientId === (currentMember.patientId || currentMember.id)) {
+      switchToSelfProfile();
+    } else {
+      await fetchFamily();
+    }
+  } catch (err) {
+    console.error('Error removing family member:', err);
+    showToast(`Failed to remove family member: ${err.message}`, 'error');
+  }
+}
+
+// --- FAMILY HEALTH HISTORY CONTROLLER ---
+async function fetchFamilyHistory() {
+  try {
+    const res = await apiFetch('/api/family-history');
+    state.familyHistory = Array.isArray(res) ? res : [];
+  } catch (err) {
+    console.warn('Error fetching family history:', err);
+    state.familyHistory = [];
+  }
+  renderFamilyHistory();
+}
+
+function renderFamilyHistory() {
+  const container = document.getElementById('family-history-records-list');
+  if (!container) return;
+  container.innerHTML = '';
+
+  if (!Array.isArray(state.familyHistory) || state.familyHistory.length === 0) {
+    container.innerHTML = `
+      <div style="text-align:center; padding:30px 16px; color:var(--text-muted); background:rgba(255,255,255,0.01); border-radius:10px; border:1px dashed var(--border-glass);">
+        <i data-lucide="heart-pulse" style="width:28px;height:28px; margin-bottom:8px; opacity:0.5; color:#ef4444;"></i>
+        <p style="font-size:0.9rem; font-weight:600; color:#fff;">No family health conditions recorded yet</p>
+        <p style="font-size:0.78rem; margin:4px 0 14px 0;">Recording hereditary conditions (Diabetes, Hypertension, Heart disease) helps your doctors customize preventive care plans.</p>
+        <button class="btn-secondary btn-sm" onclick="openAddFamilyHistoryModal()">
+          <i data-lucide="plus-circle"></i> Record First Condition
+        </button>
+      </div>
+    `;
+    if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    return;
+  }
+
+  const table = document.createElement('div');
+  table.style.display = 'flex';
+  table.style.flexDirection = 'column';
+  table.style.gap = '10px';
+
+  state.familyHistory.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'glass';
+    row.style.padding = '14px 18px';
+    row.style.borderRadius = '10px';
+    row.style.border = '1px solid var(--border-glass)';
+    row.style.display = 'flex';
+    row.style.justifyContent = 'space-between';
+    row.style.alignItems = 'center';
+    row.style.flexWrap = 'wrap';
+    row.style.gap = '10px';
+
+    const statusBadge = item.status === 'Active' ? 'badge-error' : (item.status === 'Managed' ? 'badge-success' : 'badge-outline');
+
+    row.innerHTML = `
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="width:36px; height:36px; border-radius:8px; background:rgba(239,68,68,0.12); display:flex; align-items:center; justify-content:center; color:#ef4444;">
+          <i data-lucide="activity" style="width:18px;height:18px;"></i>
+        </div>
+        <div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <strong style="color:#fff; font-size:0.95rem;">${item.condition}</strong>
+            <span class="badge ${statusBadge}" style="font-size:0.68rem;">${item.status || 'Active'}</span>
+          </div>
+          <p style="font-size:0.75rem; color:var(--text-muted); margin:3px 0 0 0;">
+            Relative: <strong style="color:#fff;">${item.relative}</strong> | 
+            Age of Onset: ${item.ageOfOnset ? `${item.ageOfOnset} years` : 'Unknown'} 
+            ${item.notes ? `| Notes: ${item.notes}` : ''}
+          </p>
+        </div>
+      </div>
+      <div>
+        <button class="icon-btn" onclick="deleteFamilyHistory('${item.id}')" style="color:var(--text-muted); hover:color:#ef4444;" title="Delete condition">
+          <i data-lucide="trash-2" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+    `;
+    table.appendChild(row);
+  });
+
+  container.appendChild(table);
+  if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+}
+
+function openAddFamilyHistoryModal() {
+  document.getElementById('fam-history-condition').value = '';
+  document.getElementById('fam-history-relative').value = '';
+  document.getElementById('fam-history-age').value = '';
+  document.getElementById('fam-history-status').value = 'Active';
+  document.getElementById('fam-history-notes').value = '';
+
+  const modal = document.getElementById('add-family-history-modal');
+  if (modal) modal.classList.remove('hidden');
+  if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+}
+
+function closeAddFamilyHistoryModal() {
+  const modal = document.getElementById('add-family-history-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+async function submitFamilyHistory() {
+  const condition = (document.getElementById('fam-history-condition').value || '').trim();
+  const relative = (document.getElementById('fam-history-relative').value || '').trim();
+  const ageOfOnset = document.getElementById('fam-history-age').value;
+  const status = document.getElementById('fam-history-status').value;
+  const notes = (document.getElementById('fam-history-notes').value || '').trim();
+
+  if (!condition || !relative) {
+    showToast('Condition name and affected relative are required.', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('btn-submit-fam-history');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i data-lucide="loader-2" class="spin"></i> Saving...';
+  }
+
+  try {
+    const payload = {
+      condition,
+      relative,
+      ageOfOnset: ageOfOnset ? parseInt(ageOfOnset) : null,
+      status,
+      notes
+    };
+
+    const res = await apiFetch('/api/family-history', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res || !res.success) {
+      throw new Error(res?.error || 'Failed to record condition.');
+    }
+
+    closeAddFamilyHistoryModal();
+    showToast('Family health condition recorded.', 'success');
+    await fetchFamilyHistory();
+    await fetchFamilySummary();
+  } catch (err) {
+    console.error('Error recording family condition:', err);
+    showToast(`Failed to record condition: ${err.message}`, 'error');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="check"></i> Save Condition';
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+  }
+}
+
+async function deleteFamilyHistory(id) {
+  if (!confirm('Remove this family health history entry?')) return;
+
+  try {
+    const res = await apiFetch(`/api/family-history/${encodeURIComponent(id)}`, {
+      method: 'DELETE'
+    });
+    if (!res || !res.success) throw new Error(res?.error || 'Failed to delete record.');
+    showToast('Family condition removed.', 'info');
+    await fetchFamilyHistory();
+    await fetchFamilySummary();
+  } catch (err) {
+    console.error('Error deleting family history:', err);
+    showToast(`Failed to delete record: ${err.message}`, 'error');
+  }
+}
+
+// --- FAMILY HEALTH SUMMARY CONTROLLER ---
+async function fetchFamilySummary() {
+  try {
+    const summary = await apiFetch('/api/family-summary');
+    if (summary) {
+      const countEl = document.getElementById('family-summary-count');
+      if (countEl) countEl.innerText = summary.familyMembersCount ?? (state.family?.length || 0);
+
+      const condEl = document.getElementById('family-summary-conditions');
+      if (condEl) condEl.innerText = summary.reportedConditionsCount ?? (state.familyHistory?.length || 0);
+
+      const emgEl = document.getElementById('family-summary-emergency');
+      if (emgEl) emgEl.innerText = summary.emergencyContactsConfigured ?? 0;
+
+      const alertEl = document.getElementById('family-summary-alerts');
+      if (alertEl) alertEl.innerText = summary.missingProfileAlertsCount ?? 0;
+    }
+  } catch (err) {
+    console.warn('Error fetching family summary:', err);
+  }
+}
+
+// --- PROFILE SWITCHING CONTROLLER ---
+function switchToSelfProfile() {
+  const selfId = (state.currentUser && (state.currentUser.patientId || state.currentUser.id)) || 
+                 (state.profile && state.profile.patientId) || 
+                 'MV-DEMO-001';
+  switchPatientProfile(selfId);
 }
 
 async function switchPatientProfile(targetId) {
   if (!targetId) return;
 
   const targetPatientId = targetId;
-  const isTargetPrimary = targetPatientId === 'MV-DEMO-001' || targetPatientId === 'MV-99201' || targetPatientId === 'usr_demo_pat_1';
+  const primaryId = (state.currentUser && (state.currentUser.patientId || state.currentUser.id)) || (state.profile && state.profile.patientId) || 'MV-DEMO-001';
+  const isTargetPrimary = targetPatientId === primaryId || targetPatientId === (state.currentUser && state.currentUser.id);
 
-  // Find member info for toast
-  let targetName = 'Aarav Sharma';
+  let targetName = (state.currentUser && state.currentUser.name) || (state.profile && state.profile.name) || 'Primary Account';
   if (!isTargetPrimary && Array.isArray(state.family)) {
     const mem = state.family.find(f => f.patientId === targetPatientId || f.id === targetPatientId || (f.name && f.name.toLowerCase() === targetPatientId.toLowerCase()));
     if (mem) targetName = mem.name;
@@ -4274,7 +5061,12 @@ async function switchPatientProfile(targetId) {
     // 7. Update Family Members List UI (indicators and buttons)
     renderFamilyList();
 
-    // 8. Update Patient Identity Banner (ABDM Permanent ID and Hospital MRNs)
+    // 8. Update Patient Identity Banner
+    const patIdName = document.getElementById('patient-identity-name');
+    if (patIdName) patIdName.innerText = newProfile.name;
+    const patIdVal = document.getElementById('patient-identity-id');
+    if (patIdVal) patIdVal.innerText = newProfile.patientId;
+
     if (typeof loadPatientIdentity === 'function') {
       await loadPatientIdentity(newProfile.patientId);
     }
@@ -4308,24 +5100,65 @@ function switchProfileTo(nameOrId) {
   return switchPatientProfile(nameOrId);
 }
 
+// Backward-compatible trigger to open modal
 function addNewFamilyMember() {
-  const name = prompt("Enter family member's name:");
-  const rel = prompt("Relationship (e.g. Spouse, Grandson):");
-  const age = prompt("Age:");
-  const blood = prompt("Blood Group:");
+  openAddFamilyModal();
+}
 
-  if (name && rel) {
-    apiFetch('/api/family', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, relation: rel, age: parseInt(age)||30, bloodGroup: blood, conditions: "None" })
-    }).then(async (data) => {
-      if (data.success) {
-        showToast('Family profile registered.', 'success');
-        await fetchFamily();
+// --- LOGOUT CONTROLLER ---
+async function logoutUser() {
+  showToast("Signing out of MediVerse AI...", "info");
+  if (window.MediVerseAuth && typeof window.MediVerseAuth.logoutFromFirebase === 'function') {
+    try {
+      await window.MediVerseAuth.logoutFromFirebase();
+    } catch (e) {
+      console.warn("Firebase signout error:", e);
+    }
+  } else {
+    try {
+      await apiFetch('/api/auth/session/logout', { method: 'POST' });
+    } catch (err) {
+      try {
+        await apiFetch('/api/auth/logout', { method: 'POST' });
+      } catch (e) {
+        console.warn("Logout API fallback:", e);
       }
-    });
+    }
   }
+
+  // Clear client-side session identity and cached state
+  localStorage.removeItem('mv_logged_in');
+  localStorage.removeItem('mv_profile_name');
+  localStorage.removeItem('mv_active_patient_id');
+  localStorage.removeItem('mv_profile');
+  localStorage.removeItem('mv_family');
+
+  state.activePatientId = null;
+  state.currentUser = null;
+  state.profile = null;
+  state.family = [];
+  state.familyHistory = [];
+
+  // Reset displayed names
+  const un = document.getElementById('user-name');
+  if (un) un.innerText = 'Patient Account';
+  const hid = document.getElementById('header-user-id');
+  if (hid) hid.innerText = 'ID: --';
+  const dun = document.getElementById('dropdown-user-name');
+  if (dun) dun.innerText = 'Patient Account';
+  const did = document.getElementById('dropdown-user-id');
+  if (did) did.innerText = 'ID: --';
+  const dwt = document.getElementById('dash-welcome-text');
+  if (dwt) dwt.innerText = 'Welcome to MediVerse AI';
+
+  // Close profile dropdown
+  closeProfileDropdown();
+
+  // Reset and display login overlay
+  const overlay = document.getElementById('login-overlay');
+  if (overlay) overlay.classList.remove('hidden');
+
+  showToast("You have been signed out successfully.", "success");
 }
 
 // --- EMERGENCY SOS CONTROLLER ---

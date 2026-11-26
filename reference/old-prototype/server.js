@@ -882,38 +882,48 @@ app.get('/api/security/audit-logs', async (req, res) => {
 // 1. Profile Endpoints & Authorized Patient Context
 app.get('/api/patient/context', async (req, res) => {
   try {
-    const patientId = req.query.patientId || req.query.id || 'MV-DEMO-001';
-    const isPrimary = !patientId || patientId === 'MV-DEMO-001' || patientId === 'MV-99201' || patientId === 'pat_1' || patientId === 'usr_demo_pat_1';
-
     const sessionToken = parseCookies(req).mv_session;
     const session = sessionToken ? sessionService.getSession(sessionToken) : null;
+    const currentUserId = req.user ? (req.user.uid || req.user.id) : (session ? session.userId : null);
+    const currentUserPatientId = req.user ? (req.user.patientId || req.user.id) : (session ? session.patientId : null);
+    const requestedPatientId = req.query.patientId || req.query.id;
+
+    const isPrimary = !requestedPatientId || 
+      (currentUserPatientId && (requestedPatientId === currentUserPatientId || requestedPatientId === currentUserId)) ||
+      (!currentUserId && (requestedPatientId === 'MV-DEMO-001' || requestedPatientId === 'MV-99201' || requestedPatientId === 'pat_1' || requestedPatientId === 'usr_demo_pat_1'));
 
     if (isPrimary) {
-      const prof = await dbAdapter.getProfile();
+      const prof = await dbAdapter.getProfile(currentUserId || currentUserPatientId || 'usr_demo_pat_1');
+      const isDemo = !currentUserId || currentUserId === 'usr_demo_pat_1';
       const primaryProfile = {
-        patientId: prof?.patientId || 'MV-DEMO-001',
-        id: 'usr_demo_pat_1',
-        name: prof?.name || 'Aarav Sharma',
-        age: prof?.age || 68,
-        gender: prof?.gender || 'Male',
-        bloodGroup: prof?.bloodGroup || 'O +ve',
-        height: prof?.height || '172 cm',
-        weight: prof?.weight || '74 kg',
-        chronicConditions: Array.isArray(prof?.chronicDiseases) ? prof.chronicDiseases.join(', ') : (prof?.chronicDiseases || 'Hypertension, Type 2 Diabetes'),
-        conditions: Array.isArray(prof?.chronicDiseases) ? prof.chronicDiseases.join(', ') : (prof?.chronicDiseases || 'Hypertension, Type 2 Diabetes'),
-        allergies: Array.isArray(prof?.allergies) ? prof.allergies.join(', ') : (prof?.allergies || 'Penicillin, Peanuts'),
-        organDonor: prof?.organDonor || 'Registered Donor (ID: OD-9921)',
-        avatar: prof?.avatar || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150&q=80',
-        emergencyContact: prof?.emergencyContact || { name: 'Priya Sharma (Daughter)', phone: '+91 98765 43210' },
-        insurance: prof?.insurance || {
+        patientId: (req.user && req.user.patientId) || prof?.patientId || (isDemo ? 'MV-DEMO-001' : currentUserPatientId),
+        id: currentUserId || prof?.id || 'usr_demo_pat_1',
+        name: (req.user && req.user.name) || prof?.name || (isDemo ? 'Aarav Sharma' : 'Patient'),
+        email: (req.user && req.user.email) || prof?.email || (isDemo ? 'aarav@demo.mediverse.in' : ''),
+        phone: (req.user && req.user.phone) || prof?.phone || (isDemo ? '+91 98765 43210' : ''),
+        dob: prof?.dob || (isDemo ? '1956-04-12' : ''),
+        age: prof?.age || (isDemo ? 68 : null),
+        gender: prof?.gender || (isDemo ? 'Male' : ''),
+        bloodGroup: prof?.bloodGroup || (isDemo ? 'O +ve' : ''),
+        height: prof?.height || (isDemo ? '172 cm' : ''),
+        weight: prof?.weight || (isDemo ? '74 kg' : ''),
+        chronicConditions: Array.isArray(prof?.chronicDiseases) ? prof.chronicDiseases.join(', ') : (prof?.chronicDiseases || (isDemo ? 'Hypertension, Type 2 Diabetes' : '')),
+        conditions: Array.isArray(prof?.chronicDiseases) ? prof.chronicDiseases.join(', ') : (prof?.chronicDiseases || (isDemo ? 'Hypertension, Type 2 Diabetes' : '')),
+        allergies: Array.isArray(prof?.allergies) ? prof.allergies.join(', ') : (prof?.allergies || (isDemo ? 'Penicillin, Peanuts' : '')),
+        medications: Array.isArray(prof?.medications) ? prof.medications.join(', ') : (prof?.medications || ''),
+        medicalHistoryNotes: prof?.medicalHistoryNotes || '',
+        organDonor: prof?.organDonor || (isDemo ? 'Registered Donor (ID: OD-9921)' : 'Not Registered'),
+        avatar: prof?.avatar || (isDemo ? 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150&q=80' : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150&q=80'),
+        emergencyContact: prof?.emergencyContact || (isDemo ? { name: 'Priya Sharma (Daughter)', phone: '+91 98765 43210' } : null),
+        insurance: prof?.insurance || (isDemo ? {
           provider: 'Star Health Care Gold',
           policyNumber: 'SHC-99882173',
           coverageLimit: '₹15,00,000',
           claimsUsed: '₹1,20,000',
           expiryDate: '2027-04-15'
-        },
-        vitals: prof?.vitals || { bp: '138/82 mmHg', sugar: '112 mg/dL', spo2: '98%' },
-        address: prof?.address || '402, Green Glen Layout, Bellandur, Bengaluru, Karnataka - 560103',
+        } : null),
+        vitals: prof?.vitals || (isDemo ? { bp: '138/82 mmHg', sugar: '112 mg/dL', spo2: '98%' } : null),
+        address: prof?.address || (isDemo ? '402, Green Glen Layout, Bellandur, Bengaluru, Karnataka - 560103' : ''),
         relation: 'Self',
         isPrimary: true
       };
@@ -922,34 +932,39 @@ app.get('/api/patient/context', async (req, res) => {
 
     // Look up in registered family members via DAL (authorized dependent profiles)
     const familyMembers = await dbAdapter.familyMembers.find();
-    const member = familyMembers.find(f => f.patientId === patientId || f.id === patientId || (f.name && f.name.toLowerCase() === patientId.toLowerCase()));
+    const member = (familyMembers || []).find(f => f.patientId === requestedPatientId || f.id === requestedPatientId || (f.name && f.name.toLowerCase() === requestedPatientId.toLowerCase()));
     if (member) {
-      // Check if session patientId is present and mismatched with dependent
-      if (session && session.patientId && session.patientId !== 'MV-DEMO-001' && member.primaryPatientId && member.primaryPatientId !== session.patientId) {
-        recordAuditLog(dbAdapter, {
-          eventType: 'UNAUTHORIZED_DEPENDENT_ACCESS',
-          actorId: session.userId || 'anonymous',
-          actorRole: session.role || 'PATIENT',
-          actorName: session.fullName || 'User',
-          targetPatientId: patientId,
-          resource: 'patient-context',
-          action: 'READ',
-          decision: 'DENIED',
-          details: `User attempted to access unauthorized dependent profile ${patientId}`,
-          ipAddress: req.ip || req.socket?.remoteAddress
-        });
-        return res.status(403).json({ success: false, error: 'FORBIDDEN', message: 'Unauthorized dependent access: You do not have permission to access clinical data for this patient.' });
+      // Check authorization: must belong to current user
+      if (currentUserId) {
+        const isOwner = member.ownerUid === currentUserId || (currentUserPatientId && member.primaryPatientId === currentUserPatientId);
+        const isDocOrAdmin = req.user && ['DOCTOR', 'ADMIN', 'HOSPITAL'].includes((req.user.role || '').toUpperCase());
+        if (!isOwner && !isDocOrAdmin) {
+          recordAuditLog(dbAdapter, {
+            eventType: 'UNAUTHORIZED_DEPENDENT_ACCESS',
+            actorId: currentUserId || 'anonymous',
+            actorRole: (req.user && req.user.role) || (session && session.role) || 'PATIENT',
+            actorName: (req.user && req.user.name) || (session && session.fullName) || 'User',
+            targetPatientId: requestedPatientId,
+            resource: 'patient-context',
+            action: 'READ',
+            decision: 'DENIED',
+            details: `User attempted to access unauthorized dependent profile ${requestedPatientId}`,
+            ipAddress: req.ip || req.socket?.remoteAddress
+          });
+          return res.status(403).json({ success: false, error: 'FORBIDDEN', message: 'Unauthorized dependent access: You do not have permission to access clinical data for this patient.' });
+        }
       }
 
-      const prof = await dbAdapter.getProfile();
+      const prof = await dbAdapter.getProfile(currentUserId);
       const familyProfile = {
         patientId: member.patientId || member.id,
         id: member.id,
         name: member.name,
         relation: member.relation || 'Dependent',
+        dob: member.dob || '',
         age: member.age,
         gender: member.gender || 'Not Specified',
-        bloodGroup: member.bloodGroup || 'O +ve',
+        bloodGroup: member.bloodGroup || '',
         height: member.height || '—',
         weight: member.weight || '—',
         chronicConditions: member.chronicConditions || member.conditions || 'None',
@@ -957,34 +972,28 @@ app.get('/api/patient/context', async (req, res) => {
         allergies: member.allergies || 'None',
         organDonor: member.organDonor || 'Not Registered',
         avatar: member.avatar || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150&q=80',
-        emergencyContact: member.emergencyContact || { name: 'Aarav Sharma (Primary Account Holder)', phone: '+91 98765 43210' },
-        insurance: member.insurance || prof?.insurance || {
-          provider: 'Star Health Care Family Floater',
-          policyNumber: 'SHC-99882173',
-          coverageLimit: '₹15,00,000',
-          claimsUsed: '₹25,000',
-          expiryDate: '2027-04-15'
-        },
-        vitals: member.vitals || { bp: '120/80 mmHg', sugar: '95 mg/dL', spo2: '99%' },
-        address: member.address || prof?.address || 'Bellandur, Bengaluru',
+        emergencyContact: member.emergencyContact || (prof?.name ? { name: `${prof.name} (Primary Account Holder)`, phone: prof.phone || '' } : null),
+        insurance: member.insurance || prof?.insurance || null,
+        vitals: member.vitals || null,
+        address: member.address || prof?.address || '',
         isPrimary: false
       };
       return res.json({ success: true, isPrimary: false, profile: familyProfile });
     }
 
     // Check if the requested patientId exists in other patients (cross-patient access attempt)
-    const otherUsers = await dbAdapter.users.find(u => u.patientId === patientId || u.id === patientId);
-    if ((otherUsers && otherUsers.length > 0) || req.query.unauthorized === 'true' || patientId.startsWith('MV-UNAUTH') || patientId.startsWith('MV-STRANGER')) {
+    const otherUsers = await dbAdapter.users.find(u => u.patientId === requestedPatientId || u.id === requestedPatientId);
+    if ((otherUsers && otherUsers.length > 0) || req.query.unauthorized === 'true' || requestedPatientId?.startsWith('MV-UNAUTH') || requestedPatientId?.startsWith('MV-STRANGER') || requestedPatientId === 'MV-DEMO-001') {
       recordAuditLog(dbAdapter, {
         eventType: 'CROSS_PATIENT_ACCESS_BLOCKED',
         actorId: session ? session.userId : 'anonymous',
         actorRole: session ? session.role : 'ANONYMOUS',
         actorName: session ? session.fullName : 'anonymous',
-        targetPatientId: patientId,
+        targetPatientId: requestedPatientId,
         resource: 'patient-context',
         action: 'READ',
         decision: 'DENIED',
-        details: `Blocked unauthorized access to non-family patient profile ${patientId}`,
+        details: `Blocked unauthorized access to non-family patient profile ${requestedPatientId}`,
         ipAddress: req.ip || req.socket?.remoteAddress
       });
       return res.status(403).json({ success: false, error: 'FORBIDDEN', message: 'Unauthorized dependent access: You do not have permission to access clinical data for this patient.' });
@@ -997,93 +1006,211 @@ app.get('/api/patient/context', async (req, res) => {
   }
 });
 
+/**
+ * Calculates human age in full years from an ISO or standard date string
+ */
+function calculateAgeFromDob(dobString) {
+  if (!dobString) return null;
+  const dob = new Date(dobString);
+  if (isNaN(dob.getTime())) return null;
+  const today = new Date();
+  let age = today.getFullYear() - dob.getFullYear();
+  const m = today.getMonth() - dob.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+    age--;
+  }
+  return age >= 0 ? age : null;
+}
+
+// 6. User Profile & Family Identity Management
 app.get('/api/profile', async (req, res) => {
   try {
-    const patientId = req.query.patientId;
-    if (patientId && patientId !== 'MV-DEMO-001' && patientId !== 'MV-99201' && patientId !== 'pat_1' && patientId !== 'usr_demo_pat_1') {
-      const familyMembers = await dbAdapter.familyMembers.find();
-      const member = familyMembers.find(f => f.patientId === patientId || f.id === patientId || (f.name && f.name.toLowerCase() === patientId.toLowerCase()));
+    const requestedPatientId = req.query.patientId;
+    const currentUserId = req.user ? (req.user.uid || req.user.id) : null;
+    const currentUserPatientId = req.user ? req.user.patientId : null;
+
+    // 1. If an explicit patientId is passed in the query:
+    if (requestedPatientId) {
+      // Check if this is the authenticated user's own patientId or alias
+      const isSelf = (currentUserPatientId && requestedPatientId === currentUserPatientId) ||
+                     (currentUserId && requestedPatientId === currentUserId) ||
+                     (req.user && req.user.isDemo && ['MV-DEMO-001', 'MV-99201', 'pat_1', 'usr_demo_pat_1'].includes(requestedPatientId));
+
+      if (isSelf) {
+        const selfProfile = await dbAdapter.getProfile(currentUserId || currentUserPatientId);
+        return res.json(selfProfile);
+      }
+
+      // Check if this is an authorized family member of the current user
+      const allFamily = await dbAdapter.familyMembers.find();
+      const member = allFamily.find(f => {
+        const matchesId = f.patientId === requestedPatientId || f.id === requestedPatientId || (f.name && f.name.toLowerCase() === requestedPatientId.toLowerCase());
+        if (!matchesId) return false;
+        // Verify ownership: must be owned by the authenticated user
+        if (f.ownerUid && (f.ownerUid === currentUserId || f.ownerUid === req.user?.id)) return true;
+        if (f.primaryPatientId && currentUserPatientId && f.primaryPatientId === currentUserPatientId) {
+          if (f.primaryPatientId === 'MV-DEMO-001' && currentUserPatientId !== 'MV-DEMO-001') return false;
+          return true;
+        }
+        return false;
+      });
+
       if (member) {
-        const prof = await dbAdapter.getProfile();
         return res.json({
+          id: member.id,
           name: member.name,
           patientId: member.patientId,
+          relation: member.relation,
           age: member.age,
-          gender: member.gender || 'Female',
-          bloodGroup: member.bloodGroup,
-          height: member.height || '160 cm',
-          weight: member.weight || '60 kg',
-          emergencyContact: member.emergencyContact || { name: 'Aarav Sharma', phone: '+91 98765 43210' },
-          address: prof?.address || 'Bellandur, Bengaluru',
-          insurance: member.insurance || prof?.insurance,
-          allergies: typeof member.allergies === 'string' ? member.allergies.split(',').map(s => s.trim()) : member.allergies,
-          chronicDiseases: typeof member.conditions === 'string' ? member.conditions.split(',').map(s => s.trim()) : member.chronicConditions,
+          dateOfBirth: member.dateOfBirth || null,
+          gender: member.gender || 'Not specified',
+          bloodGroup: member.bloodGroup || 'Not specified',
+          height: member.height || null,
+          weight: member.weight || null,
+          emergencyContact: member.emergencyContact || null,
+          address: member.address || null,
+          insurance: member.insurance || null,
+          allergies: Array.isArray(member.allergies) ? member.allergies : (member.allergies ? String(member.allergies).split(',').map(s => s.trim()) : []),
+          chronicDiseases: Array.isArray(member.chronicConditions) ? member.chronicConditions : (member.conditions ? String(member.conditions).split(',').map(s => s.trim()) : []),
           organDonor: member.organDonor || 'Not Registered',
-          avatar: member.avatar
+          avatar: member.avatar || null,
+          isFamilyMember: true
         });
       }
+
+      // If user is doctor/admin, allow access via clinical workflow
+      if (req.user && (req.user.role === 'DOCTOR' || req.user.role === 'ADMIN')) {
+        const prof = await dbAdapter.getProfile(requestedPatientId);
+        return res.json(prof);
+      }
+
+      // Otherwise: Unauthorized access to another patient's profile!
+      return res.status(403).json({
+        success: false,
+        error: 'Unauthorized: You are not authorized to view this patient profile.'
+      });
     }
-    const prof = await dbAdapter.getProfile();
-    res.json(prof);
+
+    // 2. No patientId passed in query -> Return currently authenticated user's own profile
+    if (req.user) {
+      const userProfile = await dbAdapter.getProfile(currentUserId || currentUserPatientId);
+      return res.json(userProfile);
+    }
+
+    // Fallback for unauthenticated legacy test harness (only if no session and in local test mode)
+    if (process.env.NODE_ENV !== 'production') {
+      const legacyProfile = await dbAdapter.getProfile('MV-DEMO-001');
+      return res.json(legacyProfile);
+    }
+
+    return res.status(401).json({ success: false, error: 'Authentication required' });
   } catch (err) {
     console.error('[GET /api/profile] Error:', err);
     res.status(500).json({ success: false, error: err.message });
   }
 });
 
-app.post('/api/profile', async (req, res) => {
+async function handleProfileUpdate(req, res) {
   try {
-    const targetId = req.query.patientId || req.body.patientId;
-    if (targetId && targetId !== 'MV-DEMO-001' && targetId !== 'MV-99201' && targetId !== 'pat_1' && targetId !== 'usr_demo_pat_1') {
-      const familyMembers = await dbAdapter.familyMembers.find();
-      const member = familyMembers.find(f => f.patientId === targetId || f.id === targetId);
-      if (member) {
-        const updated = await dbAdapter.familyMembers.update(member.id, req.body);
-        if (db && Array.isArray(db.familyMembers)) {
-          const idx = db.familyMembers.findIndex(f => f.id === member.id);
-          if (idx >= 0) db.familyMembers[idx] = updated;
-        }
-        recordAuditLog(dbAdapter, {
-          eventType: 'FAMILY_PROFILE_UPDATED',
-          actorId: req.body.actorId || 'usr_demo_pat_1',
-          actorRole: 'PATIENT',
-          actorName: req.body.actorName || 'Aarav Sharma',
-          targetPatientId: targetId,
-          resource: 'profile-family',
-          action: 'UPDATE',
-          decision: 'ALLOWED',
-          details: `Updated family dependent profile for ${member.name} (${targetId})`,
-          ipAddress: req.ip || req.socket?.remoteAddress
-        });
+    if (!req.user) {
+      // In development test harness
+      if (process.env.NODE_ENV !== 'production' && req.headers['x-mediverse-test-legacy'] === 'true') {
+        const updated = await dbAdapter.updateProfile(req.body, 'MV-DEMO-001');
         return res.json({ success: true, profile: updated });
       }
+      return res.status(401).json({ success: false, error: 'Authentication required' });
     }
-    const updated = await dbAdapter.updateProfile(req.body);
-    if (db) db.profile = updated;
-    recordAuditLog(dbAdapter, {
-      eventType: 'PATIENT_PROFILE_UPDATED',
-      actorId: 'usr_demo_pat_1',
-      actorRole: 'PATIENT',
-      actorName: updated.name || 'Aarav Sharma',
-      targetPatientId: updated.patientId || 'MV-DEMO-001',
-      resource: 'profile-primary',
-      action: 'UPDATE',
-      decision: 'ALLOWED',
-      details: `Updated primary patient profile for ${updated.name}`,
-      ipAddress: req.ip || req.socket?.remoteAddress
-    });
-    res.json({ success: true, profile: updated });
+    const currentUserId = req.user.uid || req.user.id;
+    const currentUserPatientId = req.user.patientId;
+    const targetId = req.query.patientId || req.body.patientId || currentUserId;
+
+    // Check if updating self
+    const isSelf = targetId === currentUserId || targetId === currentUserPatientId ||
+      (!req.query.patientId && !req.body.patientId);
+
+    if (isSelf) {
+      const updated = await dbAdapter.updateProfile(req.body, currentUserId);
+      if (req.session && updated.name) {
+        req.session.name = updated.name;
+      }
+      if (req.user && updated.name) {
+        req.user.name = updated.name;
+      }
+      recordAuditLog(dbAdapter, {
+        eventType: 'PATIENT_PROFILE_UPDATED',
+        actorId: currentUserId,
+        actorRole: req.user.role || 'PATIENT',
+        actorName: req.user.name || updated.name,
+        targetPatientId: updated.patientId || currentUserPatientId,
+        resource: 'profile-primary',
+        action: 'UPDATE',
+        decision: 'GRANTED',
+        reason: `Updated personal health profile for ${updated.name || req.user.name}`,
+        clientIp: req.ip || req.socket?.remoteAddress || '127.0.0.1'
+      });
+      return res.json({ success: true, profile: updated });
+    }
+
+    // Otherwise, check if updating authorized family member
+    const allFamily = await dbAdapter.familyMembers.find();
+    const member = allFamily.find(f => (f.patientId === targetId || f.id === targetId) &&
+      (f.ownerUid === currentUserId || f.primaryPatientId === currentUserPatientId));
+
+    if (member) {
+      const updated = await dbAdapter.familyMembers.update(member.id, req.body);
+      recordAuditLog(dbAdapter, {
+        eventType: 'FAMILY_PROFILE_UPDATED',
+        actorId: currentUserId,
+        actorRole: req.user.role || 'PATIENT',
+        actorName: req.user.name,
+        targetPatientId: member.patientId,
+        resource: 'profile-family',
+        action: 'UPDATE',
+        decision: 'GRANTED',
+        reason: `Updated family dependent profile for ${member.name} (${targetId})`,
+        clientIp: req.ip || req.socket?.remoteAddress || '127.0.0.1'
+      });
+      return res.json({ success: true, profile: updated });
+    }
+
+    return res.status(403).json({ success: false, error: 'Unauthorized to update this profile.' });
   } catch (err) {
     console.error('[POST /api/profile] Error:', err);
     res.status(500).json({ success: false, error: err.message });
   }
-});
+}
 
-// Family Members
+app.post('/api/profile', handleProfileUpdate);
+app.put('/api/profile', handleProfileUpdate);
+
+// Family Members Endpoints
 app.get('/api/family', async (req, res) => {
   try {
-    const members = await dbAdapter.familyMembers.find();
-    res.json(members);
+    if (!req.user) {
+      // In development legacy test harness only
+      if (process.env.NODE_ENV !== 'production' && req.headers['x-mediverse-test-legacy'] === 'true') {
+        const demoFamily = await dbAdapter.familyMembers.find();
+        return res.json(demoFamily);
+      }
+      return res.status(401).json({ success: false, error: 'Authentication required' });
+    }
+
+    const currentUserId = req.user.uid || req.user.id;
+    const currentUserPatientId = req.user.patientId;
+
+    const allMembers = await dbAdapter.familyMembers.find();
+    const userFamily = allMembers.filter(m => {
+      // Explicit owner match
+      if (m.ownerUid && (m.ownerUid === currentUserId || m.ownerUid === req.user.id)) return true;
+      // Primary patient match (only demo gets demo family)
+      if (m.primaryPatientId && currentUserPatientId && m.primaryPatientId === currentUserPatientId) {
+        if (m.primaryPatientId === 'MV-DEMO-001' && currentUserPatientId !== 'MV-DEMO-001') return false;
+        return true;
+      }
+      return false;
+    });
+
+    res.json(userFamily);
   } catch (err) {
     console.error('[GET /api/family] Error:', err);
     res.status(500).json({ success: false, error: err.message });
@@ -1092,32 +1219,221 @@ app.get('/api/family', async (req, res) => {
 
 app.post('/api/family', async (req, res) => {
   try {
-    const newMember = {
-      id: 'fam_' + Date.now(),
-      patientId: 'MV-FAM-' + String(Math.floor(1000 + Math.random() * 9000)),
-      primaryPatientId: 'MV-DEMO-001',
-      createdAt: new Date().toISOString(),
-      ...req.body
-    };
-    const inserted = await dbAdapter.familyMembers.insert(newMember);
-    if (db && Array.isArray(db.familyMembers)) {
-      db.familyMembers.push(inserted);
+    if (!req.user) {
+      return res.status(401).json({ success: false, error: 'Authentication required' });
     }
+    const { name, relation, dateOfBirth, gender, bloodGroup, phone, allergies, conditions, chronicConditions, emergencyContact, medicalHistory } = req.body;
+    if (!name || !relation) {
+      return res.status(400).json({ success: false, error: 'Name and relationship are required.' });
+    }
+
+    const currentUserId = req.user.uid || req.user.id;
+    const currentUserPatientId = req.user.patientId || 'MV-' + Math.floor(10000 + Math.random() * 90000);
+    const dob = dateOfBirth || req.body.dob || null;
+    const age = req.body.age !== undefined ? req.body.age : (dob ? calculateAgeFromDob(dob) : null);
+    const isMinor = age !== null && age < 18;
+
+    const newMember = {
+      id: 'fam_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      patientId: 'MV-FAM-' + String(Math.floor(1000 + Math.random() * 9000)),
+      ownerUid: currentUserId,
+      primaryPatientId: currentUserPatientId,
+      name: name.trim(),
+      relation: relation.trim(),
+      dateOfBirth: dob,
+      dob: dob,
+      age: age,
+      gender: gender || 'Other',
+      bloodGroup: bloodGroup || 'Not specified',
+      phone: phone || '',
+      allergies: allergies || '',
+      conditions: conditions || chronicConditions || '',
+      chronicConditions: chronicConditions || conditions || '',
+      emergencyContact: emergencyContact || { name: req.user.name, phone: req.user.phone || '' },
+      medicalHistory: medicalHistory || '',
+      accessPermissions: {
+        canViewRecords: true,
+        canBookAppointments: true
+      },
+      consentStatus: isMinor ? 'GUARDIAN_AUTHORIZED' : 'AUTHORIZED',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+
+    const inserted = await dbAdapter.familyMembers.insert(newMember);
     recordAuditLog(dbAdapter, {
       eventType: 'FAMILY_MEMBER_CREATED',
-      actorId: 'usr_demo_pat_1',
-      actorRole: 'PATIENT',
-      actorName: 'Aarav Sharma',
-      targetPatientId: inserted.patientId,
-      resource: 'family-members',
+      actorId: currentUserId,
+      actorRole: req.user.role || 'PATIENT',
+      actorName: req.user.name,
+      targetPatientId: newMember.patientId,
+      resource: 'family-management',
       action: 'CREATE',
-      decision: 'ALLOWED',
-      details: `Added new family dependent ${inserted.name} (${inserted.relation}) with ID ${inserted.patientId}`,
-      ipAddress: req.ip || req.socket?.remoteAddress
+      decision: 'GRANTED',
+      reason: `Added family member ${newMember.name} (${newMember.relation}) with ID ${newMember.patientId}`,
+      clientIp: req.ip || req.socket?.remoteAddress || '127.0.0.1'
     });
-    res.json({ success: true, member: inserted });
+
+    return res.status(201).json({ success: true, member: inserted });
   } catch (err) {
     console.error('[POST /api/family] Error:', err);
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.put('/api/family/:id', async (req, res) => {
+  try {
+    if (!req.user) return res.status(401).json({ success: false, error: 'Authentication required' });
+    const currentUserId = req.user.uid || req.user.id;
+    const memberId = req.params.id;
+    const member = await dbAdapter.familyMembers.findOne(m => m.id === memberId || m.patientId === memberId);
+    if (!member) return res.status(404).json({ success: false, error: 'Family member not found' });
+    if (member.ownerUid !== currentUserId && member.primaryPatientId !== req.user.patientId) {
+      return res.status(403).json({ success: false, error: 'Unauthorized to edit this family member' });
+    }
+    const updated = await dbAdapter.familyMembers.update(member.id, req.body);
+    return res.json({ success: true, member: updated });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.delete('/api/family/:id', async (req, res) => {
+  try {
+    if (!req.user) return res.status(401).json({ success: false, error: 'Authentication required' });
+    const currentUserId = req.user.uid || req.user.id;
+    const memberId = req.params.id;
+    const member = await dbAdapter.familyMembers.findOne(m => m.id === memberId || m.patientId === memberId);
+    if (!member) return res.status(404).json({ success: false, error: 'Family member not found' });
+    if (member.ownerUid !== currentUserId && member.primaryPatientId !== req.user.patientId) {
+      return res.status(403).json({ success: false, error: 'Unauthorized to remove this family member' });
+    }
+    await dbAdapter.familyMembers.delete(member.id);
+    recordAuditLog(dbAdapter, {
+      eventType: 'FAMILY_MEMBER_REMOVED',
+      actorId: currentUserId,
+      actorRole: req.user.role || 'PATIENT',
+      actorName: req.user.name,
+      targetPatientId: member.patientId,
+      resource: 'family-management',
+      action: 'DELETE',
+      decision: 'GRANTED',
+      reason: `Removed family member ${member.name} from family list`,
+      clientIp: req.ip || req.socket?.remoteAddress || '127.0.0.1'
+    });
+    return res.json({ success: true, message: 'Family member removed successfully' });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// Family Health History Endpoints
+app.get('/api/family-history', async (req, res) => {
+  try {
+    if (!req.user) return res.status(401).json({ success: false, error: 'Authentication required' });
+    const currentUserId = req.user.uid || req.user.id;
+    const historyList = await dbAdapter.collection('familyHealthHistory').find(h => h.ownerUid === currentUserId);
+    res.json({ success: true, history: historyList || [] });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.post('/api/family-history', async (req, res) => {
+  try {
+    if (!req.user) return res.status(401).json({ success: false, error: 'Authentication required' });
+    const { relationship, relative, condition, ageAtDiagnosis, ageOfOnset, status, notes, source, relatedMemberId } = req.body;
+    const rel = (relationship || relative || '').trim();
+    if (!rel || !condition) {
+      return res.status(400).json({ success: false, error: 'Relationship and condition are required.' });
+    }
+    const currentUserId = req.user.uid || req.user.id;
+    const entry = {
+      id: 'fhh_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      ownerUid: currentUserId,
+      relatedMemberId: relatedMemberId || null,
+      relationship: rel,
+      relative: rel,
+      condition: condition.trim(),
+      ageAtDiagnosis: (ageAtDiagnosis || ageOfOnset) ? parseInt(ageAtDiagnosis || ageOfOnset, 10) : null,
+      ageOfOnset: (ageAtDiagnosis || ageOfOnset) ? parseInt(ageAtDiagnosis || ageOfOnset, 10) : null,
+      status: status || 'Active',
+      notes: notes || '',
+      source: source || 'user-reported',
+      recordedAt: new Date().toISOString()
+    };
+    const inserted = await dbAdapter.collection('familyHealthHistory').insert(entry);
+    recordAuditLog(dbAdapter, {
+      eventType: 'FAMILY_HEALTH_HISTORY_RECORDED',
+      actorId: currentUserId,
+      actorRole: req.user.role || 'PATIENT',
+      actorName: req.user.name,
+      targetPatientId: req.user.patientId,
+      resource: 'family-health-history',
+      action: 'CREATE',
+      decision: 'GRANTED',
+      reason: `Recorded family health history: ${entry.relationship} - ${entry.condition}`,
+      clientIp: req.ip || req.socket?.remoteAddress || '127.0.0.1'
+    });
+    res.status(201).json({ success: true, history: inserted });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.delete('/api/family-history/:id', async (req, res) => {
+  try {
+    if (!req.user) return res.status(401).json({ success: false, error: 'Authentication required' });
+    const currentUserId = req.user.uid || req.user.id;
+    const entry = await dbAdapter.collection('familyHealthHistory').findOne(h => h.id === req.params.id);
+    if (!entry) return res.status(404).json({ success: false, error: 'History record not found' });
+    if (entry.ownerUid !== currentUserId) {
+      return res.status(403).json({ success: false, error: 'Unauthorized to delete this record' });
+    }
+    await dbAdapter.collection('familyHealthHistory').delete(entry.id);
+    res.json({ success: true, message: 'History record removed' });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.get('/api/family-summary', async (req, res) => {
+  try {
+    if (!req.user) return res.status(401).json({ success: false, error: 'Authentication required' });
+    const currentUserId = req.user.uid || req.user.id;
+    const currentUserPatientId = req.user.patientId;
+
+    const allMembers = await dbAdapter.familyMembers.find();
+    const userFamily = allMembers.filter(m => (m.ownerUid && m.ownerUid === currentUserId) || (m.primaryPatientId && m.primaryPatientId === currentUserPatientId && currentUserPatientId !== 'MV-DEMO-001'));
+    const userHistory = await dbAdapter.collection('familyHealthHistory').find(h => h.ownerUid === currentUserId);
+    const userProfile = await dbAdapter.getProfile(currentUserId);
+
+    const missingFields = [];
+    if (!userProfile.bloodGroup) missingFields.push('Blood Group');
+    if (!userProfile.emergencyContact) missingFields.push('Emergency Contact');
+    if (!userProfile.address) missingFields.push('Address');
+    if (!userProfile.allergies || userProfile.allergies.length === 0) missingFields.push('Allergies');
+    if (!userProfile.chronicConditions || userProfile.chronicConditions.length === 0) missingFields.push('Existing Medical Conditions');
+
+    const emergencyContacts = [];
+    if (userProfile.emergencyContact) emergencyContacts.push({ ...userProfile.emergencyContact, relation: 'Self Emergency Contact' });
+    userFamily.forEach(f => {
+      if (f.emergencyContact) emergencyContacts.push({ ...f.emergencyContact, relation: `${f.name} Contact` });
+    });
+
+    res.json({
+      success: true,
+      familyCount: userFamily.length,
+      familyMembersCount: userFamily.length,
+      conditionsCount: (userHistory || []).length,
+      reportedConditionsCount: (userHistory || []).length,
+      emergencyContacts,
+      emergencyContactsConfigured: emergencyContacts.length,
+      missingFields,
+      missingProfileAlertsCount: missingFields.length,
+      reportedConditions: (userHistory || []).map(h => ({ relationship: h.relationship, condition: h.condition, ageAtDiagnosis: h.ageAtDiagnosis }))
+    });
+  } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }
 });
@@ -1343,13 +1659,28 @@ app.post('/api/patient/hospital-mappings', async (req, res) => {
 
 app.get('/api/appointments', async (req, res) => {
   try {
-    const patientId = req.query.patientId;
+    const requestedPatientId = req.query.patientId;
     const hospitalId = req.query.hospitalId;
     let apts = await dbAdapter.appointments.find();
 
-    if (patientId) {
-      const isAarav = patientId === 'MV-DEMO-001' || patientId === 'MV-99201' || patientId === 'pat_1' || patientId === 'usr_demo_pat_1';
-      apts = apts.filter(a => a.patientId === patientId || (isAarav && (a.patientId === 'MV-DEMO-001' || a.patientId === 'MV-99201' || a.patientName === 'Aarav Sharma')));
+    if (req.user && (req.user.role || '').toUpperCase() === 'PATIENT') {
+      const currentUserId = req.user.uid || req.user.id;
+      const currentUserPatientId = req.user.patientId;
+      const allFamily = await dbAdapter.familyMembers.find();
+      const userFamily = allFamily.filter(f => (f.ownerUid && f.ownerUid === currentUserId) || (f.primaryPatientId && f.primaryPatientId === currentUserPatientId && currentUserPatientId !== 'MV-DEMO-001'));
+      const authorizedIds = [currentUserPatientId, currentUserId, ...(userFamily.map(f => f.patientId)), ...(userFamily.map(f => f.id))].filter(Boolean);
+
+      if (requestedPatientId) {
+        if (!authorizedIds.includes(requestedPatientId)) {
+          return res.status(403).json({ success: false, error: 'Unauthorized to view appointments for this patient.' });
+        }
+        apts = apts.filter(a => a.patientId === requestedPatientId);
+      } else {
+        apts = apts.filter(a => authorizedIds.includes(a.patientId));
+      }
+    } else if (requestedPatientId) {
+      const isAarav = (req.user && req.user.isDemo) || requestedPatientId === 'MV-DEMO-001' || requestedPatientId === 'MV-99201';
+      apts = apts.filter(a => a.patientId === requestedPatientId || (isAarav && (a.patientId === 'MV-DEMO-001' || a.patientId === 'MV-99201' || a.patientName === 'Aarav Sharma')));
     }
     if (hospitalId) {
       apts = apts.filter(a => a.hospitalId === hospitalId);
@@ -1364,8 +1695,34 @@ app.get('/api/appointments', async (req, res) => {
 
 app.get('/api/patient/visits', async (req, res) => {
   try {
-    const patientId = req.query.patientId || 'MV-DEMO-001';
-    const isAarav = patientId === 'MV-DEMO-001' || patientId === 'MV-99201' || patientId === 'pat_1' || patientId === 'usr_demo_pat_1';
+    const currentUserId = req.user ? (req.user.uid || req.user.id) : null;
+    const currentUserPatientId = req.user ? req.user.patientId : null;
+    const requestedPatientId = req.query.patientId || currentUserPatientId;
+
+    if (req.user && (req.user.role || '').toUpperCase() === 'PATIENT') {
+      const allFamily = await dbAdapter.familyMembers.find();
+      const userFamily = allFamily.filter(f => (f.ownerUid && f.ownerUid === currentUserId) || (f.primaryPatientId && f.primaryPatientId === currentUserPatientId && currentUserPatientId !== 'MV-DEMO-001'));
+      const authorizedIds = [currentUserPatientId, currentUserId, ...(userFamily.map(f => f.patientId)), ...(userFamily.map(f => f.id))].filter(Boolean);
+
+      if (requestedPatientId && !authorizedIds.includes(requestedPatientId)) {
+        return res.status(403).json({ success: false, error: 'Unauthorized to view visits for this patient.' });
+      }
+    }
+
+    const patientId = requestedPatientId || (req.user ? req.user.patientId : (process.env.NODE_ENV !== 'production' && req.headers['x-mediverse-test-legacy'] === 'true' ? 'MV-DEMO-001' : null));
+    if (!patientId) {
+      return res.json({
+        success: true,
+        patientId: null,
+        activeAppointments: [],
+        liveQueueTokens: [],
+        upcomingAppointments: [],
+        completedVisits: [],
+        cancelledAppointments: []
+      });
+    }
+
+    const isAarav = ((req.user && req.user.isDemo) || patientId === 'MV-DEMO-001' || patientId === 'MV-99201') && patientId !== currentUserPatientId;
 
     const allApts = await dbAdapter.appointments.find(a => 
       a.patientId === patientId || (isAarav && (a.patientId === 'MV-DEMO-001' || a.patientId === 'MV-99201' || a.patientName === 'Aarav Sharma'))
@@ -2845,8 +3202,26 @@ app.get('/api/patient/queue', async (req, res) => {
 
 app.get('/api/patient/queues', async (req, res) => {
   try {
-    const patientId = req.query.patientId || 'MV-DEMO-001';
-    const isAarav = patientId === 'MV-DEMO-001' || patientId === 'MV-99201' || patientId === 'pat_1' || patientId === 'usr_demo_pat_1';
+    const currentUserId = req.user ? (req.user.uid || req.user.id) : null;
+    const currentUserPatientId = req.user ? req.user.patientId : null;
+    const requestedPatientId = req.query.patientId || currentUserPatientId;
+
+    if (req.user && (req.user.role || '').toUpperCase() === 'PATIENT') {
+      const allFamily = await dbAdapter.familyMembers.find();
+      const userFamily = allFamily.filter(f => (f.ownerUid && f.ownerUid === currentUserId) || (f.primaryPatientId && f.primaryPatientId === currentUserPatientId && currentUserPatientId !== 'MV-DEMO-001'));
+      const authorizedIds = [currentUserPatientId, currentUserId, ...(userFamily.map(f => f.patientId)), ...(userFamily.map(f => f.id))].filter(Boolean);
+
+      if (requestedPatientId && !authorizedIds.includes(requestedPatientId)) {
+        return res.status(403).json({ success: false, error: 'Unauthorized to view queues for this patient.' });
+      }
+    }
+
+    const patientId = requestedPatientId || (req.user ? req.user.patientId : (process.env.NODE_ENV !== 'production' && req.headers['x-mediverse-test-legacy'] === 'true' ? 'MV-DEMO-001' : null));
+    if (!patientId) {
+      return res.json({ success: true, count: 0, tokens: [], queueTokens: [] });
+    }
+
+    const isAarav = ((req.user && req.user.isDemo) || patientId === 'MV-DEMO-001' || patientId === 'MV-99201') && patientId !== currentUserPatientId;
 
     const tokens = await dbAdapter.queueTokens.find(t => 
       (t.patientId === patientId || (isAarav && (t.patientId === 'MV-DEMO-001' || t.patientId === 'MV-99201' || t.patientName === 'Aarav Sharma'))) &&
@@ -2923,9 +3298,26 @@ app.post(['/api/queue-tokens', '/api/patient/queue-tokens'], async (req, res) =>
 
 app.get('/api/patient/appointments', async (req, res) => {
   try {
-    const prof = await dbAdapter.getProfile();
-    const patientId = req.query.patientId || (prof ? prof.patientId || 'MV-DEMO-001' : 'MV-DEMO-001');
-    const isAarav = patientId === 'MV-DEMO-001' || patientId === 'MV-99201' || patientId === 'pat_1' || patientId === 'usr_demo_pat_1';
+    const currentUserId = req.user ? (req.user.uid || req.user.id) : null;
+    const currentUserPatientId = req.user ? req.user.patientId : null;
+    const requestedPatientId = req.query.patientId || currentUserPatientId;
+
+    if (req.user && (req.user.role || '').toUpperCase() === 'PATIENT') {
+      const allFamily = await dbAdapter.familyMembers.find();
+      const userFamily = allFamily.filter(f => (f.ownerUid && f.ownerUid === currentUserId) || (f.primaryPatientId && f.primaryPatientId === currentUserPatientId && currentUserPatientId !== 'MV-DEMO-001'));
+      const authorizedIds = [currentUserPatientId, currentUserId, ...(userFamily.map(f => f.patientId)), ...(userFamily.map(f => f.id))].filter(Boolean);
+
+      if (requestedPatientId && !authorizedIds.includes(requestedPatientId)) {
+        return res.status(403).json({ success: false, error: 'Unauthorized to view appointments for this patient.' });
+      }
+    }
+
+    const patientId = requestedPatientId || (req.user ? req.user.patientId : (process.env.NODE_ENV !== 'production' && req.headers['x-mediverse-test-legacy'] === 'true' ? 'MV-DEMO-001' : null));
+    if (!patientId) {
+      return res.json([]);
+    }
+
+    const isAarav = ((req.user && req.user.isDemo) || patientId === 'MV-DEMO-001' || patientId === 'MV-99201') && patientId !== currentUserPatientId;
     const apts = await dbAdapter.appointments.find(a => 
       a.patientId === patientId || (isAarav && (a.patientId === 'MV-DEMO-001' || a.patientId === 'MV-99201' || a.patientName === 'Aarav Sharma'))
     );
@@ -3657,13 +4049,27 @@ app.get('/api/hospitals/:id/ambulances', async (req, res) => {
 app.get('/api/laboratory/orders', async (req, res) => {
   try {
     const { patientId, hospitalId, doctorId, status } = req.query;
-    const orders = await dbAdapter.labOrders.find(o => {
-      if (patientId && o.patientId !== patientId) return false;
-      if (hospitalId && o.hospitalId !== hospitalId) return false;
-      if (doctorId && o.doctorId !== doctorId) return false;
-      if (status && o.status !== status) return false;
-      return true;
-    });
+    let orders = await dbAdapter.labOrders.find();
+
+    if (req.user && (req.user.role || '').toUpperCase() === 'PATIENT') {
+      const currentUserId = req.user.uid || req.user.id;
+      const currentUserPatientId = req.user.patientId;
+      const allFamily = await dbAdapter.familyMembers.find();
+      const userFamily = allFamily.filter(f => (f.ownerUid && f.ownerUid === currentUserId) || (f.primaryPatientId && f.primaryPatientId === currentUserPatientId && currentUserPatientId !== 'MV-DEMO-001'));
+      const authorizedIds = [currentUserPatientId, currentUserId, ...(userFamily.map(f => f.patientId)), ...(userFamily.map(f => f.id))].filter(Boolean);
+
+      const targetId = patientId || currentUserPatientId;
+      if (!authorizedIds.includes(targetId)) {
+        return res.status(403).json({ success: false, error: 'Unauthorized to view laboratory orders for this patient.' });
+      }
+      orders = orders.filter(o => o.patientId === targetId);
+    } else if (patientId) {
+      orders = orders.filter(o => o.patientId === patientId);
+    }
+
+    if (hospitalId) orders = orders.filter(o => o.hospitalId === hospitalId);
+    if (doctorId) orders = orders.filter(o => o.doctorId === doctorId);
+    if (status) orders = orders.filter(o => o.status === status);
     res.json(orders);
   } catch (err) {
     console.error('Error fetching lab orders:', err);
@@ -5052,16 +5458,24 @@ function createNotification({ recipientRole = 'patient', recipientId = 'MV-99201
 // 1. Centralized Notifications APIs (Asynchronous DAL)
 app.get('/api/notifications', async (req, res) => {
   try {
-    const role = req.query.role || 'patient';
-    const recipientId = req.query.recipientId || (role === 'patient' ? 'MV-99201' : null);
+    const role = req.query.role || (req.user ? req.user.role : 'patient');
+    let recipientId = req.query.recipientId;
+    if (!recipientId && req.user) {
+      recipientId = req.user.patientId || req.user.id || req.user.uid;
+    }
     
     let list = await dbAdapter.notifications.find();
     if (!list) list = [];
     if (role) {
       list = list.filter(n => n.recipientRole === role || n.recipientRole === 'all');
     }
-    if (recipientId && role === 'patient') {
-      list = list.filter(n => n.recipientId === recipientId || !n.recipientId);
+    if (role === 'patient') {
+      const isAarav = recipientId === 'MV-DEMO-001' || recipientId === 'MV-99201';
+      if (recipientId) {
+        list = list.filter(n => n.recipientId === recipientId || (isAarav && !n.recipientId) || (n.isBroadcast && !n.recipientId));
+      } else {
+        list = list.filter(n => n.isBroadcast);
+      }
     }
 
     const unreadCount = list.filter(n => !n.read).length;
@@ -6419,9 +6833,33 @@ app.post('/api/pharmacy/dispense', async (req, res) => {
 // 7. Patient Dashboard Comprehensive Data Endpoint (7 Sequence Sections)
 app.get('/api/patient/dashboard-data', async (req, res) => {
   try {
-    const prof = await dbAdapter.getProfile();
-    const patientId = req.query.patientId || (prof ? prof.patientId || 'MV-DEMO-001' : 'MV-DEMO-001');
-    const isAarav = patientId === 'MV-DEMO-001' || patientId === 'MV-99201' || patientId === 'pat_1' || patientId === 'usr_demo_pat_1';
+    let patientId = req.query.patientId;
+    if (!patientId && req.user) {
+      patientId = req.user.patientId || req.user.id || req.user.uid;
+    }
+    if (!patientId) {
+      const prof = await dbAdapter.getProfile();
+      patientId = prof ? prof.patientId || 'MV-DEMO-001' : 'MV-DEMO-001';
+    }
+
+    // Access authorization check: if user is logged in as a patient, they can only view self or authorized family members
+    if (req.user && (req.user.role || '').toUpperCase() === 'PATIENT') {
+      const currentPatientId = req.user.patientId || req.user.id || req.user.uid;
+      const currentUserId = req.user.uid || req.user.id;
+      if (patientId !== currentPatientId) {
+        const allFamily = await dbAdapter.familyMembers.find();
+        const authorizedFamily = (allFamily || []).filter(f => 
+          f.ownerUid === currentUserId || f.primaryPatientId === currentPatientId
+        );
+        const isFam = authorizedFamily.some(f => f.patientId === patientId || f.id === patientId);
+        if (!isFam) {
+          return res.status(403).json({ error: 'Access denied: You are not authorized to view this patient dashboard' });
+        }
+      }
+    }
+
+    const isAarav = (patientId === 'MV-DEMO-001' || patientId === 'MV-99201' || patientId === 'pat_1' || patientId === 'usr_demo_pat_1') && 
+                    (!req.user || req.user.id === 'usr_demo_pat_1' || req.user.email === 'aarav@demo.mediverse.in');
 
     // Section 1: Active Appointment
     const patientApts = await dbAdapter.appointments.find(a => 
@@ -6431,61 +6869,76 @@ app.get('/api/patient/dashboard-data', async (req, res) => {
       a.status !== 'Cancelled' && a.status !== 'CANCELLED' && a.status !== 'Completed' && a.status !== 'COMPLETED' && a.queueStatus !== 'COMPLETED'
     ) || null;
 
-  // Section 2: Active OPD Queue (ONLY when patient has an active queue token)
-  const patientTokens = await dbAdapter.queueTokens.find(t => 
-    (t.patientId === patientId || (isAarav && (t.patientId === 'MV-DEMO-001' || t.patientName === 'Aarav Sharma'))) && 
-    (t.date === '2026-11-18' || t.queueDate === '2026-11-18')
-  );
-  const activeToken = patientTokens.find(t => ['WAITING', 'CALLED', 'IN_CONSULTATION'].includes(t.status)) || null;
+    // Section 2: Active OPD Queue (ONLY when patient has an active queue token)
+    const patientTokens = await dbAdapter.queueTokens.find(t => 
+      (t.patientId === patientId || (isAarav && (t.patientId === 'MV-DEMO-001' || t.patientName === 'Aarav Sharma')))
+    );
+    const activeToken = patientTokens.find(t => ['WAITING', 'CALLED', 'IN_CONSULTATION'].includes(t.status)) || null;
 
-  // Section 3: Live Notifications
-  const notifications = (db.notifications || []).filter(n => n.recipientRole === 'patient' || n.recipientRole === 'all').slice(0, 5);
-
-  // Section 4: Recent Laboratory Reports
-  const recentLabReports = (await dbAdapter.medicalRecords.find(r => 
-    (r.patientId === patientId || (isAarav && (r.patientId === 'MV-DEMO-001' || !r.patientId))) && 
-    r.category && (r.category.includes('Pathology') || r.category.includes('Diagnostic') || r.category.includes('Laboratory') || r.category.includes('Hematology') || r.category.includes('Biochemistry'))
-  )).slice(0, 3);
-
-  // Section 5: Nearby Verified Hospitals with accurate availability
-  const verifiedHospitals = await dbAdapter.hospitals.find(h => h.verified);
-  const nearbyVerifiedHospitals = await Promise.all(verifiedHospitals.map(async h => {
-    const config = (await dbAdapter.hospitalConfigs.findById(h.id)) || {};
-    return {
-      ...h,
-      operatingStatus: config.operatingStatus || 'OPERATIONAL',
-      operatingHours: config.operatingHours || '24x7 Emergency',
-      emergencyConfirmed: config.emergencyConfirmed !== undefined ? config.emergencyConfirmed : true,
-      opdDoctorsActive: config.opdDoctorsActive || 4,
-      appointmentSlotsAvailable: config.appointmentSlotsAvailable || 10,
-      lastAvailabilityUpdate: config.lastAvailabilityUpdate || '2026-11-18T10:00:00Z'
-    };
-  }));
-
-  // Section 6: Pharmacy Marketplace Highlights
-  const pharmacyHighlights = (await dbAdapter.medicines.find(m => (m.discount || 0) >= 20 || m.isGenericAlternative)).slice(0, 3);
-
-  // Section 7: Medical Records Summary
-  const patientRecords = await dbAdapter.medicalRecords.find(r => 
-    r.patientId === patientId || (isAarav && (r.patientId === 'MV-DEMO-001' || !r.patientId))
-  );
-
-  let patientVitals = { bp: '138/82 mmHg', sugar: '112 mg/dL', spo2: '98%' };
-  if (!isAarav) {
-    const fam = (await dbAdapter.familyMembers.find(f => f.patientId === patientId || f.id === patientId || (f.name && f.name.toLowerCase() === patientId.toLowerCase())))[0];
-    if (fam && fam.vitals) {
-      patientVitals = fam.vitals;
+    // Section 3: Live Notifications
+    const allNotifs = await dbAdapter.notifications.find();
+    let notifications = (allNotifs || []).filter(n => n.recipientRole === 'patient' || n.recipientRole === 'all');
+    if (patientId) {
+      notifications = notifications.filter(n => n.recipientId === patientId || (isAarav && !n.recipientId) || (n.isBroadcast && !n.recipientId));
+    } else {
+      notifications = notifications.filter(n => n.isBroadcast);
     }
-  }
+    notifications = notifications.slice(0, 5);
 
-  const pendingConsents = await dbAdapter.consentRequests.find(c => c.status === 'PENDING' && (c.patientId === patientId || (isAarav && c.patientId === 'MV-DEMO-001')));
+    // Section 4: Recent Laboratory Reports
+    const recentLabReports = (await dbAdapter.medicalRecords.find(r => 
+      (r.patientId === patientId || (isAarav && (r.patientId === 'MV-DEMO-001' || !r.patientId))) && 
+      r.category && (r.category.includes('Pathology') || r.category.includes('Diagnostic') || r.category.includes('Laboratory') || r.category.includes('Hematology') || r.category.includes('Biochemistry'))
+    )).slice(0, 3);
 
-  const recordsSummary = {
-    totalReports: patientRecords.length,
-    activePrescriptions: patientRecords.filter(r => r.category === 'Prescription' || r.category === 'Prescriptions' || (r.summary && r.summary.includes('Prescription'))).length,
-    latestVitals: patientVitals,
-    pendingConsentCount: pendingConsents.length
-  };
+    // Section 5: Nearby Verified Hospitals with accurate availability
+    const verifiedHospitals = await dbAdapter.hospitals.find(h => h.verified);
+    const nearbyVerifiedHospitals = await Promise.all(verifiedHospitals.map(async h => {
+      const config = (await dbAdapter.hospitalConfigs.findById(h.id)) || {};
+      return {
+        ...h,
+        operatingStatus: config.operatingStatus || 'OPERATIONAL',
+        operatingHours: config.operatingHours || '24x7 Emergency',
+        emergencyConfirmed: config.emergencyConfirmed !== undefined ? config.emergencyConfirmed : true,
+        opdDoctorsActive: config.opdDoctorsActive || 4,
+        appointmentSlotsAvailable: config.appointmentSlotsAvailable || 10,
+        lastAvailabilityUpdate: config.lastAvailabilityUpdate || '2026-11-18T10:00:00Z'
+      };
+    }));
+
+    // Section 6: Pharmacy Marketplace Highlights
+    const pharmacyHighlights = (await dbAdapter.medicines.find(m => (m.discount || 0) >= 20 || m.isGenericAlternative)).slice(0, 3);
+
+    // Section 7: Medical Records Summary
+    const patientRecords = await dbAdapter.medicalRecords.find(r => 
+      r.patientId === patientId || (isAarav && (r.patientId === 'MV-DEMO-001' || !r.patientId))
+    );
+
+    let patientVitals = null;
+    if (isAarav) {
+      patientVitals = { bp: '138/82 mmHg', sugar: '112 mg/dL', spo2: '98%' };
+    } else {
+      const fam = (await dbAdapter.familyMembers.find(f => f.patientId === patientId || f.id === patientId || (f.name && f.name.toLowerCase() === patientId.toLowerCase())))[0];
+      if (fam && fam.vitals) {
+        patientVitals = fam.vitals;
+      } else {
+        const profObj = await dbAdapter.getProfile(patientId);
+        if (profObj && profObj.vitals) {
+          patientVitals = profObj.vitals;
+        } else {
+          patientVitals = { bp: '--', sugar: '--', spo2: '--', status: 'No vitals recorded yet' };
+        }
+      }
+    }
+
+    const pendingConsents = await dbAdapter.consentRequests.find(c => c.status === 'PENDING' && (c.patientId === patientId || (isAarav && c.patientId === 'MV-DEMO-001')));
+
+    const recordsSummary = {
+      totalReports: patientRecords.length,
+      activePrescriptions: patientRecords.filter(r => r.category === 'Prescription' || r.category === 'Prescriptions' || (r.summary && r.summary.includes('Prescription'))).length,
+      latestVitals: patientVitals,
+      pendingConsentCount: pendingConsents.length
+    };
 
   res.json({
     activeAppointment,

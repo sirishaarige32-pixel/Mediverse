@@ -99,10 +99,12 @@ function createSession(res, user, req, oldSessionId = null) {
   const clientIp = req ? (req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '127.0.0.1') : '127.0.0.1';
   const userAgent = req ? (req.headers['user-agent'] || 'Unknown') : 'Unknown';
 
+  const resolvedPatientId = user.patientId || (user.id === 'usr_demo_pat_1' || user.isDemo ? 'MV-DEMO-001' : (user.role === 'PATIENT' ? `MV-${Math.floor(10000 + Math.random() * 90000)}` : null));
+
   const sessionData = {
     sessionId,
     userId: user.id,
-    patientId: user.patientId || (user.role === 'PATIENT' ? 'MV-DEMO-001' : null),
+    patientId: resolvedPatientId,
     role: user.role || 'PATIENT',
     name: user.name,
     email: user.email || '',

@@ -113,7 +113,9 @@ function evaluateRecordAccess(user, targetPatientId, db, options = {}) {
 
   // 3. Patient viewing authorized family dependent -> GRANT (Correction 7)
   if (user.role === 'PATIENT') {
-    const family = user.familyMembers || db?.familyMembers || [];
+    const family = (user.familyMembers && user.familyMembers.length > 0)
+      ? user.familyMembers
+      : (db?.familyMembers || []).filter(f => f.ownerUid === user.id || f.ownerUid === user.uid || (user.patientId && f.primaryPatientId === user.patientId));
     const isAuthorizedDependent = family.some(f => f.patientId === targetPatientId || f.id === targetPatientId || (f.name && f.name.toLowerCase() === (targetPatientId || '').toLowerCase()));
     if (isAuthorizedDependent) {
       return { granted: true, reason: 'Primary account holder authorized view of dependent family member records', decision: 'GRANTED' };
