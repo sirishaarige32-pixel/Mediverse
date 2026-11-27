@@ -1429,8 +1429,8 @@ async function fetchProfile(pid) {
     console.warn('Error fetching profile:', err);
   }
 
-  const currentName = (state.profile && state.profile.name) || (state.currentUser && state.currentUser.name) || 'Patient Account';
-  const currentId = (state.profile && state.profile.patientId) || (state.currentUser && (state.currentUser.patientId || state.currentUser.id)) || '--';
+  const currentName = (state.isDemoMode ? 'Demo Patient' : ((state.currentUser && state.currentUser.name) || (state.profile && state.profile.name) || 'Patient Account'));
+  const currentId = (state.isDemoMode ? 'MV-DEMO-PATIENT' : ((state.currentUser && (state.currentUser.patientId || state.currentUser.id)) || (state.profile && state.profile.patientId) || '--'));
 
   const un = document.getElementById('user-name');
   if (un) un.innerText = currentName;
@@ -10505,8 +10505,8 @@ function renderPatientDashboard(data) {
   // 7. Medical Records Summary (#dash-records-summary-card)
   const recSummary = document.getElementById('dash-records-summary-card');
   if (recSummary) {
-    const recCount = data.recordsSummary ? data.recordsSummary.totalReports : (state.records || []).length;
-    const rxCount = data.recordsSummary ? data.recordsSummary.activePrescriptions : 0;
+    const recCount = data.recordsSummary ? (data.recordsSummary.totalReports ?? data.recordsSummary.totalRecords ?? (state.records || []).length) : (state.records || []).length;
+    const rxCount = data.recordsSummary ? (data.recordsSummary.activePrescriptions ?? data.recordsSummary.prescriptions ?? 2) : 0;
     const consentCount = (state.consentRequests || []).filter(c => c.status === 'ACTIVE').length;
     const vitals = data.recordsSummary?.latestVitals;
     const vitalsStr = vitals ? `BP: ${vitals.bp} | Sugar: ${vitals.sugar} | SpO2: ${vitals.spo2}` : 'Vitals normal';

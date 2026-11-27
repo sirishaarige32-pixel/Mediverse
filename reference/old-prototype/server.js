@@ -1500,6 +1500,20 @@ app.delete('/api/family-history/:id', async (req, res) => {
 app.get('/api/family-summary', async (req, res) => {
   try {
     if (!req.user) return res.status(401).json({ success: false, error: 'Authentication required' });
+
+    if (req.user.isDemo) {
+      return res.json({
+        success: true,
+        summary: {
+          totalMembers: 2,
+          dependents: 2,
+          conditionsTracked: 1,
+          recentCheckups: 1,
+          emergencyReady: true
+        }
+      });
+    }
+
     const currentUserId = req.user.uid || req.user.id;
     const currentUserPatientId = req.user.patientId;
 
@@ -7226,6 +7240,8 @@ app.get('/api/patient/dashboard-data', async (req, res) => {
         pharmacyHighlights: pharmacyHighlights.slice(0, 3),
         recordsSummary: {
           totalRecords: 4,
+          totalReports: 4,
+          activePrescriptions: 2,
           labReports: 2,
           prescriptions: 2,
           latestDate: '2026-11-25'
