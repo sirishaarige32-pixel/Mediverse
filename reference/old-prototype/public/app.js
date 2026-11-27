@@ -881,14 +881,19 @@ const translations = {
 
 // --- API COMMUNICATIONS WRAPPER (FALLS BACK TO IN-MEMORY STORAGE ON CONNECTION FAIL) ---
 async function apiFetch(url, options = {}) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
   try {
-    const res = await fetch(url, options);
+    const fetchOptions = { ...options, signal: controller.signal };
+    const res = await fetch(url, fetchOptions);
+    clearTimeout(timeoutId);
     if (!res.ok) throw new Error("HTTP Error " + res.status);
     return await res.json();
   } catch (error) {
+    clearTimeout(timeoutId);
     if (!state.isStandaloneMode) {
       state.isStandaloneMode = true;
-      showToast("🔴 MediVerse Offline: Standard client running inside browser mode.", "info");
+      console.warn("apiFetch fallback to local/standalone mode:", error.message);
       initializeLocalStorageDB();
     }
     return handleLocalFallback(url, options);
@@ -923,6 +928,100 @@ function initializeLocalStorageDB() {
 function handleLocalFallback(url, options = {}) {
   const cleanUrl = url.split('?')[0];
   const method = options.method || 'GET';
+
+  if (cleanUrl.endsWith('/api/patient/dashboard-data')) {
+    const isDemo = state.isDemoMode || (state.currentUser && state.currentUser.isDemo);
+    if (isDemo) {
+      return {
+        success: true,
+        isDemo: true,
+        activeAppointment: {
+          id: 'apt_demo_01',
+          token: 'OPD-07',
+          doctorName: 'Dr. Sandeep Mehta',
+          department: 'Cardiology',
+          hospitalName: 'Apollo Hospital Bannerghatta',
+          slot: '10:30 AM',
+          appointmentDate: 'Today',
+          status: 'confirmed'
+        },
+        activeToken: {
+          tokenNumber: 'OPD-07',
+          patientName: 'Demo Patient',
+          doctorName: 'Dr. Sandeep Mehta',
+          department: 'Cardiology',
+          status: 'CALLED',
+          estimatedWaitTimeMinutes: 5,
+          currentTokenServing: 'OPD-06'
+        },
+        notifications: [
+          { id: 'notif_1', title: 'Consultation Ready', message: 'Token OPD-07 is active.', read: false, createdAt: new Date().toISOString() }
+        ],
+        recentLabReports: [
+          { id: 'rec_1', title: 'Complete Blood Count (CBC)', category: 'Hematology', date: '2026-11-25', status: 'Normal' }
+        ],
+        nearbyVerifiedHospitals: (JSON.parse(localStorage.getItem('mv_hospitals')) || []).slice(0, 4),
+        pharmacyHighlights: (JSON.parse(localStorage.getItem('mv_medicines')) || []).slice(0, 3),
+        recordsSummary: { totalRecords: 4, labReports: 2, prescriptions: 2 }
+      };
+    }
+    return {
+      success: true,
+      activeAppointment: null,
+      activeToken: null,
+      notifications: [],
+      recentLabReports: [],
+      nearbyVerifiedHospitals: (JSON.parse(localStorage.getItem('mv_hospitals')) || []).slice(0, 4),
+      pharmacyHighlights: (JSON.parse(localStorage.getItem('mv_medicines')) || []).slice(0, 3),
+      recordsSummary: { totalRecords: 0, labReports: 0, prescriptions: 0 }
+    };
+  }
+
+  if (cleanUrl.endsWith('/api/patient/identity')) {
+    const isDemo = state.isDemoMode || (state.currentUser && state.currentUser.isDemo);
+    if (isDemo) {
+      return {
+        success: true,
+        patient: {
+          id: 'usr_demo_patient',
+          patientId: 'MV-DEMO-PATIENT',
+          name: 'Demo Patient',
+          phone: '+91 98000 00000',
+          email: 'demo.patient@mediverse.local',
+          age: 32,
+          gender: 'Female',
+          bloodGroup: 'B +ve',
+          isDemo: true,
+          hospitalMappings: [
+            { hospitalId: 'hosp_apollo', hospitalName: 'Apollo Hospital', mrn: 'AP-DEMO-2026' }
+          ]
+        }
+      };
+    }
+    const currentName = (state.currentUser && state.currentUser.name) || (state.profile && state.profile.name) || 'Patient';
+    const currentPid = (state.currentUser && (state.currentUser.patientId || state.currentUser.id)) || 'MV-USER';
+    return {
+      success: true,
+      patient: {
+        id: state.currentUser ? state.currentUser.id : 'usr_patient',
+        patientId: currentPid,
+        name: currentName,
+        phone: (state.currentUser && state.currentUser.phone) || '',
+        email: (state.currentUser && state.currentUser.email) || '',
+        age: 35,
+        gender: 'Other',
+        bloodGroup: 'O +ve',
+        hospitalMappings: []
+      }
+    };
+  }
+
+  if (cleanUrl.endsWith('/api/verified-pharmacies')) {
+    return [
+      { id: 'pharm_1', name: 'Apollo Pharmacy Indiranagar', verified: true, rating: 4.8, deliveryTime: '25-35 mins' },
+      { id: 'pharm_2', name: 'MedPlus Pharmacy Koramangala', verified: true, rating: 4.7, deliveryTime: '30-40 mins' }
+    ];
+  }
   
   if (cleanUrl.endsWith('/api/profile')) {
     if (method === 'POST') {
@@ -1147,23 +1246,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
 async function initApp() {
   initializeLocalStorageDB();
+
+  // Check if session is demo mode
+  if (sessionStorage.getItem('mv_demo_mode') === 'true' || (state.currentUser && state.currentUser.isDemo)) {
+    state.isDemoMode = true;
+    const demoIndicator = document.getElementById('demo-mode-indicator');
+    if (demoIndicator) {
+      demoIndicator.classList.remove('hidden');
+      demoIndicator.style.display = 'inline-flex';
+    }
+  }
+
   showToast('Connecting to MediVerse AI Server...', 'info');
   
-  // Fetch initial collections using apiFetch wrapper
-  await Promise.all([
-    fetchProfile(),
-    fetchFamily(),
-    fetchHospitals(),
-    fetchDoctors(),
-    fetchMedicines(''),
-    fetchRecords(),
-    fetchDiscoveries(),
-    fetchDiseases(),
-    fetchBills(),
-    fetchNotifications(),
-    fetchPatientDashboardData(),
-    fetchVerifiedPharmacies(),
-    loadPatientIdentity()
+  // Fetch initial collections with Promise.allSettled so one slow or failing endpoint never halts dashboard hydration
+  await Promise.allSettled([
+    fetchProfile().catch(e => console.warn('fetchProfile failed:', e)),
+    fetchFamily().catch(e => console.warn('fetchFamily failed:', e)),
+    fetchHospitals().catch(e => console.warn('fetchHospitals failed:', e)),
+    fetchDoctors().catch(e => console.warn('fetchDoctors failed:', e)),
+    fetchMedicines('').catch(e => console.warn('fetchMedicines failed:', e)),
+    fetchRecords().catch(e => console.warn('fetchRecords failed:', e)),
+    fetchDiscoveries().catch(e => console.warn('fetchDiscoveries failed:', e)),
+    fetchDiseases().catch(e => console.warn('fetchDiseases failed:', e)),
+    fetchBills().catch(e => console.warn('fetchBills failed:', e)),
+    fetchNotifications().catch(e => console.warn('fetchNotifications failed:', e)),
+    fetchPatientDashboardData().catch(e => console.warn('fetchPatientDashboardData failed:', e)),
+    fetchVerifiedPharmacies().catch(e => console.warn('fetchVerifiedPharmacies failed:', e)),
+    loadPatientIdentity().catch(e => console.warn('loadPatientIdentity failed:', e))
   ]);
 
   // Hydrate views
@@ -2633,7 +2743,7 @@ function openAppointmentDetailsModal(aptId) {
           <div><span style="color:var(--text-muted); display:block; font-size:0.75rem;">Department</span><strong style="color:#fff;">${apt.department || 'OPD Clinic'}</strong></div>
           <div><span style="color:var(--text-muted); display:block; font-size:0.75rem;">Queue Token</span><strong style="color:var(--primary);">${apt.tokenId || apt.tokenNumber || 'Assigned at Check-In'}</strong></div>
           <div><span style="color:var(--text-muted); display:block; font-size:0.75rem;">Consultation Fee</span><strong style="color:#10b981;">₹${apt.fee || 800} (Cashless Verified)</strong></div>
-          <div><span style="color:var(--text-muted); display:block; font-size:0.75rem;">Patient</span><strong style="color:#fff;">${apt.patientName || 'Aarav Sharma'}</strong></div>
+          <div><span style="color:var(--text-muted); display:block; font-size:0.75rem;">Patient</span><strong style="color:#fff;">${apt.patientName || (state.currentUser && state.currentUser.name) || 'Patient'}</strong></div>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:14px; background: rgba(6,182,212,0.05); border: 1px dashed rgba(6,182,212,0.3); border-radius: 10px; padding: 12px;">
@@ -5258,15 +5368,18 @@ function renderAdminPanel() {
 
 async function loadPatientIdentity(pid) {
   try {
-    const targetPid = pid || state.activePatientId || 'MV-DEMO-001';
-    const res = await apiFetch(`/api/patient/identity?patientId=${encodeURIComponent(targetPid)}`);
+    const targetPid = pid || state.activePatientId || (state.currentUser && (state.currentUser.patientId || state.currentUser.id)) || (state.profile && state.profile.patientId);
+    const url = targetPid ? `/api/patient/identity?patientId=${encodeURIComponent(targetPid)}` : '/api/patient/identity';
+    const res = await apiFetch(url);
     if (res && res.success && res.patient) {
       const p = res.patient;
       const nameEl = document.getElementById('patient-identity-name');
       const idEl = document.getElementById('patient-identity-id');
       const mrnBar = document.getElementById('patient-mrn-pills-bar');
+      const vaultModalName = document.getElementById('vault-modal-patient-name');
       if (nameEl) nameEl.innerText = p.name;
       if (idEl) idEl.innerText = p.patientId;
+      if (vaultModalName) vaultModalName.innerText = `${p.name} (${p.age || 35}y)`;
       if (mrnBar) {
         if (p.hospitalMappings && p.hospitalMappings.length > 0) {
           mrnBar.innerHTML = `<span style="font-size:0.75rem; color:var(--text-muted); margin-right:4px;">Hospital MRNs:</span>` +
@@ -5866,7 +5979,7 @@ function refreshCurrentScreenLocalization() {
     // Update dynamic patient dashboard greeting
     const dashWelcome = document.getElementById('dash-welcome-text');
     if (dashWelcome && window.i18n) {
-      const userName = (state.currentUser && state.currentUser.name) || 'Aarav Sharma';
+      const userName = (state.currentUser && state.currentUser.name) || (state.profile && state.profile.name) || 'Patient';
       dashWelcome.innerText = window.i18n.t('patient.dashboard.welcome', { name: userName });
     }
 
@@ -10107,20 +10220,63 @@ async function renderAdminOperationalDashboard() {
 // 1. PATIENT DASHBOARD AGGREGATOR & 7-SECTION SEQUENTIAL RENDERER
 // ----------------------------------------------------------------------------
 async function fetchPatientDashboardData() {
+  const aptBadge = document.getElementById('dash-apt-status-badge');
+  const apptCard = document.getElementById('dash-active-appointment-card');
   try {
-    const patientId = state.activePatientId || state.patientId || (state.currentUser && state.currentUser.id) || 'MV-DEMO-001';
-    const data = await apiFetch(`/api/patient/dashboard-data?patientId=${encodeURIComponent(patientId)}`);
+    const patientId = state.activePatientId || (state.currentUser && (state.currentUser.patientId || state.currentUser.id)) || (state.profile && state.profile.patientId);
+    const url = patientId ? `/api/patient/dashboard-data?patientId=${encodeURIComponent(patientId)}` : '/api/patient/dashboard-data';
+    const data = await apiFetch(url);
     if (data) {
       state.patientDashboardData = data;
       renderPatientDashboard(data);
+    } else {
+      if (aptBadge) {
+        aptBadge.className = 'badge badge-outline';
+        aptBadge.innerText = 'No Active Pass';
+      }
+      if (apptCard) {
+        apptCard.innerHTML = `
+          <div style="text-align:center; padding:24px 16px;">
+            <div style="width:48px; height:48px; border-radius:50%; background:rgba(255,255,255,0.05); display:flex; align-items:center; justify-content:center; margin:0 auto 12px auto; color:var(--text-muted);">
+              <i data-lucide="calendar" style="width:24px; height:24px;"></i>
+            </div>
+            <h4 style="font-size:1rem; color:#fff; margin-bottom:4px;">${window.i18n ? window.i18n.t('patient.dashboard.no_active_appointment') : 'No Active Appointments Scheduled'}</h4>
+            <p style="font-size:0.82rem; color:var(--text-muted); max-width:380px; margin:0 auto 16px auto;">
+              ${window.i18n ? window.i18n.t('patient.dashboard.subtitle') : 'Book an instant OPD consultation token with verified specialist doctors across partner hospitals.'}
+            </p>
+            <button class="btn-primary btn-sm" onclick="openScreen('appointments-screen')">
+              <i data-lucide="plus-circle"></i> ${window.i18n ? window.i18n.t('patient.dashboard.book_new_appointment') : 'Book New Appointment'}
+            </button>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+      }
     }
   } catch (err) {
     console.warn("Could not load patient dashboard data:", err);
+    if (aptBadge) {
+      aptBadge.className = 'badge badge-outline';
+      aptBadge.innerText = 'Telemetry Offline';
+    }
+    if (apptCard) {
+      apptCard.innerHTML = `
+        <div style="text-align:center; padding:20px 16px; color:var(--text-muted);">
+          <i data-lucide="alert-circle" style="width:24px; height:24px; color:var(--warning); margin-bottom:8px;"></i>
+          <p style="font-size:0.85rem; margin-bottom:12px;">Unable to fetch real-time appointment telemetry.</p>
+          <button class="btn-sm btn-outline" onclick="fetchPatientDashboardData()">
+            <i data-lucide="refresh-cw"></i> Retry Telemetry
+          </button>
+        </div>
+      `;
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
   }
 }
 
 function renderPatientDashboard(data) {
   if (!data) return;
+
+  const aptBadge = document.getElementById('dash-apt-status-badge');
 
   // 1. Active Appointment Section (#dash-active-appointment-card)
   const apptCard = document.getElementById('dash-active-appointment-card');
@@ -10128,6 +10284,12 @@ function renderPatientDashboard(data) {
     const appt = data.activeAppointment;
     if (appt) {
       const isCompleted = appt.status === 'completed';
+      if (aptBadge) {
+        aptBadge.className = isCompleted ? 'badge badge-success' : 'badge badge-primary';
+        aptBadge.innerHTML = isCompleted 
+          ? `<i data-lucide="check-circle" style="width:12px;height:12px;vertical-align:middle;"></i> Completed`
+          : `<i data-lucide="check-circle" style="width:12px;height:12px;vertical-align:middle;"></i> Active Pass`;
+      }
       const statusLabel = isCompleted 
         ? (window.i18n ? window.i18n.translateStatus('completed') : 'Consultation Completed') 
         : (window.i18n ? window.i18n.translateStatus(appt.status) : appt.status.toUpperCase());
@@ -10175,6 +10337,10 @@ function renderPatientDashboard(data) {
       `;
     } else {
       // Empty state
+      if (aptBadge) {
+        aptBadge.className = 'badge badge-outline';
+        aptBadge.innerText = 'No Active Pass';
+      }
       apptCard.innerHTML = `
         <div style="text-align:center; padding:24px 16px;">
           <div style="width:48px; height:48px; border-radius:50%; background:rgba(255,255,255,0.05); display:flex; align-items:center; justify-content:center; margin:0 auto 12px auto; color:var(--text-muted);">
@@ -10738,8 +10904,8 @@ async function submitDirectLabBooking(testId) {
     const rxSelect = document.getElementById('direct-booking-prescription-select');
     const prescriptionUploaded = rxSelect ? rxSelect.value : null;
 
-    const patientId = state.patientId || (state.currentUser && state.currentUser.id) || 'pat_1';
-    const patientName = state.currentUser?.name || 'Aarav Sharma';
+    const patientId = state.patientId || (state.currentUser && (state.currentUser.patientId || state.currentUser.id)) || (state.profile && state.profile.patientId) || 'MV-USER';
+    const patientName = state.currentUser?.name || (state.profile && state.profile.name) || 'Patient';
 
     const hosp = (state.hospitals || []).find(h => h.id === hospId) || { name: 'MediVerse Central Diagnostic Lab' };
 
@@ -11310,7 +11476,7 @@ async function submitPharmacyOrder(medName, medId) {
   try {
     const pharmacyId = document.querySelector('input[name="pharmacy-selection"]:checked')?.value || 'pharm_1';
     const paymentMethod = document.querySelector('input[name="payment-method"]:checked')?.value || 'UPI';
-    const patientId = state.patientId || (state.currentUser && state.currentUser.id) || 'pat_1';
+    const patientId = state.activePatientId || state.patientId || (state.currentUser && (state.currentUser.patientId || state.currentUser.id)) || (state.profile && state.profile.patientId);
 
     const res = await apiFetch('/api/pharmacy/orders', {
       method: 'POST',
@@ -11335,4 +11501,96 @@ async function submitPharmacyOrder(medName, medId) {
   } catch (err) {
     showToast('Failed to place pharmacy order', 'error');
   }
+}
+
+// Instant Demo Access for Hackathon Judges & Evaluators (TASK 4)
+async function startInstantDemoLogin() {
+  const btn = document.getElementById('btn-demo-instant-access');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = `
+      <div style="width:40px; height:40px; border-radius:10px; background:rgba(6,182,212,0.15); display:flex; align-items:center; justify-content:center; color:var(--primary); flex-shrink:0;">
+        <i data-lucide="loader-2" class="spin" style="width:20px;height:20px;"></i>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:0.92rem; font-weight:700; color:#fff;">Preparing Demo Sandbox...</div>
+        <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Launching synthetic environment</div>
+      </div>
+    `;
+    if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+  }
+
+  try {
+    const res = await fetch('/api/auth/demo-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || 'Failed to establish demo session');
+    }
+
+    state.isDemoMode = true;
+    state.currentUser = data.user;
+    state.activePatientId = data.user.patientId || 'MV-DEMO-PATIENT';
+    sessionStorage.setItem('mv_demo_mode', 'true');
+    localStorage.setItem('mv_logged_in', 'true');
+    localStorage.setItem('mv_profile_name', data.user.name);
+
+    // Hide login modal overlay
+    const overlay = document.getElementById('login-overlay');
+    if (overlay) overlay.classList.add('hidden');
+
+    // Show Demo Mode Indicator in navbar
+    const demoIndicator = document.getElementById('demo-mode-indicator');
+    if (demoIndicator) {
+      demoIndicator.classList.remove('hidden');
+      demoIndicator.style.display = 'inline-flex';
+    }
+
+    showToast('🧪 Demo Sandbox Active — Exploring MediVerse with synthetic data', 'success');
+
+    // Initialize application & open dashboard
+    await initApp();
+    openScreen('dashboard-screen');
+  } catch (err) {
+    console.error('Demo session start error:', err);
+    showToast('Failed to start demo session: ' + err.message, 'error');
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = `
+        <div style="width:40px; height:40px; border-radius:10px; background:rgba(6,182,212,0.15); display:flex; align-items:center; justify-content:center; color:var(--primary); flex-shrink:0;">
+          <i data-lucide="zap" style="width:20px;height:20px;"></i>
+        </div>
+        <div style="flex:1;">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="font-size:0.92rem; font-weight:700; color:#fff;">Try Demo — Instant Access</span>
+            <span class="badge badge-cyan" style="font-size:0.65rem; padding:1px 6px;">EVALUATOR</span>
+          </div>
+          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
+            Instant walkthrough with synthetic data. No email or password needed.
+          </div>
+        </div>
+        <i data-lucide="chevron-right" style="width:16px;height:16px; color:var(--primary);"></i>
+      `;
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+  }
+}
+
+async function exitDemoMode() {
+  try {
+    await fetch('/api/auth/demo-exit', { method: 'POST' });
+  } catch (_) {}
+  sessionStorage.removeItem('mv_demo_mode');
+  localStorage.removeItem('mv_logged_in');
+  state.isDemoMode = false;
+  state.currentUser = null;
+  state.activePatientId = null;
+  const demoIndicator = document.getElementById('demo-mode-indicator');
+  if (demoIndicator) {
+    demoIndicator.classList.add('hidden');
+    demoIndicator.style.display = 'none';
+  }
+  window.location.reload();
 }

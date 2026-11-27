@@ -116,7 +116,7 @@ async function runSuite() {
         uid: patientUid,
         email: patientEmail,
         name: 'Firebase Test Patient',
-        phone: '+919111222333',
+        phone: '+919' + Math.floor(100000000 + Math.random() * 900000000),
         requestedRole: 'PATIENT'
       }
     });
@@ -150,7 +150,7 @@ async function runSuite() {
         uid: doctorUid,
         email: docEmail,
         name: 'Dr. Test Candidate',
-        phone: '+919123456789',
+        phone: '+919' + Math.floor(100000000 + Math.random() * 900000000),
         requestedRole: 'DOCTOR'
       }
     });

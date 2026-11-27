@@ -841,6 +841,73 @@ app.post(['/api/auth/session/logout', '/api/auth/logout'], (req, res) => {
   res.json({ success: true, message: 'Logged out successfully' });
 });
 
+// Instant Demo Session for Hackathon Judges & Evaluators (TASK 4)
+app.post('/api/auth/demo-session', (req, res) => {
+  const demoUserId = 'usr_demo_' + Date.now();
+  const demoUser = {
+    id: demoUserId,
+    uid: demoUserId,
+    patientId: 'MV-DEMO-PATIENT',
+    name: 'Demo Patient',
+    email: 'demo.patient@mediverse.local',
+    phone: '+91 98000 00000',
+    role: 'PATIENT',
+    status: 'ACTIVE',
+    roleApproved: true,
+    isDemo: true,
+    isDemoSession: true
+  };
+
+  const session = createSession(res, demoUser, req);
+  const clientIp = req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '127.0.0.1';
+
+  recordAuditLog(dbAdapter, {
+    eventType: 'DEMO_SESSION_CREATED',
+    actorId: demoUser.id,
+    actorRole: 'PATIENT',
+    actorName: 'Demo Patient',
+    targetPatientId: 'MV-DEMO-PATIENT',
+    resource: 'demo-sandbox',
+    action: 'AUTHENTICATE',
+    decision: 'GRANTED',
+    reason: 'Instant demo access session granted for review / hackathon evaluation',
+    clientIp
+  });
+
+  res.json({
+    success: true,
+    message: 'Demo session created successfully',
+    isDemo: true,
+    user: {
+      id: session.userId,
+      patientId: session.patientId,
+      name: session.name,
+      email: session.email,
+      role: session.role,
+      isDemo: true
+    },
+    csrfToken: session.csrfToken,
+    expiresAt: session.expiresAt
+  });
+});
+
+// Demo Exit endpoint (TASK 4)
+app.post('/api/auth/demo-exit', (req, res) => {
+  destroySession(req, res);
+  res.json({ success: true, message: 'Demo mode exited successfully' });
+});
+
+// Security Guard: Restrict Demo Users from Privileged Admin Routes (TASK 4)
+app.use('/api/admin', (req, res, next) => {
+  if (req.user && req.user.isDemo) {
+    return res.status(403).json({
+      success: false,
+      error: 'Demo mode is restricted to preview exploration. Administrative operations are disabled in demo mode.'
+    });
+  }
+  next();
+});
+
 // Current Session Context
 app.get('/api/auth/session/me', (req, res) => {
   res.json({
@@ -1195,6 +1262,39 @@ app.get('/api/family', async (req, res) => {
       return res.status(401).json({ success: false, error: 'Authentication required' });
     }
 
+    if (req.user.isDemo) {
+      return res.json([
+        {
+          id: 'fam_demo_1',
+          patientId: 'MV-FAM-DEMO-1',
+          name: 'Priya (Spouse)',
+          relation: 'Spouse',
+          age: 30,
+          gender: 'Female',
+          bloodGroup: 'B +ve',
+          allergies: ['Penicillin'],
+          chronicConditions: ['None'],
+          emergencyContact: { phone: '+91 98000 00001' },
+          ownerUid: req.user.id,
+          primaryPatientId: 'MV-DEMO-PATIENT'
+        },
+        {
+          id: 'fam_demo_2',
+          patientId: 'MV-FAM-DEMO-2',
+          name: 'Kabir (Child)',
+          relation: 'Child',
+          age: 6,
+          gender: 'Male',
+          bloodGroup: 'O +ve',
+          allergies: ['Peanuts'],
+          chronicConditions: ['Asthma (Mild)'],
+          emergencyContact: { phone: '+91 98000 00000' },
+          ownerUid: req.user.id,
+          primaryPatientId: 'MV-DEMO-PATIENT'
+        }
+      ]);
+    }
+
     const currentUserId = req.user.uid || req.user.id;
     const currentUserPatientId = req.user.patientId;
 
@@ -1474,54 +1574,150 @@ app.get('/api/doctors/:id', async (req, res) => {
 // 4. Appointments & Unified Patient Identity
 app.get('/api/patient/identity', async (req, res) => {
   try {
-    const prof = await dbAdapter.getProfile();
-    const patientId = req.query.patientId || (req.query.id) || (prof ? prof.patientId || 'MV-DEMO-001' : 'MV-DEMO-001');
-    const isPrimary = patientId === 'MV-DEMO-001' || patientId === 'MV-99201' || patientId === 'pat_1' || patientId === 'usr_demo_pat_1';
+    const caller = req.user;
+    const requestedPid = req.query.patientId || req.query.id;
+    let patientId = requestedPid;
 
-    if (!isPrimary) {
-      const familyMembers = await dbAdapter.familyMembers.find();
-      const fam = familyMembers.find(f => f.patientId === patientId || f.id === patientId || (f.name && f.name.toLowerCase() === patientId.toLowerCase()));
-      if (fam) {
-        const famMappings = await dbAdapter.hospitalPatientMappings.find(m => m.patientId === fam.patientId || m.patientId === fam.id);
-        return res.json({
-          success: true,
-          patient: {
-            id: fam.id,
-            patientId: fam.patientId || fam.id,
-            name: fam.name,
-            phone: fam.emergencyContact?.phone || '+91 98765 43210',
-            email: `${fam.name.toLowerCase().replace(/\s+/g, '.')}@email.com`,
-            age: fam.age,
-            gender: fam.gender || 'Female',
-            bloodGroup: fam.bloodGroup || 'O +ve',
-            address: prof?.address,
-            isFamilyMember: true,
-            relation: fam.relation,
-            hospitalMappings: famMappings
-          }
-        });
+    if ((caller && caller.isDemo) || patientId === 'MV-DEMO-PATIENT') {
+      return res.json({
+        success: true,
+        patient: {
+          id: caller ? caller.id : 'usr_demo_patient',
+          patientId: 'MV-DEMO-PATIENT',
+          name: 'Demo Patient',
+          phone: '+91 98000 00000',
+          email: 'demo.patient@mediverse.local',
+          age: 32,
+          gender: 'Female',
+          bloodGroup: 'B +ve',
+          address: 'Indiranagar, Bengaluru, Karnataka',
+          isDemo: true,
+          demoLabel: 'SYNTHETIC DEMO PATIENT - NOT A REAL INDIVIDUAL',
+          hospitalMappings: [
+            { hospitalId: 'hosp_apollo', hospitalName: 'Apollo Hospital Indiranagar', mrn: 'AP-DEMO-2026' }
+          ]
+        }
+      });
+    }
+
+    if (!patientId) {
+      if (caller) {
+        patientId = caller.patientId || caller.id || caller.uid;
+      } else {
+        const prof = await dbAdapter.getProfile();
+        patientId = prof ? prof.patientId || 'MV-DEMO-001' : 'MV-DEMO-001';
       }
     }
 
-    const allUsers = await dbAdapter.users.find();
-    const patientUser = allUsers.find(u => u.patientId === patientId || u.id === patientId || (patientId === 'MV-DEMO-001' && u.name === 'Aarav Sharma')) || allUsers[0];
-    const mappings = await dbAdapter.hospitalPatientMappings.find(m => m.patientId === patientId || m.patientId === patientUser?.patientId || (isPrimary && m.patientId === 'MV-DEMO-001'));
-    
+    // 1. Check if patientId corresponds to a family dependent
+    const allFamily = await dbAdapter.familyMembers.find();
+    let fam = null;
+    if (caller) {
+      const callerId = caller.uid || caller.id;
+      const callerPatientId = caller.patientId || caller.id;
+      fam = (allFamily || []).find(f => 
+        (f.patientId === patientId || f.id === patientId) &&
+        (f.ownerUid === callerId || f.primaryPatientId === callerPatientId)
+      );
+    } else {
+      fam = (allFamily || []).find(f => f.patientId === patientId || f.id === patientId);
+    }
+
+    if (fam) {
+      const famMappings = await dbAdapter.hospitalPatientMappings.find(m => m.patientId === fam.patientId || m.patientId === fam.id);
+      return res.json({
+        success: true,
+        patient: {
+          id: fam.id,
+          patientId: fam.patientId || fam.id,
+          name: fam.name,
+          phone: fam.emergencyContact?.phone || (caller && caller.phone) || '+91 98765 00000',
+          email: `${fam.name.toLowerCase().replace(/\s+/g, '.')}@family.mediverse.local`,
+          age: fam.age,
+          gender: fam.gender || 'Other',
+          bloodGroup: fam.bloodGroup || 'O +ve',
+          address: fam.address || (caller && caller.address) || 'Bengaluru, Karnataka',
+          isFamilyMember: true,
+          relation: fam.relation,
+          hospitalMappings: famMappings || []
+        }
+      });
+    }
+
+    // 2. Resolve Primary Patient User
+    let patientUser = null;
+    if (caller && (!requestedPid || requestedPid === caller.patientId || requestedPid === caller.id || requestedPid === caller.uid)) {
+      // Authenticated caller querying self
+      patientUser = await dbAdapter.users.findOne(u => u.id === caller.id || u.firebaseUid === caller.uid || u.patientId === caller.patientId);
+      if (!patientUser) {
+        patientUser = {
+          id: caller.id || caller.uid,
+          patientId: caller.patientId || `MV-${(caller.id || 'USER').substring(0, 5)}`,
+          name: caller.name,
+          email: caller.email,
+          phone: caller.phone,
+          role: caller.role,
+          isDemo: caller.isDemo || false
+        };
+      }
+    } else if (patientId) {
+      patientUser = await dbAdapter.users.findOne(u => u.patientId === patientId || u.id === patientId || u.firebaseUid === patientId);
+    }
+
+    // If still not resolved and not authenticated, check demo profile
+    if (!patientUser && !caller) {
+      const prof = await dbAdapter.getProfile();
+      if (prof) {
+        patientUser = {
+          id: prof.id || 'usr_demo_pat_1',
+          patientId: prof.patientId || 'MV-DEMO-001',
+          name: prof.name || 'Aarav Sharma',
+          phone: prof.phone || '+91 98765 43210',
+          email: prof.email || 'aarav.sharma@email.com',
+          age: prof.age || 68,
+          gender: prof.gender || 'Male',
+          bloodGroup: prof.bloodGroup || 'O +ve',
+          address: prof.address || 'Indiranagar, Bengaluru',
+          isDemo: true
+        };
+      }
+    }
+
+    if (!patientUser) {
+      // Clean fallback using requested ID or caller
+      patientUser = {
+        id: patientId,
+        patientId: patientId,
+        name: caller ? caller.name : 'MediVerse Patient',
+        email: caller ? caller.email : '',
+        phone: caller ? caller.phone : '',
+        age: 35,
+        gender: 'Other',
+        bloodGroup: 'O +ve',
+        address: 'Bengaluru, Karnataka',
+        isDemo: caller ? !!caller.isDemo : true
+      };
+    }
+
+    const mappings = await dbAdapter.hospitalPatientMappings.find(m => 
+      m.patientId === patientUser.patientId || m.patientId === patientUser.id
+    );
+
     res.json({
       success: true,
       patient: {
-        id: patientUser?.id || 'usr_demo_pat_1',
-        patientId: patientUser?.patientId || patientId || 'MV-DEMO-001',
-        name: patientUser?.name || prof?.name || 'Aarav Sharma',
-        phone: patientUser?.phone || '+91 98765 43210',
-        email: patientUser?.email || 'aarav.sharma@email.com',
-        age: patientUser?.age || prof?.age || 68,
-        gender: patientUser?.gender || prof?.gender || 'Male',
-        bloodGroup: patientUser?.bloodGroup || prof?.bloodGroup || 'O +ve',
-        address: patientUser?.address || prof?.address,
-        isDemo: patientUser?.isDemo !== undefined ? patientUser.isDemo : true,
-        demoLabel: patientUser?.demoLabel || 'SYNTHETIC DEMO PATIENT - NOT A REAL INDIVIDUAL',
-        hospitalMappings: mappings
+        id: patientUser.id,
+        patientId: patientUser.patientId || patientId,
+        name: patientUser.name,
+        phone: patientUser.phone || '',
+        email: patientUser.email || '',
+        age: patientUser.age || 35,
+        gender: patientUser.gender || 'Other',
+        bloodGroup: patientUser.bloodGroup || 'O +ve',
+        address: patientUser.address || '',
+        isDemo: !!patientUser.isDemo,
+        demoLabel: patientUser.isDemo ? 'SYNTHETIC DEMO PATIENT - NOT A REAL INDIVIDUAL' : undefined,
+        hospitalMappings: mappings || []
       }
     });
   } catch (err) {
@@ -1785,6 +1981,34 @@ app.post('/api/appointments', async (req, res) => {
 
     if (!date || !time) {
       return res.status(400).json({ error: "Appointment date and time are required" });
+    }
+
+    if ((req.user && req.user.isDemo) || patientId === 'MV-DEMO-PATIENT') {
+      const demoApt = {
+        id: 'apt_demo_' + Date.now(),
+        patientId: 'MV-DEMO-PATIENT',
+        patientName: 'Demo Patient',
+        hospitalId: hospital.id,
+        hospitalName: hospital.name,
+        doctorId: doctor.id,
+        doctorName: doctor.name,
+        department: doctor.specialization || department || 'General Medicine',
+        date,
+        time,
+        slot: time,
+        token: 'OPD-' + Math.floor(10 + Math.random() * 80),
+        status: 'confirmed',
+        isDemo: true,
+        createdAt: new Date().toISOString()
+      };
+      return res.status(201).json({
+        success: true,
+        simulated: true,
+        isDemo: true,
+        appointment: demoApt,
+        token: demoApt.token,
+        emailStatus: { success: true, simulated: true, message: 'Demo mode: Email confirmation simulated' }
+      });
     }
 
     const prof = await dbAdapter.getProfile();
@@ -2084,6 +2308,60 @@ app.get('/api/medical-records', createAuthorizeRecordAccess(() => dbAdapter), as
     const category = req.query.category;
     const hospital = req.query.hospital;
 
+    if ((req.user && req.user.isDemo) || patientId === 'MV-DEMO-PATIENT') {
+      const demoRecords = [
+        {
+          id: 'rec_demo_1',
+          patientId: 'MV-DEMO-PATIENT',
+          title: 'Complete Blood Count (CBC)',
+          category: 'Hematology',
+          date: '2026-11-25',
+          doctor: 'Dr. Sandeep Mehta',
+          hospital: 'Apollo Hospital Bannerghatta',
+          status: 'Normal',
+          summary: 'Normal WBC count, hemoglobin 13.8 g/dL, platelets adequate.',
+          verified: true
+        },
+        {
+          id: 'rec_demo_2',
+          patientId: 'MV-DEMO-PATIENT',
+          title: 'Comprehensive Metabolic Panel',
+          category: 'Biochemistry',
+          date: '2026-11-20',
+          doctor: 'Dr. Priya Nair',
+          hospital: 'Metropolis Healthcare',
+          status: 'Verified',
+          summary: 'Kidney and liver function tests within optimal reference range.',
+          verified: true
+        },
+        {
+          id: 'rec_demo_3',
+          patientId: 'MV-DEMO-PATIENT',
+          title: 'Cardiology Consultation & ECG',
+          category: 'Diagnostic Cardiology',
+          date: '2026-11-15',
+          doctor: 'Dr. Sandeep Mehta',
+          hospital: 'Apollo Hospital Bannerghatta',
+          status: 'Normal Sinus Rhythm',
+          summary: 'Resting ECG shows normal sinus rhythm. No ischemic ST changes.',
+          verified: true
+        },
+        {
+          id: 'rec_demo_4',
+          patientId: 'MV-DEMO-PATIENT',
+          title: 'Digital Prescription — Amoxicillin & Paracetamol',
+          category: 'Prescription',
+          date: '2026-11-10',
+          doctor: 'Dr. Anita Desai',
+          hospital: 'Manipal Hospital',
+          status: 'Archived',
+          summary: 'Completed 5-day course for mild upper respiratory tract infection.',
+          verified: true
+        }
+      ];
+      return res.json(demoRecords);
+    }
+
     let records = await dbAdapter.medicalRecords.find(r => {
       let match = true;
       if (patientId) {
@@ -2241,6 +2519,24 @@ app.get('/api/orders', async (req, res) => {
 app.post('/api/orders', async (req, res) => {
   try {
     const { items, totalPrice, paymentMethod, address, insuranceClaimed, patientId, prescriptionUploaded, prescriptionId, hospitalId, pharmacyId } = req.body;
+    
+    if ((req.user && req.user.isDemo) || patientId === 'MV-DEMO-PATIENT') {
+      return res.json({
+        success: true,
+        simulated: true,
+        isDemo: true,
+        order: {
+          id: 'ord_demo_' + Math.floor(1000 + Math.random() * 9000),
+          patientId: 'MV-DEMO-PATIENT',
+          status: 'Order Placed (Demo Simulation)',
+          eta: '30 mins (Simulated)',
+          totalPrice: totalPrice || 0,
+          paymentMethod: 'Demo Sandbox'
+        },
+        message: 'Order placed in Demo Sandbox mode. No financial charge incurred.'
+      });
+    }
+
     const prof = await dbAdapter.getProfile();
     const pid = patientId || (prof ? prof.patientId || 'MV-DEMO-001' : 'MV-DEMO-001');
 
@@ -2325,6 +2621,24 @@ app.get('/api/sos-alerts', async (req, res) => {
 app.post('/api/sos', async (req, res) => {
   try {
     const { coords, note } = req.body;
+    
+    if (req.user && req.user.isDemo) {
+      return res.status(201).json({
+        success: true,
+        simulated: true,
+        isDemo: true,
+        sos: {
+          id: 'sos_demo_' + Date.now(),
+          patientName: 'Demo Patient',
+          status: 'Simulated SOS Active / Demonstration Mode',
+          note: note || 'Demo SOS trigger',
+          coords: coords || [12.9279, 77.6830],
+          time: new Date().toLocaleTimeString(),
+          createdAt: new Date().toISOString()
+        }
+      });
+    }
+
     const prof = await dbAdapter.getProfile();
     const newSOS = {
       id: 'sos_' + Date.now(),
@@ -6858,6 +7172,67 @@ app.get('/api/patient/dashboard-data', async (req, res) => {
       }
     }
 
+    const isDemo = (req.user && req.user.isDemo) || patientId === 'MV-DEMO-PATIENT';
+    if (isDemo) {
+      const verifiedHospitals = (await dbAdapter.hospitals.find(h => h.verified)) || [];
+      const pharmacyHighlights = (await dbAdapter.medicines.find(m => (m.discount || 0) >= 20 || m.isGenericAlternative)) || [];
+
+      return res.json({
+        success: true,
+        isDemo: true,
+        patient: {
+          id: req.user ? req.user.id : 'usr_demo_patient',
+          patientId: 'MV-DEMO-PATIENT',
+          name: 'Demo Patient',
+          email: 'demo.patient@mediverse.local',
+          phone: '+91 98000 00000',
+          age: 32,
+          gender: 'Female',
+          bloodGroup: 'B +ve',
+          isDemo: true,
+          demoLabel: 'SYNTHETIC DEMO PATIENT - NOT A REAL INDIVIDUAL'
+        },
+        activeAppointment: {
+          id: 'apt_demo_01',
+          token: 'OPD-07',
+          doctorName: 'Dr. Sandeep Mehta',
+          department: 'Cardiology',
+          hospitalName: 'Apollo Hospital Bannerghatta',
+          slot: '10:30 AM',
+          appointmentDate: 'Today',
+          appointmentTime: '10:30 AM',
+          status: 'confirmed',
+          queueStatus: 'CALLED'
+        },
+        activeToken: {
+          tokenNumber: 'OPD-07',
+          patientName: 'Demo Patient',
+          doctorName: 'Dr. Sandeep Mehta',
+          department: 'Cardiology',
+          status: 'CALLED',
+          estimatedWaitTimeMinutes: 5,
+          currentTokenServing: 'OPD-06'
+        },
+        notifications: [
+          { id: 'notif_demo_1', title: 'Consultation Room Ready', message: 'Dr. Sandeep Mehta is now calling Token OPD-07 at Consultation Room 3B.', createdAt: new Date().toISOString(), type: 'alert', read: false },
+          { id: 'notif_demo_2', title: 'Lab Results Available', message: 'Your Complete Blood Count (CBC) report has been verified by Metropolis Labs.', createdAt: new Date(Date.now() - 3600000).toISOString(), type: 'info', read: true },
+          { id: 'notif_demo_3', title: 'Prescription Ready', message: 'Digital prescription filed by Dr. Priya Nair is available in your Health Vault.', createdAt: new Date(Date.now() - 7200000).toISOString(), type: 'success', read: true }
+        ],
+        recentLabReports: [
+          { id: 'rec_demo_1', title: 'Complete Blood Count (CBC)', category: 'Hematology', date: '2026-11-25', status: 'Normal', hospital: 'Metropolis Healthcare' },
+          { id: 'rec_demo_2', title: 'Comprehensive Metabolic Panel', category: 'Biochemistry', date: '2026-11-20', status: 'Verified', hospital: 'Apollo Indiranagar' }
+        ],
+        nearbyVerifiedHospitals: verifiedHospitals.slice(0, 4),
+        pharmacyHighlights: pharmacyHighlights.slice(0, 3),
+        recordsSummary: {
+          totalRecords: 4,
+          labReports: 2,
+          prescriptions: 2,
+          latestDate: '2026-11-25'
+        }
+      });
+    }
+
     const isAarav = (patientId === 'MV-DEMO-001' || patientId === 'MV-99201' || patientId === 'pat_1' || patientId === 'usr_demo_pat_1') && 
                     (!req.user || req.user.id === 'usr_demo_pat_1' || req.user.email === 'aarav@demo.mediverse.in');
 
@@ -7080,7 +7455,8 @@ app.post('/api/auth/firebase-session', async (req, res) => {
     // 1) Cryptographically verified email (emailVerified === true)
     // 2) Cryptographically verified phone number from Firebase Phone Auth (phoneFromToken)
     if (!user && email) {
-      const match = await dbAdapter.users.findOne(u => u.email && u.email.toLowerCase() === email);
+      const allMatches = (await dbAdapter.users.find(u => u.email && u.email.toLowerCase() === email)) || [];
+      const match = allMatches.find(u => u.patientId === 'MV-DEMO-001' || u.id === 'usr_demo_pat_1' || (u.isDemo && u.patientId)) || allMatches[0];
       if (match) {
         if (emailVerified) {
           user = match;

@@ -665,6 +665,122 @@
       "consentStatus": "AUTHORIZED",
       "createdAt": "2026-11-26T10:01:08.272Z",
       "updatedAt": "2026-11-26T10:01:08.272Z"
+    },
+    {
+      "id": "fam_1795761168280_669",
+      "patientId": "MV-FAM-4500",
+      "ownerUid": "usr_1795761168244_3955",
+      "primaryPatientId": "MV-50319",
+      "name": "Lakshmi",
+      "relation": "Spouse",
+      "dateOfBirth": "1985-05-15",
+      "dob": "1985-05-15",
+      "age": 41,
+      "gender": "Female",
+      "bloodGroup": "B +ve",
+      "phone": "+91 9876543211",
+      "allergies": "",
+      "conditions": "None",
+      "chronicConditions": "None",
+      "emergencyContact": {
+        "name": "sairam",
+        "phone": "+919915443355"
+      },
+      "medicalHistory": "",
+      "accessPermissions": {
+        "canViewRecords": true,
+        "canBookAppointments": true
+      },
+      "consentStatus": "AUTHORIZED",
+      "createdAt": "2026-11-27T06:32:48.280Z",
+      "updatedAt": "2026-11-27T06:32:48.280Z"
+    },
+    {
+      "id": "fam_1795761265912_442",
+      "patientId": "MV-FAM-1819",
+      "ownerUid": "usr_1795761265877_8079",
+      "primaryPatientId": "MV-82386",
+      "name": "Lakshmi",
+      "relation": "Spouse",
+      "dateOfBirth": "1985-05-15",
+      "dob": "1985-05-15",
+      "age": 41,
+      "gender": "Female",
+      "bloodGroup": "B +ve",
+      "phone": "+91 9876543211",
+      "allergies": "",
+      "conditions": "None",
+      "chronicConditions": "None",
+      "emergencyContact": {
+        "name": "sairam",
+        "phone": "+919217032281"
+      },
+      "medicalHistory": "",
+      "accessPermissions": {
+        "canViewRecords": true,
+        "canBookAppointments": true
+      },
+      "consentStatus": "AUTHORIZED",
+      "createdAt": "2026-11-27T06:34:25.912Z",
+      "updatedAt": "2026-11-27T06:34:25.912Z"
+    },
+    {
+      "id": "fam_1795761367015_850",
+      "patientId": "MV-FAM-7034",
+      "ownerUid": "usr_1795761366963_567",
+      "primaryPatientId": "MV-18612",
+      "name": "Lakshmi",
+      "relation": "Spouse",
+      "dateOfBirth": "1985-05-15",
+      "dob": "1985-05-15",
+      "age": 41,
+      "gender": "Female",
+      "bloodGroup": "B +ve",
+      "phone": "+91 9876543211",
+      "allergies": "",
+      "conditions": "None",
+      "chronicConditions": "None",
+      "emergencyContact": {
+        "name": "sairam",
+        "phone": "+919762133673"
+      },
+      "medicalHistory": "",
+      "accessPermissions": {
+        "canViewRecords": true,
+        "canBookAppointments": true
+      },
+      "consentStatus": "AUTHORIZED",
+      "createdAt": "2026-11-27T06:36:07.015Z",
+      "updatedAt": "2026-11-27T06:36:07.015Z"
+    },
+    {
+      "id": "fam_1795761451092_583",
+      "patientId": "MV-FAM-7297",
+      "ownerUid": "usr_1795761451056_3868",
+      "primaryPatientId": "MV-16679",
+      "name": "Lakshmi",
+      "relation": "Spouse",
+      "dateOfBirth": "1985-05-15",
+      "dob": "1985-05-15",
+      "age": 41,
+      "gender": "Female",
+      "bloodGroup": "B +ve",
+      "phone": "+91 9876543211",
+      "allergies": "",
+      "conditions": "None",
+      "chronicConditions": "None",
+      "emergencyContact": {
+        "name": "sairam",
+        "phone": "+919735123147"
+      },
+      "medicalHistory": "",
+      "accessPermissions": {
+        "canViewRecords": true,
+        "canBookAppointments": true
+      },
+      "consentStatus": "AUTHORIZED",
+      "createdAt": "2026-11-27T06:37:31.092Z",
+      "updatedAt": "2026-11-27T06:37:31.092Z"
     }
   ],
   "hospitals": [
@@ -789,11 +905,11 @@
       "resources": {
         "icuBeds": {
           "total": 45,
-          "available": 2
+          "available": 4
         },
         "generalBeds": {
           "total": 200,
-          "available": 37
+          "available": 33
         },
         "ventilatorBeds": {
           "total": 25,
@@ -805,9 +921,9 @@
         },
         "emergencyBeds": {
           "total": 15,
-          "available": 3
+          "available": 11
         },
-        "oxygenCylinders": 39,
+        "oxygenCylinders": 40,
         "oxygenConcentrators": 45,
         "mriSlots": 3,
         "ctScanSlots": 5,
@@ -835,7 +951,7 @@
       "verifiedBadge": "NABH Accredited & State Verified",
       "operatingStatus": "OPERATIONAL",
       "emergencyConfirmed": true,
-      "updatedAt": "2026-11-26T10:02:33.993Z"
+      "updatedAt": "2026-11-27T06:41:24.487Z"
     },
     {
       "id": "hosp_2",
@@ -862,11 +978,11 @@
       "resources": {
         "icuBeds": {
           "total": 30,
-          "available": 11
+          "available": 16
         },
         "generalBeds": {
           "total": 500,
-          "available": 153
+          "available": 160
         },
         "ventilatorBeds": {
           "total": 15,
@@ -878,9 +994,9 @@
         },
         "emergencyBeds": {
           "total": 30,
-          "available": 14
+          "available": 18
         },
-        "oxygenCylinders": 320,
+        "oxygenCylinders": 315,
         "oxygenConcentrators": 90,
         "mriSlots": 1,
         "ctScanSlots": 2,
@@ -906,7 +1022,7 @@
       "verifiedBadge": "Govt Medical College Verified",
       "operatingStatus": "OPERATIONAL",
       "emergencyConfirmed": true,
-      "updatedAt": "2026-11-26T10:01:44.922Z"
+      "updatedAt": "2026-11-27T06:41:03.464Z"
     },
     {
       "id": "hosp_3",
@@ -932,11 +1048,11 @@
       "resources": {
         "icuBeds": {
           "total": 35,
-          "available": 3
+          "available": 7
         },
         "generalBeds": {
           "total": 120,
-          "available": 60
+          "available": 64
         },
         "ventilatorBeds": {
           "total": 20,
@@ -950,7 +1066,7 @@
           "total": 10,
           "available": 1
         },
-        "oxygenCylinders": 169,
+        "oxygenCylinders": 168,
         "oxygenConcentrators": 30,
         "mriSlots": 4,
         "ctScanSlots": 4,
@@ -977,7 +1093,7 @@
       "verifiedBadge": "NABH Super Speciality Verified",
       "operatingStatus": "OPERATIONAL",
       "emergencyConfirmed": true,
-      "updatedAt": "2026-11-26T10:02:48.003Z"
+      "updatedAt": "2026-11-27T06:39:53.392Z"
     },
     {
       "id": "hosp_66",
@@ -1005,15 +1121,15 @@
         },
         "icuBeds": {
           "total": 18,
-          "available": 7
+          "available": 0
         },
         "emergencyBeds": {
           "total": 15,
-          "available": 3
+          "available": 1
         },
-        "oxygenCylinders": 45
+        "oxygenCylinders": 47
       },
-      "updatedAt": "2026-11-26T10:02:40.998Z"
+      "updatedAt": "2026-11-27T06:39:25.366Z"
     },
     {
       "id": "hosp_73",
@@ -1037,20 +1153,20 @@
       "resources": {
         "generalBeds": {
           "total": 120,
-          "available": 45
+          "available": 46
         },
         "icuBeds": {
           "total": 18,
-          "available": 0
+          "available": 1
         },
         "emergencyBeds": {
           "total": 15,
-          "available": 10
+          "available": 7
         },
-        "oxygenCylinders": 48
+        "oxygenCylinders": 62
       },
       "createdAt": "2026-11-19T18:44:59.556Z",
-      "updatedAt": "2026-11-26T09:59:34.413Z"
+      "updatedAt": "2026-11-27T06:40:56.458Z"
     }
   ],
   "doctors": [
@@ -1170,13 +1286,13 @@
       "workingHours": "09:00 AM - 04:00 PM",
       "availability": "Available Today",
       "nextSlot": "Tomorrow 10:15 AM",
-      "patientsWaiting": 54,
+      "patientsWaiting": 52,
       "queue": [
         "Aarav S.",
         "Raman D.",
         "Mohit K."
       ],
-      "updatedAt": "2026-11-26T10:02:34.007Z"
+      "updatedAt": "2026-11-27T06:41:24.499Z"
     },
     {
       "id": "doc_2",
@@ -1229,11 +1345,11 @@
       "workingHours": "08:00 AM - 02:00 PM",
       "availability": "Available Today",
       "nextSlot": "Today 11:30 AM",
-      "patientsWaiting": 26,
+      "patientsWaiting": 24,
       "queue": [
         "Live Patient Queue - 14 in waiting"
       ],
-      "updatedAt": "2026-11-26T10:01:44.936Z"
+      "updatedAt": "2026-11-27T06:41:03.477Z"
     },
     {
       "id": "doc_4",
@@ -1257,11 +1373,11 @@
       "workingHours": "11:00 AM - 06:00 PM",
       "availability": "Available Today",
       "nextSlot": "Today 02:00 PM",
-      "patientsWaiting": 18,
+      "patientsWaiting": 9,
       "queue": [
         "Neelam G."
       ],
-      "updatedAt": "2026-11-26T10:02:48.016Z"
+      "updatedAt": "2026-11-27T06:39:53.405Z"
     },
     {
       "id": "doc_1795101180257",
@@ -1274,10 +1390,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 8,
+      "patientsWaiting": 21,
       "verified": true,
       "createdAt": "2026-11-19T15:13:00.257Z",
-      "updatedAt": "2026-11-26T10:02:34.035Z"
+      "updatedAt": "2026-11-27T06:41:24.525Z"
     },
     {
       "id": "doc_1795101180257",
@@ -1290,7 +1406,7 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 8,
+      "patientsWaiting": 21,
       "verified": true,
       "createdAt": "2026-11-19T15:13:00.257Z"
     },
@@ -1305,10 +1421,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 18,
+      "patientsWaiting": 37,
       "verified": true,
       "createdAt": "2026-11-19T15:14:55.515Z",
-      "updatedAt": "2026-11-26T10:02:34.061Z"
+      "updatedAt": "2026-11-27T06:41:24.548Z"
     },
     {
       "id": "doc_1795101295515",
@@ -1321,7 +1437,7 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 18,
+      "patientsWaiting": 37,
       "verified": true,
       "createdAt": "2026-11-19T15:14:55.515Z"
     },
@@ -1336,10 +1452,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 24,
+      "patientsWaiting": 33,
       "verified": true,
       "createdAt": "2026-11-19T15:17:56.755Z",
-      "updatedAt": "2026-11-26T10:02:34.075Z"
+      "updatedAt": "2026-11-27T06:41:24.561Z"
     },
     {
       "id": "doc_1795101522594",
@@ -1352,10 +1468,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 31,
+      "patientsWaiting": 28,
       "verified": true,
       "createdAt": "2026-11-19T15:18:42.594Z",
-      "updatedAt": "2026-11-26T10:02:34.089Z"
+      "updatedAt": "2026-11-27T06:41:24.574Z"
     },
     {
       "id": "doc_1795102546428",
@@ -1368,10 +1484,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 21,
+      "patientsWaiting": 31,
       "verified": true,
       "createdAt": "2026-11-19T15:35:46.429Z",
-      "updatedAt": "2026-11-26T10:02:34.102Z"
+      "updatedAt": "2026-11-27T06:41:24.588Z"
     },
     {
       "id": "doc_1795105921547",
@@ -1384,10 +1500,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 18,
+      "patientsWaiting": 6,
       "verified": true,
       "createdAt": "2026-11-19T16:32:01.547Z",
-      "updatedAt": "2026-11-26T10:02:34.115Z"
+      "updatedAt": "2026-11-27T06:41:24.602Z"
     },
     {
       "id": "doc_1795107778391",
@@ -1400,10 +1516,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 1,
+      "patientsWaiting": 4,
       "verified": true,
       "createdAt": "2026-11-19T17:02:58.391Z",
-      "updatedAt": "2026-11-26T10:02:34.127Z"
+      "updatedAt": "2026-11-27T06:41:24.617Z"
     },
     {
       "id": "doc_1795109150276",
@@ -1416,10 +1532,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 12,
+      "patientsWaiting": 8,
       "verified": true,
       "createdAt": "2026-11-19T17:25:50.276Z",
-      "updatedAt": "2026-11-26T10:02:34.141Z"
+      "updatedAt": "2026-11-27T06:41:24.630Z"
     },
     {
       "id": "doc_1795110591157",
@@ -1432,10 +1548,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 13,
+      "patientsWaiting": 10,
       "verified": true,
       "createdAt": "2026-11-19T17:49:51.157Z",
-      "updatedAt": "2026-11-26T10:02:34.155Z"
+      "updatedAt": "2026-11-27T06:41:24.645Z"
     },
     {
       "id": "doc_1795112536254",
@@ -1448,10 +1564,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 10,
+      "patientsWaiting": 6,
       "verified": true,
       "createdAt": "2026-11-19T18:22:16.254Z",
-      "updatedAt": "2026-11-26T10:02:34.169Z"
+      "updatedAt": "2026-11-27T06:41:24.658Z"
     },
     {
       "id": "doc_1795114217479",
@@ -1464,10 +1580,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 14,
+      "patientsWaiting": 21,
       "verified": true,
       "createdAt": "2026-11-19T18:50:17.479Z",
-      "updatedAt": "2026-11-26T10:02:34.183Z"
+      "updatedAt": "2026-11-27T06:41:24.672Z"
     },
     {
       "id": "doc_1795168153235",
@@ -1480,10 +1596,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 7,
+      "patientsWaiting": 17,
       "verified": true,
       "createdAt": "2026-11-20T09:49:13.235Z",
-      "updatedAt": "2026-11-26T10:02:34.195Z"
+      "updatedAt": "2026-11-27T06:41:24.685Z"
     },
     {
       "id": "doc_1795168522907",
@@ -1496,10 +1612,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 36,
+      "patientsWaiting": 48,
       "verified": true,
       "createdAt": "2026-11-20T09:55:22.907Z",
-      "updatedAt": "2026-11-26T10:02:34.209Z"
+      "updatedAt": "2026-11-27T06:41:24.697Z"
     },
     {
       "id": "doc_1795169894126",
@@ -1512,10 +1628,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 15,
+      "patientsWaiting": 23,
       "verified": true,
       "createdAt": "2026-11-20T10:18:14.126Z",
-      "updatedAt": "2026-11-26T10:02:34.223Z"
+      "updatedAt": "2026-11-27T06:41:24.709Z"
     },
     {
       "id": "doc_1795171873617",
@@ -1531,7 +1647,7 @@
       "patientsWaiting": 4,
       "verified": true,
       "createdAt": "2026-11-20T10:51:13.617Z",
-      "updatedAt": "2026-11-26T10:02:34.236Z"
+      "updatedAt": "2026-11-27T06:41:24.722Z"
     },
     {
       "id": "doc_1795172718378",
@@ -1544,10 +1660,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 12,
+      "patientsWaiting": 5,
       "verified": true,
       "createdAt": "2026-11-20T11:05:18.378Z",
-      "updatedAt": "2026-11-26T10:02:34.250Z"
+      "updatedAt": "2026-11-27T06:41:24.735Z"
     },
     {
       "id": "doc_1795175519711",
@@ -1560,10 +1676,10 @@
       "consultationFee": 900,
       "workingHours": "10:00 AM - 03:00 PM",
       "availability": "Available Today",
-      "patientsWaiting": 15,
+      "patientsWaiting": 18,
       "verified": true,
       "createdAt": "2026-11-20T11:51:59.711Z",
-      "updatedAt": "2026-11-26T10:02:34.264Z"
+      "updatedAt": "2026-11-27T06:41:24.747Z"
     }
   ],
   "medicines": [
@@ -9117,7 +9233,7 @@
         }
       ],
       "completedToday": 25,
-      "updatedAt": "2026-11-26T10:00:13.474Z"
+      "updatedAt": "2026-11-27T06:38:08.289Z"
     },
     "doc_2": {
       "doctorId": "doc_2",
@@ -9673,7 +9789,7 @@
         }
       ],
       "completedToday": 8,
-      "updatedAt": "2026-11-26T10:00:13.492Z"
+      "updatedAt": "2026-11-27T06:38:08.307Z"
     },
     "doc_3": {
       "doctorId": "doc_3",
@@ -9732,7 +9848,7 @@
         }
       ],
       "completedToday": 8,
-      "updatedAt": "2026-11-26T10:00:13.511Z"
+      "updatedAt": "2026-11-27T06:38:08.319Z"
     },
     "doc_4": {
       "doctorId": "doc_4",
@@ -9743,7 +9859,7 @@
       "currentInCabin": null,
       "queue": [],
       "completedToday": 8,
-      "updatedAt": "2026-11-26T10:00:13.526Z"
+      "updatedAt": "2026-11-27T06:38:08.331Z"
     },
     "doc_demo_1": {
       "id": "doc_demo_1",
@@ -9835,6 +9951,3848 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "audit_1795761557502_5697",
+      "timestamp": "2026-11-27T06:39:17.502Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "usr_demo_1795761557443",
+        "role": "PATIENT",
+        "name": "Demo Patient"
+      },
+      "targetPatientId": "MV-DEMO-PATIENT",
+      "targetId": "MV-DEMO-PATIENT",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "GRANTED",
+      "reason": "Self-patient authorized access to personal health vault",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761557443_1507",
+      "timestamp": "2026-11-27T06:39:17.443Z",
+      "eventType": "DEMO_SESSION_CREATED",
+      "actor": {
+        "id": "usr_demo_1795761557443",
+        "role": "PATIENT",
+        "name": "Demo Patient"
+      },
+      "targetPatientId": "MV-DEMO-PATIENT",
+      "targetId": "MV-DEMO-PATIENT",
+      "resource": "demo-sandbox",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Instant demo access session granted for review / hackathon evaluation",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761507618_5638",
+      "timestamp": "2026-11-27T06:38:27.618Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "anonymous",
+        "role": "UNKNOWN",
+        "name": "Anonymous"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "DENIED",
+      "reason": "Unauthenticated access attempt",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761453886_3003",
+      "timestamp": "2026-11-27T06:37:33.886Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "usr_demo_1795761453870",
+        "role": "PATIENT",
+        "name": "Demo Patient"
+      },
+      "targetPatientId": "MV-DEMO-PATIENT",
+      "targetId": "MV-DEMO-PATIENT",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "GRANTED",
+      "reason": "Self-patient authorized access to personal health vault",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761453870_2161",
+      "timestamp": "2026-11-27T06:37:33.870Z",
+      "eventType": "DEMO_SESSION_CREATED",
+      "actor": {
+        "id": "usr_demo_1795761453870",
+        "role": "PATIENT",
+        "name": "Demo Patient"
+      },
+      "targetPatientId": "MV-DEMO-PATIENT",
+      "targetId": "MV-DEMO-PATIENT",
+      "resource": "demo-sandbox",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Instant demo access session granted for review / hackathon evaluation",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761453750_5644",
+      "timestamp": "2026-11-27T06:37:33.750Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "anonymous",
+        "role": "UNKNOWN",
+        "name": "Anonymous"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "DENIED",
+      "reason": "Unauthenticated access attempt",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761453740_6186",
+      "timestamp": "2026-11-27T06:37:33.740Z",
+      "eventType": "USER_LOGOUT",
+      "actor": {
+        "id": "usr_test_pat_99",
+        "role": "PATIENT",
+        "name": "Vikram Malhotra"
+      },
+      "targetPatientId": "MV-99001",
+      "targetId": "MV-99001",
+      "resource": "auth-session",
+      "action": "LOGOUT",
+      "decision": "GRANTED",
+      "reason": "Server-side session invalidated and secure cookies cleared",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761453725_1198",
+      "timestamp": "2026-11-27T06:37:33.725Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_test_pat_99",
+        "role": "PATIENT",
+        "name": "Vikram Malhotra"
+      },
+      "targetPatientId": "MV-99001",
+      "targetId": "MV-99001",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session rotated successfully on authentication",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761453713_8372",
+      "timestamp": "2026-11-27T06:37:33.713Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_test_pat_99",
+        "role": "PATIENT",
+        "name": "Vikram Malhotra"
+      },
+      "targetPatientId": "MV-99001",
+      "targetId": "MV-99001",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "New session established",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761453402_7599",
+      "timestamp": "2026-11-27T06:37:33.402Z",
+      "eventType": "LOGIN_FAILED",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "nobody@nowhere.test"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-login",
+      "action": "AUTHENTICATE",
+      "decision": "DENIED",
+      "reason": "No account found with provided credentials",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761453393_4177",
+      "timestamp": "2026-11-27T06:37:33.393Z",
+      "eventType": "LOGIN_FAILED",
+      "actor": {
+        "id": "usr_1795761453303_4853",
+        "role": "PATIENT",
+        "name": "Test User 1795761453238"
+      },
+      "targetPatientId": "MV-22365",
+      "targetId": "MV-22365",
+      "resource": "auth-login",
+      "action": "AUTHENTICATE",
+      "decision": "DENIED",
+      "reason": "Incorrect password",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761453318_2217",
+      "timestamp": "2026-11-27T06:37:33.318Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761453303_4853",
+        "role": "PATIENT",
+        "name": "Test User 1795761453238"
+      },
+      "targetPatientId": "MV-22365",
+      "targetId": "MV-22365",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761453318_5360",
+      "timestamp": "2026-11-27T06:37:33.318Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761453303_4853",
+        "role": "PATIENT",
+        "name": "Test User 1795761453238"
+      },
+      "targetPatientId": "MV-22365",
+      "targetId": "MV-22365",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-22365",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-22365",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761453236_8457",
+      "timestamp": "2026-11-27T06:37:33.236Z",
+      "eventType": "LOGIN_SUCCESS",
+      "actor": {
+        "id": "usr_1795761453156_9100",
+        "role": "PATIENT",
+        "name": "Test User 1795761453099"
+      },
+      "targetPatientId": "MV-68314",
+      "targetId": "MV-68314",
+      "resource": "auth-login",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Email+password authentication successful",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761453170_7383",
+      "timestamp": "2026-11-27T06:37:33.170Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761453156_9100",
+        "role": "PATIENT",
+        "name": "Test User 1795761453099"
+      },
+      "targetPatientId": "MV-68314",
+      "targetId": "MV-68314",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761453170_1623",
+      "timestamp": "2026-11-27T06:37:33.170Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761453156_9100",
+        "role": "PATIENT",
+        "name": "Test User 1795761453099"
+      },
+      "targetPatientId": "MV-68314",
+      "targetId": "MV-68314",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-68314",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-68314",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761453064_4897",
+      "timestamp": "2026-11-27T06:37:33.064Z",
+      "eventType": "REGISTRATION_DUPLICATE_PHONE",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "+919761452979"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "DENIED",
+      "reason": "Duplicate phone number",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761453054_4901",
+      "timestamp": "2026-11-27T06:37:33.054Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761453039_1803",
+        "role": "PATIENT",
+        "name": "Test User 1795761452979"
+      },
+      "targetPatientId": "MV-32435",
+      "targetId": "MV-32435",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761453054_4019",
+      "timestamp": "2026-11-27T06:37:33.054Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761453039_1803",
+        "role": "PATIENT",
+        "name": "Test User 1795761452979"
+      },
+      "targetPatientId": "MV-32435",
+      "targetId": "MV-32435",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-32435",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-32435",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761452978_2454",
+      "timestamp": "2026-11-27T06:37:32.978Z",
+      "eventType": "REGISTRATION_DUPLICATE_EMAIL",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "test_1795761452888@mediverse.test"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "DENIED",
+      "reason": "Duplicate email address",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761452968_3266",
+      "timestamp": "2026-11-27T06:37:32.968Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761452954_892",
+        "role": "PATIENT",
+        "name": "Test User 1795761452888"
+      },
+      "targetPatientId": "MV-35516",
+      "targetId": "MV-35516",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761452968_1256",
+      "timestamp": "2026-11-27T06:37:32.968Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761452954_892",
+        "role": "PATIENT",
+        "name": "Test User 1795761452888"
+      },
+      "targetPatientId": "MV-35516",
+      "targetId": "MV-35516",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-35516",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-35516",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761452870_9793",
+      "timestamp": "2026-11-27T06:37:32.870Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761452858_1059",
+        "role": "PATIENT",
+        "name": "Test User 1795761452783"
+      },
+      "targetPatientId": "MV-41079",
+      "targetId": "MV-41079",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761452870_3221",
+      "timestamp": "2026-11-27T06:37:32.870Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761452858_1059",
+        "role": "PATIENT",
+        "name": "Test User 1795761452783"
+      },
+      "targetPatientId": "MV-41079",
+      "targetId": "MV-41079",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-41079",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-41079",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761452683_8698",
+      "timestamp": "2026-11-27T06:37:32.683Z",
+      "eventType": "PASSWORD_RESET_REQUESTED",
+      "actor": {
+        "id": "fb_aarav_1795761451529",
+        "role": "PATIENT",
+        "name": "Aarav Sharma"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "auth-password-reset",
+      "action": "RESET_REQUEST",
+      "decision": "GRANTED",
+      "reason": "Password reset instructions requested for email: aarav.sharma@email.com",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451563_9757",
+      "timestamp": "2026-11-27T06:37:31.563Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "fb_aarav_1795761451529",
+        "role": "PATIENT",
+        "name": "Aarav Sharma"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "GRANTED",
+      "reason": "Self-patient authorized access to personal health vault",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451553_123",
+      "timestamp": "2026-11-27T06:37:31.553Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_aarav_1795761451529",
+        "role": "PATIENT",
+        "name": "Aarav Sharma"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_aarav_1795761451529",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_aarav_1795761451529",
+        "role": "PATIENT",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_aarav_1795761451529",
+        "role": "PATIENT",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761451553_5536",
+      "timestamp": "2026-11-27T06:37:31.553Z",
+      "eventType": "MEDICAL_PROFILE_SECURELY_LINKED",
+      "actor": {
+        "id": "fb_aarav_1795761451529",
+        "role": "PATIENT",
+        "name": "Aarav Sharma"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "auth-profile-link",
+      "action": "LINK",
+      "decision": "GRANTED",
+      "reason": "Existing clinical profile securely linked after email verification: aarav.sharma@email.com",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451528_1755",
+      "timestamp": "2026-11-27T06:37:31.528Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_unverified_1795761451453",
+        "role": "PATIENT",
+        "name": "Imposter Unverified"
+      },
+      "targetPatientId": "MV-79279",
+      "targetId": "MV-79279",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_unverified_1795761451453",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_unverified_1795761451453",
+        "role": "PATIENT",
+        "emailVerified": false
+      },
+      "metadata": {
+        "uid": "fb_unverified_1795761451453",
+        "role": "PATIENT",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761451453_7357",
+      "timestamp": "2026-11-27T06:37:31.453Z",
+      "eventType": "PROFILE_LINK_BLOCKED_UNVERIFIED",
+      "actor": {
+        "id": "fb_unverified_1795761451453",
+        "role": "ANONYMOUS",
+        "name": "Unverified User"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "auth-profile-link",
+      "action": "LINK",
+      "decision": "DENIED",
+      "reason": "Profile linking blocked: Email aarav.sharma@email.com has not completed secure verification",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451451_3449",
+      "timestamp": "2026-11-27T06:37:31.451Z",
+      "eventType": "ACCESS_DENIED_ROLE_RESTRICTION",
+      "actor": {
+        "id": "fb_patient_1795761451314",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "/api/admin/overview",
+      "action": "GET",
+      "decision": "DENIED",
+      "reason": "Role 'PATIENT' is not authorized for endpoint /api/admin/overview. Required: [ADMIN, PLATFORM_ADMIN]",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451450_8276",
+      "timestamp": "2026-11-27T06:37:31.450Z",
+      "eventType": "ACCESS_DENIED_ROLE_RESTRICTION",
+      "actor": {
+        "id": "fb_patient_1795761451314",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "/api/doctor/dashboard",
+      "action": "GET",
+      "decision": "DENIED",
+      "reason": "Role 'PATIENT' is not authorized for endpoint /api/doctor/dashboard. Required: [DOCTOR]",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451437_2819",
+      "timestamp": "2026-11-27T06:37:31.437Z",
+      "eventType": "ACCESS_DENIED_ROLE_RESTRICTION",
+      "actor": {
+        "id": "fb_patient_1795761451314",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "/api/hospital/clinic-operations",
+      "action": "GET",
+      "decision": "DENIED",
+      "reason": "Role 'PATIENT' is not authorized for endpoint /api/hospital/clinic-operations. Required: [HOSPITAL_ADMIN]",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451433_4412",
+      "timestamp": "2026-11-27T06:37:31.433Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_doc_1795761451342",
+        "role": "DOCTOR",
+        "name": "Dr. Test Candidate"
+      },
+      "targetPatientId": "MV-20673",
+      "targetId": "MV-20673",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_doc_1795761451342",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_doc_1795761451342",
+        "role": "DOCTOR",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_doc_1795761451342",
+        "role": "DOCTOR",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761451423_404",
+      "timestamp": "2026-11-27T06:37:31.423Z",
+      "eventType": "ROLE_APPROVED",
+      "actor": {
+        "id": "fb_admin_1795761451365",
+        "role": "ADMIN",
+        "name": "System Administrator"
+      },
+      "targetPatientId": "MV-20673",
+      "targetId": "MV-20673",
+      "resource": "admin-role-approval",
+      "action": "APPROVE",
+      "decision": "GRANTED",
+      "reason": "Approved role DOCTOR for user Dr. Test Candidate",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451395_1147",
+      "timestamp": "2026-11-27T06:37:31.395Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_admin_1795761451365",
+        "role": "ADMIN",
+        "name": "System Administrator"
+      },
+      "targetPatientId": "MV-76518",
+      "targetId": "MV-76518",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_admin_1795761451365",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_admin_1795761451365",
+        "role": "ADMIN",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_admin_1795761451365",
+        "role": "ADMIN",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761451364_5987",
+      "timestamp": "2026-11-27T06:37:31.364Z",
+      "eventType": "ACCESS_DENIED_ROLE_RESTRICTION",
+      "actor": {
+        "id": "fb_doc_1795761451342",
+        "role": "PATIENT",
+        "name": "Dr. Test Candidate"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "/api/doctor/dashboard",
+      "action": "GET",
+      "decision": "DENIED",
+      "reason": "Role 'PATIENT' is not authorized for endpoint /api/doctor/dashboard. Required: [DOCTOR]",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451355_1638",
+      "timestamp": "2026-11-27T06:37:31.355Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_doc_1795761451342",
+        "role": "PATIENT",
+        "name": "Dr. Test Candidate"
+      },
+      "targetPatientId": "MV-20673",
+      "targetId": "MV-20673",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_doc_1795761451342",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_doc_1795761451342",
+        "role": "PATIENT",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_doc_1795761451342",
+        "role": "PATIENT",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761451329_9189",
+      "timestamp": "2026-11-27T06:37:31.329Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_patient_1795761451314",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": "MV-43298",
+      "targetId": "MV-43298",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_patient_1795761451314",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_patient_1795761451314",
+        "role": "PATIENT",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_patient_1795761451314",
+        "role": "PATIENT",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761451303_6599",
+      "timestamp": "2026-11-27T06:37:31.303Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "anonymous",
+        "role": "UNKNOWN",
+        "name": "Anonymous"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "DENIED",
+      "reason": "Unauthenticated access attempt",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451185_7592",
+      "timestamp": "2026-11-27T06:37:31.185Z",
+      "eventType": "USER_LOGOUT",
+      "actor": {
+        "id": "usr_1795761451056_3868",
+        "role": "PATIENT",
+        "name": "Sairam Kumar"
+      },
+      "targetPatientId": "MV-16679",
+      "targetId": "MV-16679",
+      "resource": "auth-session",
+      "action": "LOGOUT",
+      "decision": "GRANTED",
+      "reason": "Server-side session invalidated and secure cookies cleared",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451167_981",
+      "timestamp": "2026-11-27T06:37:31.167Z",
+      "eventType": "CROSS_PATIENT_ACCESS_BLOCKED",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "anonymous"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "patient-context",
+      "action": "READ",
+      "decision": "DENIED",
+      "reason": "Access evaluation complete",
+      "clientIp": "127.0.0.1",
+      "details": "Blocked unauthorized access to non-family patient profile MV-DEMO-001",
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451153_9707",
+      "timestamp": "2026-11-27T06:37:31.153Z",
+      "eventType": "FAMILY_HEALTH_HISTORY_RECORDED",
+      "actor": {
+        "id": "usr_1795761451056_3868",
+        "role": "PATIENT",
+        "name": "Sairam Kumar"
+      },
+      "targetPatientId": "MV-16679",
+      "targetId": "MV-16679",
+      "resource": "family-health-history",
+      "action": "CREATE",
+      "decision": "GRANTED",
+      "reason": "Recorded family health history: Father - Hypertension",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451130_4402",
+      "timestamp": "2026-11-27T06:37:31.130Z",
+      "eventType": "PATIENT_PROFILE_UPDATED",
+      "actor": {
+        "id": "usr_1795761451056_3868",
+        "role": "PATIENT",
+        "name": "Sairam Kumar"
+      },
+      "targetPatientId": "usr_1795761451056_3868",
+      "targetId": "usr_1795761451056_3868",
+      "resource": "profile-primary",
+      "action": "UPDATE",
+      "decision": "GRANTED",
+      "reason": "Updated personal health profile for Sairam Kumar",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451104_606",
+      "timestamp": "2026-11-27T06:37:31.104Z",
+      "eventType": "FAMILY_MEMBER_CREATED",
+      "actor": {
+        "id": "usr_1795761451056_3868",
+        "role": "PATIENT",
+        "name": "sairam"
+      },
+      "targetPatientId": "MV-FAM-7297",
+      "targetId": "MV-FAM-7297",
+      "resource": "family-management",
+      "action": "CREATE",
+      "decision": "GRANTED",
+      "reason": "Added family member Lakshmi (Spouse) with ID MV-FAM-7297",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451068_3552",
+      "timestamp": "2026-11-27T06:37:31.068Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761451056_3868",
+        "role": "PATIENT",
+        "name": "sairam"
+      },
+      "targetPatientId": "MV-16679",
+      "targetId": "MV-16679",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761451067_1510",
+      "timestamp": "2026-11-27T06:37:31.067Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761451056_3868",
+        "role": "PATIENT",
+        "name": "sairam"
+      },
+      "targetPatientId": "MV-16679",
+      "targetId": "MV-16679",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {
+        "patientId": "MV-16679",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-16679",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761370087_8645",
+      "timestamp": "2026-11-27T06:36:10.087Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "usr_demo_1795761370070",
+        "role": "PATIENT",
+        "name": "Demo Patient"
+      },
+      "targetPatientId": "MV-DEMO-PATIENT",
+      "targetId": "MV-DEMO-PATIENT",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "GRANTED",
+      "reason": "Self-patient authorized access to personal health vault",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761370070_3873",
+      "timestamp": "2026-11-27T06:36:10.070Z",
+      "eventType": "DEMO_SESSION_CREATED",
+      "actor": {
+        "id": "usr_demo_1795761370070",
+        "role": "PATIENT",
+        "name": "Demo Patient"
+      },
+      "targetPatientId": "MV-DEMO-PATIENT",
+      "targetId": "MV-DEMO-PATIENT",
+      "resource": "demo-sandbox",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Instant demo access session granted for review / hackathon evaluation",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761369950_2075",
+      "timestamp": "2026-11-27T06:36:09.950Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "anonymous",
+        "role": "UNKNOWN",
+        "name": "Anonymous"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "DENIED",
+      "reason": "Unauthenticated access attempt",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761369938_7201",
+      "timestamp": "2026-11-27T06:36:09.938Z",
+      "eventType": "USER_LOGOUT",
+      "actor": {
+        "id": "usr_test_pat_99",
+        "role": "PATIENT",
+        "name": "Vikram Malhotra"
+      },
+      "targetPatientId": "MV-99001",
+      "targetId": "MV-99001",
+      "resource": "auth-session",
+      "action": "LOGOUT",
+      "decision": "GRANTED",
+      "reason": "Server-side session invalidated and secure cookies cleared",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761369924_1304",
+      "timestamp": "2026-11-27T06:36:09.924Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_test_pat_99",
+        "role": "PATIENT",
+        "name": "Vikram Malhotra"
+      },
+      "targetPatientId": "MV-99001",
+      "targetId": "MV-99001",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session rotated successfully on authentication",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761369913_7845",
+      "timestamp": "2026-11-27T06:36:09.913Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_test_pat_99",
+        "role": "PATIENT",
+        "name": "Vikram Malhotra"
+      },
+      "targetPatientId": "MV-99001",
+      "targetId": "MV-99001",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "New session established",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761369592_7081",
+      "timestamp": "2026-11-27T06:36:09.592Z",
+      "eventType": "LOGIN_FAILED",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "nobody@nowhere.test"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-login",
+      "action": "AUTHENTICATE",
+      "decision": "DENIED",
+      "reason": "No account found with provided credentials",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761369578_6232",
+      "timestamp": "2026-11-27T06:36:09.578Z",
+      "eventType": "LOGIN_FAILED",
+      "actor": {
+        "id": "usr_1795761369492_1360",
+        "role": "PATIENT",
+        "name": "Test User 1795761369400"
+      },
+      "targetPatientId": "MV-28732",
+      "targetId": "MV-28732",
+      "resource": "auth-login",
+      "action": "AUTHENTICATE",
+      "decision": "DENIED",
+      "reason": "Incorrect password",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761369509_2622",
+      "timestamp": "2026-11-27T06:36:09.509Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761369492_1360",
+        "role": "PATIENT",
+        "name": "Test User 1795761369400"
+      },
+      "targetPatientId": "MV-28732",
+      "targetId": "MV-28732",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761369509_7185",
+      "timestamp": "2026-11-27T06:36:09.509Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761369492_1360",
+        "role": "PATIENT",
+        "name": "Test User 1795761369400"
+      },
+      "targetPatientId": "MV-28732",
+      "targetId": "MV-28732",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-28732",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-28732",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761369398_9213",
+      "timestamp": "2026-11-27T06:36:09.398Z",
+      "eventType": "LOGIN_SUCCESS",
+      "actor": {
+        "id": "usr_1795761369282_6257",
+        "role": "PATIENT",
+        "name": "Test User 1795761369204"
+      },
+      "targetPatientId": "MV-48195",
+      "targetId": "MV-48195",
+      "resource": "auth-login",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Email+password authentication successful",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761369301_8236",
+      "timestamp": "2026-11-27T06:36:09.301Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761369282_6257",
+        "role": "PATIENT",
+        "name": "Test User 1795761369204"
+      },
+      "targetPatientId": "MV-48195",
+      "targetId": "MV-48195",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761369301_8764",
+      "timestamp": "2026-11-27T06:36:09.301Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761369282_6257",
+        "role": "PATIENT",
+        "name": "Test User 1795761369204"
+      },
+      "targetPatientId": "MV-48195",
+      "targetId": "MV-48195",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-48195",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-48195",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761369165_5617",
+      "timestamp": "2026-11-27T06:36:09.165Z",
+      "eventType": "REGISTRATION_DUPLICATE_PHONE",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "+919761369075"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "DENIED",
+      "reason": "Duplicate phone number",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761369154_4014",
+      "timestamp": "2026-11-27T06:36:09.154Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761369140_7807",
+        "role": "PATIENT",
+        "name": "Test User 1795761369075"
+      },
+      "targetPatientId": "MV-49568",
+      "targetId": "MV-49568",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761369154_3037",
+      "timestamp": "2026-11-27T06:36:09.154Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761369140_7807",
+        "role": "PATIENT",
+        "name": "Test User 1795761369075"
+      },
+      "targetPatientId": "MV-49568",
+      "targetId": "MV-49568",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-49568",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-49568",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761369073_6699",
+      "timestamp": "2026-11-27T06:36:09.073Z",
+      "eventType": "REGISTRATION_DUPLICATE_EMAIL",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "test_1795761368968@mediverse.test"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "DENIED",
+      "reason": "Duplicate email address",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761369063_9384",
+      "timestamp": "2026-11-27T06:36:09.063Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761369051_5860",
+        "role": "PATIENT",
+        "name": "Test User 1795761368968"
+      },
+      "targetPatientId": "MV-24929",
+      "targetId": "MV-24929",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761369063_2474",
+      "timestamp": "2026-11-27T06:36:09.063Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761369051_5860",
+        "role": "PATIENT",
+        "name": "Test User 1795761368968"
+      },
+      "targetPatientId": "MV-24929",
+      "targetId": "MV-24929",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-24929",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-24929",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761368944_8996",
+      "timestamp": "2026-11-27T06:36:08.944Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761368926_9267",
+        "role": "PATIENT",
+        "name": "Test User 1795761368836"
+      },
+      "targetPatientId": "MV-76263",
+      "targetId": "MV-76263",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761368944_8941",
+      "timestamp": "2026-11-27T06:36:08.944Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761368926_9267",
+        "role": "PATIENT",
+        "name": "Test User 1795761368836"
+      },
+      "targetPatientId": "MV-76263",
+      "targetId": "MV-76263",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-76263",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-76263",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761368714_429",
+      "timestamp": "2026-11-27T06:36:08.714Z",
+      "eventType": "PASSWORD_RESET_REQUESTED",
+      "actor": {
+        "id": "fb_aarav_1795761367518",
+        "role": "PATIENT",
+        "name": "Imposter Unverified"
+      },
+      "targetPatientId": "MV-65915",
+      "targetId": "MV-65915",
+      "resource": "auth-password-reset",
+      "action": "RESET_REQUEST",
+      "decision": "GRANTED",
+      "reason": "Password reset instructions requested for email: aarav.sharma@email.com",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761367554_2948",
+      "timestamp": "2026-11-27T06:36:07.554Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "fb_aarav_1795761367518",
+        "role": "PATIENT",
+        "name": "Imposter Unverified"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "DENIED",
+      "reason": "Unauthorized dependent access: target patient is not in your authorized family circle",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761367544_60",
+      "timestamp": "2026-11-27T06:36:07.544Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_aarav_1795761367518",
+        "role": "PATIENT",
+        "name": "Imposter Unverified"
+      },
+      "targetPatientId": "MV-65915",
+      "targetId": "MV-65915",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_aarav_1795761367518",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_aarav_1795761367518",
+        "role": "PATIENT",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_aarav_1795761367518",
+        "role": "PATIENT",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761367543_1400",
+      "timestamp": "2026-11-27T06:36:07.543Z",
+      "eventType": "MEDICAL_PROFILE_SECURELY_LINKED",
+      "actor": {
+        "id": "fb_aarav_1795761367518",
+        "role": "PATIENT",
+        "name": "Imposter Unverified"
+      },
+      "targetPatientId": "MV-65915",
+      "targetId": "MV-65915",
+      "resource": "auth-profile-link",
+      "action": "LINK",
+      "decision": "GRANTED",
+      "reason": "Existing clinical profile securely linked after email verification: aarav.sharma@email.com",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761367517_5255",
+      "timestamp": "2026-11-27T06:36:07.517Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_unverified_1795761367461",
+        "role": "PATIENT",
+        "name": "Imposter Unverified"
+      },
+      "targetPatientId": "MV-65915",
+      "targetId": "MV-65915",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_unverified_1795761367461",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_unverified_1795761367461",
+        "role": "PATIENT",
+        "emailVerified": false
+      },
+      "metadata": {
+        "uid": "fb_unverified_1795761367461",
+        "role": "PATIENT",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761367458_8726",
+      "timestamp": "2026-11-27T06:36:07.458Z",
+      "eventType": "ACCESS_DENIED_ROLE_RESTRICTION",
+      "actor": {
+        "id": "fb_patient_1795761367280",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "/api/admin/overview",
+      "action": "GET",
+      "decision": "DENIED",
+      "reason": "Role 'PATIENT' is not authorized for endpoint /api/admin/overview. Required: [ADMIN, PLATFORM_ADMIN]",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761367456_6849",
+      "timestamp": "2026-11-27T06:36:07.456Z",
+      "eventType": "ACCESS_DENIED_ROLE_RESTRICTION",
+      "actor": {
+        "id": "fb_patient_1795761367280",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "/api/doctor/dashboard",
+      "action": "GET",
+      "decision": "DENIED",
+      "reason": "Role 'PATIENT' is not authorized for endpoint /api/doctor/dashboard. Required: [DOCTOR]",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761367442_8475",
+      "timestamp": "2026-11-27T06:36:07.442Z",
+      "eventType": "ACCESS_DENIED_ROLE_RESTRICTION",
+      "actor": {
+        "id": "fb_patient_1795761367280",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "/api/hospital/clinic-operations",
+      "action": "GET",
+      "decision": "DENIED",
+      "reason": "Role 'PATIENT' is not authorized for endpoint /api/hospital/clinic-operations. Required: [HOSPITAL_ADMIN]",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761367437_2028",
+      "timestamp": "2026-11-27T06:36:07.437Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_doc_1795761367314",
+        "role": "DOCTOR",
+        "name": "Dr. Test Candidate"
+      },
+      "targetPatientId": "MV-69973",
+      "targetId": "MV-69973",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_doc_1795761367314",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_doc_1795761367314",
+        "role": "DOCTOR",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_doc_1795761367314",
+        "role": "DOCTOR",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761367424_4663",
+      "timestamp": "2026-11-27T06:36:07.424Z",
+      "eventType": "ROLE_APPROVED",
+      "actor": {
+        "id": "fb_admin_1795761367349",
+        "role": "ADMIN",
+        "name": "System Administrator"
+      },
+      "targetPatientId": "MV-69973",
+      "targetId": "MV-69973",
+      "resource": "admin-role-approval",
+      "action": "APPROVE",
+      "decision": "GRANTED",
+      "reason": "Approved role DOCTOR for user Dr. Test Candidate",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761367390_2175",
+      "timestamp": "2026-11-27T06:36:07.390Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_admin_1795761367349",
+        "role": "ADMIN",
+        "name": "System Administrator"
+      },
+      "targetPatientId": "MV-86556",
+      "targetId": "MV-86556",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_admin_1795761367349",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_admin_1795761367349",
+        "role": "ADMIN",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_admin_1795761367349",
+        "role": "ADMIN",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761367348_6818",
+      "timestamp": "2026-11-27T06:36:07.348Z",
+      "eventType": "ACCESS_DENIED_ROLE_RESTRICTION",
+      "actor": {
+        "id": "fb_doc_1795761367314",
+        "role": "PATIENT",
+        "name": "Dr. Test Candidate"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "/api/doctor/dashboard",
+      "action": "GET",
+      "decision": "DENIED",
+      "reason": "Role 'PATIENT' is not authorized for endpoint /api/doctor/dashboard. Required: [DOCTOR]",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761367333_7102",
+      "timestamp": "2026-11-27T06:36:07.333Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_doc_1795761367314",
+        "role": "PATIENT",
+        "name": "Dr. Test Candidate"
+      },
+      "targetPatientId": "MV-69973",
+      "targetId": "MV-69973",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_doc_1795761367314",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_doc_1795761367314",
+        "role": "PATIENT",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_doc_1795761367314",
+        "role": "PATIENT",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761367298_8403",
+      "timestamp": "2026-11-27T06:36:07.298Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_patient_1795761367280",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": "MV-52798",
+      "targetId": "MV-52798",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_patient_1795761367280",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_patient_1795761367280",
+        "role": "PATIENT",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_patient_1795761367280",
+        "role": "PATIENT",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761367267_1176",
+      "timestamp": "2026-11-27T06:36:07.267Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "anonymous",
+        "role": "UNKNOWN",
+        "name": "Anonymous"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "DENIED",
+      "reason": "Unauthenticated access attempt",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761367132_605",
+      "timestamp": "2026-11-27T06:36:07.132Z",
+      "eventType": "USER_LOGOUT",
+      "actor": {
+        "id": "usr_1795761366963_567",
+        "role": "PATIENT",
+        "name": "Sairam Kumar"
+      },
+      "targetPatientId": "MV-18612",
+      "targetId": "MV-18612",
+      "resource": "auth-session",
+      "action": "LOGOUT",
+      "decision": "GRANTED",
+      "reason": "Server-side session invalidated and secure cookies cleared",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761367109_6865",
+      "timestamp": "2026-11-27T06:36:07.109Z",
+      "eventType": "CROSS_PATIENT_ACCESS_BLOCKED",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "anonymous"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "patient-context",
+      "action": "READ",
+      "decision": "DENIED",
+      "reason": "Access evaluation complete",
+      "clientIp": "127.0.0.1",
+      "details": "Blocked unauthorized access to non-family patient profile MV-DEMO-001",
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761367092_8317",
+      "timestamp": "2026-11-27T06:36:07.092Z",
+      "eventType": "FAMILY_HEALTH_HISTORY_RECORDED",
+      "actor": {
+        "id": "usr_1795761366963_567",
+        "role": "PATIENT",
+        "name": "Sairam Kumar"
+      },
+      "targetPatientId": "MV-18612",
+      "targetId": "MV-18612",
+      "resource": "family-health-history",
+      "action": "CREATE",
+      "decision": "GRANTED",
+      "reason": "Recorded family health history: Father - Hypertension",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761367064_2590",
+      "timestamp": "2026-11-27T06:36:07.064Z",
+      "eventType": "PATIENT_PROFILE_UPDATED",
+      "actor": {
+        "id": "usr_1795761366963_567",
+        "role": "PATIENT",
+        "name": "Sairam Kumar"
+      },
+      "targetPatientId": "usr_1795761366963_567",
+      "targetId": "usr_1795761366963_567",
+      "resource": "profile-primary",
+      "action": "UPDATE",
+      "decision": "GRANTED",
+      "reason": "Updated personal health profile for Sairam Kumar",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761367034_6637",
+      "timestamp": "2026-11-27T06:36:07.034Z",
+      "eventType": "FAMILY_MEMBER_CREATED",
+      "actor": {
+        "id": "usr_1795761366963_567",
+        "role": "PATIENT",
+        "name": "sairam"
+      },
+      "targetPatientId": "MV-FAM-7034",
+      "targetId": "MV-FAM-7034",
+      "resource": "family-management",
+      "action": "CREATE",
+      "decision": "GRANTED",
+      "reason": "Added family member Lakshmi (Spouse) with ID MV-FAM-7034",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761366980_8672",
+      "timestamp": "2026-11-27T06:36:06.980Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761366963_567",
+        "role": "PATIENT",
+        "name": "sairam"
+      },
+      "targetPatientId": "MV-18612",
+      "targetId": "MV-18612",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761366980_7232",
+      "timestamp": "2026-11-27T06:36:06.980Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761366963_567",
+        "role": "PATIENT",
+        "name": "sairam"
+      },
+      "targetPatientId": "MV-18612",
+      "targetId": "MV-18612",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {
+        "patientId": "MV-18612",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-18612",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761268402_4137",
+      "timestamp": "2026-11-27T06:34:28.402Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "usr_demo_1795761268390",
+        "role": "PATIENT",
+        "name": "Demo Patient"
+      },
+      "targetPatientId": "MV-DEMO-PATIENT",
+      "targetId": "MV-DEMO-PATIENT",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "GRANTED",
+      "reason": "Self-patient authorized access to personal health vault",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761268390_2150",
+      "timestamp": "2026-11-27T06:34:28.390Z",
+      "eventType": "DEMO_SESSION_CREATED",
+      "actor": {
+        "id": "usr_demo_1795761268390",
+        "role": "PATIENT",
+        "name": "Demo Patient"
+      },
+      "targetPatientId": "MV-DEMO-PATIENT",
+      "targetId": "MV-DEMO-PATIENT",
+      "resource": "demo-sandbox",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Instant demo access session granted for review / hackathon evaluation",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761268288_7335",
+      "timestamp": "2026-11-27T06:34:28.288Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "anonymous",
+        "role": "UNKNOWN",
+        "name": "Anonymous"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "DENIED",
+      "reason": "Unauthenticated access attempt",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761268277_6016",
+      "timestamp": "2026-11-27T06:34:28.277Z",
+      "eventType": "USER_LOGOUT",
+      "actor": {
+        "id": "usr_test_pat_99",
+        "role": "PATIENT",
+        "name": "Vikram Malhotra"
+      },
+      "targetPatientId": "MV-99001",
+      "targetId": "MV-99001",
+      "resource": "auth-session",
+      "action": "LOGOUT",
+      "decision": "GRANTED",
+      "reason": "Server-side session invalidated and secure cookies cleared",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761268265_4685",
+      "timestamp": "2026-11-27T06:34:28.265Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_test_pat_99",
+        "role": "PATIENT",
+        "name": "Vikram Malhotra"
+      },
+      "targetPatientId": "MV-99001",
+      "targetId": "MV-99001",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session rotated successfully on authentication",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761268254_4054",
+      "timestamp": "2026-11-27T06:34:28.254Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_test_pat_99",
+        "role": "PATIENT",
+        "name": "Vikram Malhotra"
+      },
+      "targetPatientId": "MV-99001",
+      "targetId": "MV-99001",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "New session established",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761267966_1818",
+      "timestamp": "2026-11-27T06:34:27.966Z",
+      "eventType": "LOGIN_FAILED",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "nobody@nowhere.test"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-login",
+      "action": "AUTHENTICATE",
+      "decision": "DENIED",
+      "reason": "No account found with provided credentials",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761267957_4164",
+      "timestamp": "2026-11-27T06:34:27.957Z",
+      "eventType": "LOGIN_FAILED",
+      "actor": {
+        "id": "usr_1795761267887_8432",
+        "role": "PATIENT",
+        "name": "Test User 1795761267834"
+      },
+      "targetPatientId": "MV-54378",
+      "targetId": "MV-54378",
+      "resource": "auth-login",
+      "action": "AUTHENTICATE",
+      "decision": "DENIED",
+      "reason": "Incorrect password",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761267898_3237",
+      "timestamp": "2026-11-27T06:34:27.898Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761267887_8432",
+        "role": "PATIENT",
+        "name": "Test User 1795761267834"
+      },
+      "targetPatientId": "MV-54378",
+      "targetId": "MV-54378",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761267898_7684",
+      "timestamp": "2026-11-27T06:34:27.898Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761267887_8432",
+        "role": "PATIENT",
+        "name": "Test User 1795761267834"
+      },
+      "targetPatientId": "MV-54378",
+      "targetId": "MV-54378",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-54378",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-54378",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761267833_4153",
+      "timestamp": "2026-11-27T06:34:27.833Z",
+      "eventType": "LOGIN_SUCCESS",
+      "actor": {
+        "id": "usr_1795761267763_1122",
+        "role": "PATIENT",
+        "name": "Test User 1795761267715"
+      },
+      "targetPatientId": "MV-62553",
+      "targetId": "MV-62553",
+      "resource": "auth-login",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Email+password authentication successful",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761267773_365",
+      "timestamp": "2026-11-27T06:34:27.773Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761267763_1122",
+        "role": "PATIENT",
+        "name": "Test User 1795761267715"
+      },
+      "targetPatientId": "MV-62553",
+      "targetId": "MV-62553",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761267773_9734",
+      "timestamp": "2026-11-27T06:34:27.773Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761267763_1122",
+        "role": "PATIENT",
+        "name": "Test User 1795761267715"
+      },
+      "targetPatientId": "MV-62553",
+      "targetId": "MV-62553",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-62553",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-62553",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761267686_7372",
+      "timestamp": "2026-11-27T06:34:27.686Z",
+      "eventType": "REGISTRATION_DUPLICATE_PHONE",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "+919761267613"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "DENIED",
+      "reason": "Duplicate phone number",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761267676_2054",
+      "timestamp": "2026-11-27T06:34:27.676Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761267664_1443",
+        "role": "PATIENT",
+        "name": "Test User 1795761267613"
+      },
+      "targetPatientId": "MV-37664",
+      "targetId": "MV-37664",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761267675_7047",
+      "timestamp": "2026-11-27T06:34:27.676Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761267664_1443",
+        "role": "PATIENT",
+        "name": "Test User 1795761267613"
+      },
+      "targetPatientId": "MV-37664",
+      "targetId": "MV-37664",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-37664",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-37664",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761267612_9686",
+      "timestamp": "2026-11-27T06:34:27.612Z",
+      "eventType": "REGISTRATION_DUPLICATE_EMAIL",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "test_1795761267538@mediverse.test"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "DENIED",
+      "reason": "Duplicate email address",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761267602_894",
+      "timestamp": "2026-11-27T06:34:27.602Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761267592_5323",
+        "role": "PATIENT",
+        "name": "Test User 1795761267538"
+      },
+      "targetPatientId": "MV-10740",
+      "targetId": "MV-10740",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761267602_7597",
+      "timestamp": "2026-11-27T06:34:27.602Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761267592_5323",
+        "role": "PATIENT",
+        "name": "Test User 1795761267538"
+      },
+      "targetPatientId": "MV-10740",
+      "targetId": "MV-10740",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-10740",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-10740",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761267522_250",
+      "timestamp": "2026-11-27T06:34:27.522Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761267510_5352",
+        "role": "PATIENT",
+        "name": "Test User 1795761267445"
+      },
+      "targetPatientId": "MV-93404",
+      "targetId": "MV-93404",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761267522_2401",
+      "timestamp": "2026-11-27T06:34:27.522Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761267510_5352",
+        "role": "PATIENT",
+        "name": "Test User 1795761267445"
+      },
+      "targetPatientId": "MV-93404",
+      "targetId": "MV-93404",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-93404",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-93404",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761267354_128",
+      "timestamp": "2026-11-27T06:34:27.354Z",
+      "eventType": "PASSWORD_RESET_REQUESTED",
+      "actor": {
+        "id": "fb_aarav_1795761266300",
+        "role": "PATIENT",
+        "name": "Aarav Sharma"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-password-reset",
+      "action": "RESET_REQUEST",
+      "decision": "GRANTED",
+      "reason": "Password reset instructions requested for email: aarav.sharma@email.com",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761266331_1297",
+      "timestamp": "2026-11-27T06:34:26.331Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "fb_aarav_1795761266300",
+        "role": "PATIENT",
+        "name": "Aarav Sharma"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "DENIED",
+      "reason": "Unauthorized dependent access: target patient is not in your authorized family circle",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761266322_4635",
+      "timestamp": "2026-11-27T06:34:26.322Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_aarav_1795761266300",
+        "role": "PATIENT",
+        "name": "Aarav Sharma"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_aarav_1795761266300",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_aarav_1795761266300",
+        "role": "PATIENT",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_aarav_1795761266300",
+        "role": "PATIENT",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761266322_1533",
+      "timestamp": "2026-11-27T06:34:26.322Z",
+      "eventType": "MEDICAL_PROFILE_SECURELY_LINKED",
+      "actor": {
+        "id": "fb_aarav_1795761266300",
+        "role": "PATIENT",
+        "name": "Aarav Sharma"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-profile-link",
+      "action": "LINK",
+      "decision": "GRANTED",
+      "reason": "Existing clinical profile securely linked after email verification: aarav.sharma@email.com",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761266299_9426",
+      "timestamp": "2026-11-27T06:34:26.299Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_unverified_1795761266245",
+        "role": "PATIENT",
+        "name": "Imposter Unverified"
+      },
+      "targetPatientId": "MV-20646",
+      "targetId": "MV-20646",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_unverified_1795761266245",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_unverified_1795761266245",
+        "role": "PATIENT",
+        "emailVerified": false
+      },
+      "metadata": {
+        "uid": "fb_unverified_1795761266245",
+        "role": "PATIENT",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761266254_6727",
+      "timestamp": "2026-11-27T06:34:26.254Z",
+      "eventType": "PROFILE_LINK_BLOCKED_UNVERIFIED",
+      "actor": {
+        "id": "fb_unverified_1795761266245",
+        "role": "ANONYMOUS",
+        "name": "Unverified User"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-profile-link",
+      "action": "LINK",
+      "decision": "DENIED",
+      "reason": "Profile linking blocked: Email aarav.sharma@email.com has not completed secure verification",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761266243_9451",
+      "timestamp": "2026-11-27T06:34:26.243Z",
+      "eventType": "ACCESS_DENIED_ROLE_RESTRICTION",
+      "actor": {
+        "id": "fb_patient_1795761266122",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "/api/admin/overview",
+      "action": "GET",
+      "decision": "DENIED",
+      "reason": "Role 'PATIENT' is not authorized for endpoint /api/admin/overview. Required: [ADMIN, PLATFORM_ADMIN]",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761266242_2504",
+      "timestamp": "2026-11-27T06:34:26.242Z",
+      "eventType": "ACCESS_DENIED_ROLE_RESTRICTION",
+      "actor": {
+        "id": "fb_patient_1795761266122",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "/api/doctor/dashboard",
+      "action": "GET",
+      "decision": "DENIED",
+      "reason": "Role 'PATIENT' is not authorized for endpoint /api/doctor/dashboard. Required: [DOCTOR]",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761266233_9254",
+      "timestamp": "2026-11-27T06:34:26.233Z",
+      "eventType": "ACCESS_DENIED_ROLE_RESTRICTION",
+      "actor": {
+        "id": "fb_patient_1795761266122",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "/api/hospital/clinic-operations",
+      "action": "GET",
+      "decision": "DENIED",
+      "reason": "Role 'PATIENT' is not authorized for endpoint /api/hospital/clinic-operations. Required: [HOSPITAL_ADMIN]",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761266230_2217",
+      "timestamp": "2026-11-27T06:34:26.230Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_doc_1795761266147",
+        "role": "DOCTOR",
+        "name": "Dr. Test Candidate"
+      },
+      "targetPatientId": "MV-56802",
+      "targetId": "MV-56802",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_doc_1795761266147",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_doc_1795761266147",
+        "role": "DOCTOR",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_doc_1795761266147",
+        "role": "DOCTOR",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761266219_9747",
+      "timestamp": "2026-11-27T06:34:26.219Z",
+      "eventType": "ROLE_APPROVED",
+      "actor": {
+        "id": "fb_admin_1795761266170",
+        "role": "ADMIN",
+        "name": "System Administrator"
+      },
+      "targetPatientId": "MV-56802",
+      "targetId": "MV-56802",
+      "resource": "admin-role-approval",
+      "action": "APPROVE",
+      "decision": "GRANTED",
+      "reason": "Approved role DOCTOR for user Dr. Test Candidate",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761266196_4899",
+      "timestamp": "2026-11-27T06:34:26.196Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_admin_1795761266170",
+        "role": "ADMIN",
+        "name": "System Administrator"
+      },
+      "targetPatientId": "MV-45550",
+      "targetId": "MV-45550",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_admin_1795761266170",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_admin_1795761266170",
+        "role": "ADMIN",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_admin_1795761266170",
+        "role": "ADMIN",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761266169_4432",
+      "timestamp": "2026-11-27T06:34:26.169Z",
+      "eventType": "ACCESS_DENIED_ROLE_RESTRICTION",
+      "actor": {
+        "id": "fb_doc_1795761266147",
+        "role": "PATIENT",
+        "name": "Dr. Test Candidate"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "/api/doctor/dashboard",
+      "action": "GET",
+      "decision": "DENIED",
+      "reason": "Role 'PATIENT' is not authorized for endpoint /api/doctor/dashboard. Required: [DOCTOR]",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761266160_4576",
+      "timestamp": "2026-11-27T06:34:26.160Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_doc_1795761266147",
+        "role": "PATIENT",
+        "name": "Dr. Test Candidate"
+      },
+      "targetPatientId": "MV-56802",
+      "targetId": "MV-56802",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_doc_1795761266147",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_doc_1795761266147",
+        "role": "PATIENT",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_doc_1795761266147",
+        "role": "PATIENT",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761266137_3157",
+      "timestamp": "2026-11-27T06:34:26.137Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_patient_1795761266122",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": "MV-26624",
+      "targetId": "MV-26624",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_patient_1795761266122",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_patient_1795761266122",
+        "role": "PATIENT",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_patient_1795761266122",
+        "role": "PATIENT",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761266112_4675",
+      "timestamp": "2026-11-27T06:34:26.112Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "anonymous",
+        "role": "UNKNOWN",
+        "name": "Anonymous"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "DENIED",
+      "reason": "Unauthenticated access attempt",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761266002_8266",
+      "timestamp": "2026-11-27T06:34:26.002Z",
+      "eventType": "USER_LOGOUT",
+      "actor": {
+        "id": "usr_1795761265877_8079",
+        "role": "PATIENT",
+        "name": "Sairam Kumar"
+      },
+      "targetPatientId": "MV-82386",
+      "targetId": "MV-82386",
+      "resource": "auth-session",
+      "action": "LOGOUT",
+      "decision": "GRANTED",
+      "reason": "Server-side session invalidated and secure cookies cleared",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761265987_7689",
+      "timestamp": "2026-11-27T06:34:25.987Z",
+      "eventType": "CROSS_PATIENT_ACCESS_BLOCKED",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "anonymous"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "patient-context",
+      "action": "READ",
+      "decision": "DENIED",
+      "reason": "Access evaluation complete",
+      "clientIp": "127.0.0.1",
+      "details": "Blocked unauthorized access to non-family patient profile MV-DEMO-001",
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761265974_9735",
+      "timestamp": "2026-11-27T06:34:25.974Z",
+      "eventType": "FAMILY_HEALTH_HISTORY_RECORDED",
+      "actor": {
+        "id": "usr_1795761265877_8079",
+        "role": "PATIENT",
+        "name": "Sairam Kumar"
+      },
+      "targetPatientId": "MV-82386",
+      "targetId": "MV-82386",
+      "resource": "family-health-history",
+      "action": "CREATE",
+      "decision": "GRANTED",
+      "reason": "Recorded family health history: Father - Hypertension",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761265949_6099",
+      "timestamp": "2026-11-27T06:34:25.949Z",
+      "eventType": "PATIENT_PROFILE_UPDATED",
+      "actor": {
+        "id": "usr_1795761265877_8079",
+        "role": "PATIENT",
+        "name": "Sairam Kumar"
+      },
+      "targetPatientId": "usr_1795761265877_8079",
+      "targetId": "usr_1795761265877_8079",
+      "resource": "profile-primary",
+      "action": "UPDATE",
+      "decision": "GRANTED",
+      "reason": "Updated personal health profile for Sairam Kumar",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761265926_8288",
+      "timestamp": "2026-11-27T06:34:25.926Z",
+      "eventType": "FAMILY_MEMBER_CREATED",
+      "actor": {
+        "id": "usr_1795761265877_8079",
+        "role": "PATIENT",
+        "name": "sairam"
+      },
+      "targetPatientId": "MV-FAM-1819",
+      "targetId": "MV-FAM-1819",
+      "resource": "family-management",
+      "action": "CREATE",
+      "decision": "GRANTED",
+      "reason": "Added family member Lakshmi (Spouse) with ID MV-FAM-1819",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761265888_2706",
+      "timestamp": "2026-11-27T06:34:25.888Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761265877_8079",
+        "role": "PATIENT",
+        "name": "sairam"
+      },
+      "targetPatientId": "MV-82386",
+      "targetId": "MV-82386",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761265888_9147",
+      "timestamp": "2026-11-27T06:34:25.888Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761265877_8079",
+        "role": "PATIENT",
+        "name": "sairam"
+      },
+      "targetPatientId": "MV-82386",
+      "targetId": "MV-82386",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {
+        "patientId": "MV-82386",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-82386",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761171163_6527",
+      "timestamp": "2026-11-27T06:32:51.163Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "usr_demo_1795761171150",
+        "role": "PATIENT",
+        "name": "Demo Patient"
+      },
+      "targetPatientId": "MV-DEMO-PATIENT",
+      "targetId": "MV-DEMO-PATIENT",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "GRANTED",
+      "reason": "Self-patient authorized access to personal health vault",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761171150_5014",
+      "timestamp": "2026-11-27T06:32:51.150Z",
+      "eventType": "DEMO_SESSION_CREATED",
+      "actor": {
+        "id": "usr_demo_1795761171150",
+        "role": "PATIENT",
+        "name": "Demo Patient"
+      },
+      "targetPatientId": "MV-DEMO-PATIENT",
+      "targetId": "MV-DEMO-PATIENT",
+      "resource": "demo-sandbox",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Instant demo access session granted for review / hackathon evaluation",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761171046_9306",
+      "timestamp": "2026-11-27T06:32:51.046Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "anonymous",
+        "role": "UNKNOWN",
+        "name": "Anonymous"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "DENIED",
+      "reason": "Unauthenticated access attempt",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761171036_8635",
+      "timestamp": "2026-11-27T06:32:51.036Z",
+      "eventType": "USER_LOGOUT",
+      "actor": {
+        "id": "usr_test_pat_99",
+        "role": "PATIENT",
+        "name": "Vikram Malhotra"
+      },
+      "targetPatientId": "MV-99001",
+      "targetId": "MV-99001",
+      "resource": "auth-session",
+      "action": "LOGOUT",
+      "decision": "GRANTED",
+      "reason": "Server-side session invalidated and secure cookies cleared",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761171026_3407",
+      "timestamp": "2026-11-27T06:32:51.026Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_test_pat_99",
+        "role": "PATIENT",
+        "name": "Vikram Malhotra"
+      },
+      "targetPatientId": "MV-99001",
+      "targetId": "MV-99001",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session rotated successfully on authentication",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761171016_1051",
+      "timestamp": "2026-11-27T06:32:51.016Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_test_pat_99",
+        "role": "PATIENT",
+        "name": "Vikram Malhotra"
+      },
+      "targetPatientId": "MV-99001",
+      "targetId": "MV-99001",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "New session established",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761170743_4668",
+      "timestamp": "2026-11-27T06:32:50.743Z",
+      "eventType": "LOGIN_FAILED",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "nobody@nowhere.test"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-login",
+      "action": "AUTHENTICATE",
+      "decision": "DENIED",
+      "reason": "No account found with provided credentials",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761170734_6962",
+      "timestamp": "2026-11-27T06:32:50.734Z",
+      "eventType": "LOGIN_FAILED",
+      "actor": {
+        "id": "usr_1795761170662_2172",
+        "role": "PATIENT",
+        "name": "Test User 1795761170606"
+      },
+      "targetPatientId": "MV-72142",
+      "targetId": "MV-72142",
+      "resource": "auth-login",
+      "action": "AUTHENTICATE",
+      "decision": "DENIED",
+      "reason": "Incorrect password",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761170674_6434",
+      "timestamp": "2026-11-27T06:32:50.674Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761170662_2172",
+        "role": "PATIENT",
+        "name": "Test User 1795761170606"
+      },
+      "targetPatientId": "MV-72142",
+      "targetId": "MV-72142",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761170674_1059",
+      "timestamp": "2026-11-27T06:32:50.674Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761170662_2172",
+        "role": "PATIENT",
+        "name": "Test User 1795761170606"
+      },
+      "targetPatientId": "MV-72142",
+      "targetId": "MV-72142",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-72142",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-72142",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761170605_6972",
+      "timestamp": "2026-11-27T06:32:50.605Z",
+      "eventType": "LOGIN_SUCCESS",
+      "actor": {
+        "id": "usr_1795761170531_9944",
+        "role": "PATIENT",
+        "name": "Test User 1795761170483"
+      },
+      "targetPatientId": "MV-37775",
+      "targetId": "MV-37775",
+      "resource": "auth-login",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Email+password authentication successful",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761170543_820",
+      "timestamp": "2026-11-27T06:32:50.543Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761170531_9944",
+        "role": "PATIENT",
+        "name": "Test User 1795761170483"
+      },
+      "targetPatientId": "MV-37775",
+      "targetId": "MV-37775",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761170542_3110",
+      "timestamp": "2026-11-27T06:32:50.542Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761170531_9944",
+        "role": "PATIENT",
+        "name": "Test User 1795761170483"
+      },
+      "targetPatientId": "MV-37775",
+      "targetId": "MV-37775",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-37775",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-37775",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761170449_555",
+      "timestamp": "2026-11-27T06:32:50.449Z",
+      "eventType": "REGISTRATION_DUPLICATE_PHONE",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "+919761170371"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "DENIED",
+      "reason": "Duplicate phone number",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761170441_2217",
+      "timestamp": "2026-11-27T06:32:50.441Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761170429_4799",
+        "role": "PATIENT",
+        "name": "Test User 1795761170371"
+      },
+      "targetPatientId": "MV-29741",
+      "targetId": "MV-29741",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761170441_410",
+      "timestamp": "2026-11-27T06:32:50.441Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761170429_4799",
+        "role": "PATIENT",
+        "name": "Test User 1795761170371"
+      },
+      "targetPatientId": "MV-29741",
+      "targetId": "MV-29741",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-29741",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-29741",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761170370_2760",
+      "timestamp": "2026-11-27T06:32:50.370Z",
+      "eventType": "REGISTRATION_DUPLICATE_EMAIL",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "test_1795761170296@mediverse.test"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "DENIED",
+      "reason": "Duplicate email address",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761170361_3491",
+      "timestamp": "2026-11-27T06:32:50.361Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761170350_9860",
+        "role": "PATIENT",
+        "name": "Test User 1795761170296"
+      },
+      "targetPatientId": "MV-33850",
+      "targetId": "MV-33850",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761170361_4540",
+      "timestamp": "2026-11-27T06:32:50.361Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761170350_9860",
+        "role": "PATIENT",
+        "name": "Test User 1795761170296"
+      },
+      "targetPatientId": "MV-33850",
+      "targetId": "MV-33850",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-33850",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-33850",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761170278_770",
+      "timestamp": "2026-11-27T06:32:50.278Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761170267_1134",
+        "role": "PATIENT",
+        "name": "Test User 1795761170203"
+      },
+      "targetPatientId": "MV-41351",
+      "targetId": "MV-41351",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761170278_4977",
+      "timestamp": "2026-11-27T06:32:50.278Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761170267_1134",
+        "role": "PATIENT",
+        "name": "Test User 1795761170203"
+      },
+      "targetPatientId": "MV-41351",
+      "targetId": "MV-41351",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::1",
+      "details": {
+        "patientId": "MV-41351",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-41351",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761170094_500",
+      "timestamp": "2026-11-27T06:32:50.094Z",
+      "eventType": "PASSWORD_RESET_REQUESTED",
+      "actor": {
+        "id": "fb_aarav_1795761168727",
+        "role": "PATIENT",
+        "name": "Aarav Sharma"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "auth-password-reset",
+      "action": "RESET_REQUEST",
+      "decision": "GRANTED",
+      "reason": "Password reset instructions requested for email: aarav.sharma@email.com",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168759_3542",
+      "timestamp": "2026-11-27T06:32:48.759Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "fb_aarav_1795761168727",
+        "role": "PATIENT",
+        "name": "Aarav Sharma"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "GRANTED",
+      "reason": "Self-patient authorized access to personal health vault",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168748_2175",
+      "timestamp": "2026-11-27T06:32:48.748Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_aarav_1795761168727",
+        "role": "PATIENT",
+        "name": "Aarav Sharma"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_aarav_1795761168727",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_aarav_1795761168727",
+        "role": "PATIENT",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_aarav_1795761168727",
+        "role": "PATIENT",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761168748_7317",
+      "timestamp": "2026-11-27T06:32:48.748Z",
+      "eventType": "MEDICAL_PROFILE_SECURELY_LINKED",
+      "actor": {
+        "id": "fb_aarav_1795761168727",
+        "role": "PATIENT",
+        "name": "Aarav Sharma"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "auth-profile-link",
+      "action": "LINK",
+      "decision": "GRANTED",
+      "reason": "Existing clinical profile securely linked after email verification: aarav.sharma@email.com",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168725_4497",
+      "timestamp": "2026-11-27T06:32:48.725Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_unverified_1795761168668",
+        "role": "PATIENT",
+        "name": "Imposter Unverified"
+      },
+      "targetPatientId": "MV-65592",
+      "targetId": "MV-65592",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_unverified_1795761168668",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_unverified_1795761168668",
+        "role": "PATIENT",
+        "emailVerified": false
+      },
+      "metadata": {
+        "uid": "fb_unverified_1795761168668",
+        "role": "PATIENT",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761168676_1707",
+      "timestamp": "2026-11-27T06:32:48.676Z",
+      "eventType": "PROFILE_LINK_BLOCKED_UNVERIFIED",
+      "actor": {
+        "id": "fb_unverified_1795761168668",
+        "role": "ANONYMOUS",
+        "name": "Unverified User"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "auth-profile-link",
+      "action": "LINK",
+      "decision": "DENIED",
+      "reason": "Profile linking blocked: Email aarav.sharma@email.com has not completed secure verification",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168666_5707",
+      "timestamp": "2026-11-27T06:32:48.666Z",
+      "eventType": "ACCESS_DENIED_ROLE_RESTRICTION",
+      "actor": {
+        "id": "fb_patient_1795761168521",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "/api/admin/overview",
+      "action": "GET",
+      "decision": "DENIED",
+      "reason": "Role 'PATIENT' is not authorized for endpoint /api/admin/overview. Required: [ADMIN, PLATFORM_ADMIN]",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168665_2561",
+      "timestamp": "2026-11-27T06:32:48.665Z",
+      "eventType": "ACCESS_DENIED_ROLE_RESTRICTION",
+      "actor": {
+        "id": "fb_patient_1795761168521",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "/api/doctor/dashboard",
+      "action": "GET",
+      "decision": "DENIED",
+      "reason": "Role 'PATIENT' is not authorized for endpoint /api/doctor/dashboard. Required: [DOCTOR]",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168655_5986",
+      "timestamp": "2026-11-27T06:32:48.655Z",
+      "eventType": "ACCESS_DENIED_ROLE_RESTRICTION",
+      "actor": {
+        "id": "fb_patient_1795761168521",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": null,
+      "targetId": null,
+      "resource": "/api/hospital/clinic-operations",
+      "action": "GET",
+      "decision": "DENIED",
+      "reason": "Role 'PATIENT' is not authorized for endpoint /api/hospital/clinic-operations. Required: [HOSPITAL_ADMIN]",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168652_3458",
+      "timestamp": "2026-11-27T06:32:48.652Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_doc_1795761168546",
+        "role": "DOCTOR",
+        "name": "Dr. Test Candidate"
+      },
+      "targetPatientId": "MV-90345",
+      "targetId": "MV-90345",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_doc_1795761168546",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_doc_1795761168546",
+        "role": "DOCTOR",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_doc_1795761168546",
+        "role": "DOCTOR",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761168641_6086",
+      "timestamp": "2026-11-27T06:32:48.641Z",
+      "eventType": "ROLE_APPROVED",
+      "actor": {
+        "id": "fb_admin_1795761168581",
+        "role": "ADMIN",
+        "name": "System Administrator"
+      },
+      "targetPatientId": "MV-90345",
+      "targetId": "MV-90345",
+      "resource": "admin-role-approval",
+      "action": "APPROVE",
+      "decision": "GRANTED",
+      "reason": "Approved role DOCTOR for user Dr. Test Candidate",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168606_2585",
+      "timestamp": "2026-11-27T06:32:48.606Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_admin_1795761168581",
+        "role": "ADMIN",
+        "name": "System Administrator"
+      },
+      "targetPatientId": "MV-98981",
+      "targetId": "MV-98981",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_admin_1795761168581",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_admin_1795761168581",
+        "role": "ADMIN",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_admin_1795761168581",
+        "role": "ADMIN",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761168606_5427",
+      "timestamp": "2026-11-27T06:32:48.606Z",
+      "eventType": "MEDICAL_PROFILE_SECURELY_LINKED",
+      "actor": {
+        "id": "fb_admin_1795761168581",
+        "role": "ADMIN",
+        "name": "System Administrator"
+      },
+      "targetPatientId": "MV-98981",
+      "targetId": "MV-98981",
+      "resource": "auth-profile-link",
+      "action": "LINK",
+      "decision": "GRANTED",
+      "reason": "Existing clinical profile securely linked via verified phone OTP: +919999988888",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168569_6453",
+      "timestamp": "2026-11-27T06:32:48.569Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_doc_1795761168546",
+        "role": "DOCTOR",
+        "name": "Dr. Test Candidate"
+      },
+      "targetPatientId": "MV-90345",
+      "targetId": "MV-90345",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_doc_1795761168546",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_doc_1795761168546",
+        "role": "DOCTOR",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_doc_1795761168546",
+        "role": "DOCTOR",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761168569_3521",
+      "timestamp": "2026-11-27T06:32:48.569Z",
+      "eventType": "MEDICAL_PROFILE_SECURELY_LINKED",
+      "actor": {
+        "id": "fb_doc_1795761168546",
+        "role": "DOCTOR",
+        "name": "Dr. Test Candidate"
+      },
+      "targetPatientId": "MV-90345",
+      "targetId": "MV-90345",
+      "resource": "auth-profile-link",
+      "action": "LINK",
+      "decision": "GRANTED",
+      "reason": "Existing clinical profile securely linked via verified phone OTP: +919123456789",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168537_1796",
+      "timestamp": "2026-11-27T06:32:48.537Z",
+      "eventType": "FIREBASE_LOGIN_SUCCESS",
+      "actor": {
+        "id": "fb_patient_1795761168521",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": "MV-60793",
+      "targetId": "MV-60793",
+      "resource": "auth-firebase-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Firebase authentication successful for UID: fb_patient_1795761168521",
+      "clientIp": "::1",
+      "details": {
+        "uid": "fb_patient_1795761168521",
+        "role": "PATIENT",
+        "emailVerified": true
+      },
+      "metadata": {
+        "uid": "fb_patient_1795761168521",
+        "role": "PATIENT",
+        "emailVerified": true
+      }
+    },
+    {
+      "id": "audit_1795761168536_2263",
+      "timestamp": "2026-11-27T06:32:48.536Z",
+      "eventType": "MEDICAL_PROFILE_SECURELY_LINKED",
+      "actor": {
+        "id": "fb_patient_1795761168521",
+        "role": "PATIENT",
+        "name": "Firebase Test Patient"
+      },
+      "targetPatientId": "MV-60793",
+      "targetId": "MV-60793",
+      "resource": "auth-profile-link",
+      "action": "LINK",
+      "decision": "GRANTED",
+      "reason": "Existing clinical profile securely linked via verified phone OTP: +919111222333",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168510_9867",
+      "timestamp": "2026-11-27T06:32:48.510Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "anonymous",
+        "role": "UNKNOWN",
+        "name": "Anonymous"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "DENIED",
+      "reason": "Unauthenticated access attempt",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168382_7252",
+      "timestamp": "2026-11-27T06:32:48.382Z",
+      "eventType": "USER_LOGOUT",
+      "actor": {
+        "id": "usr_1795761168244_3955",
+        "role": "PATIENT",
+        "name": "Sairam Kumar"
+      },
+      "targetPatientId": "MV-50319",
+      "targetId": "MV-50319",
+      "resource": "auth-session",
+      "action": "LOGOUT",
+      "decision": "GRANTED",
+      "reason": "Server-side session invalidated and secure cookies cleared",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168359_5171",
+      "timestamp": "2026-11-27T06:32:48.359Z",
+      "eventType": "CROSS_PATIENT_ACCESS_BLOCKED",
+      "actor": {
+        "id": "anonymous",
+        "role": "ANONYMOUS",
+        "name": "anonymous"
+      },
+      "targetPatientId": "MV-DEMO-001",
+      "targetId": "MV-DEMO-001",
+      "resource": "patient-context",
+      "action": "READ",
+      "decision": "DENIED",
+      "reason": "Access evaluation complete",
+      "clientIp": "127.0.0.1",
+      "details": "Blocked unauthorized access to non-family patient profile MV-DEMO-001",
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168344_9106",
+      "timestamp": "2026-11-27T06:32:48.344Z",
+      "eventType": "FAMILY_HEALTH_HISTORY_RECORDED",
+      "actor": {
+        "id": "usr_1795761168244_3955",
+        "role": "PATIENT",
+        "name": "Sairam Kumar"
+      },
+      "targetPatientId": "MV-50319",
+      "targetId": "MV-50319",
+      "resource": "family-health-history",
+      "action": "CREATE",
+      "decision": "GRANTED",
+      "reason": "Recorded family health history: Father - Hypertension",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168316_897",
+      "timestamp": "2026-11-27T06:32:48.316Z",
+      "eventType": "PATIENT_PROFILE_UPDATED",
+      "actor": {
+        "id": "usr_1795761168244_3955",
+        "role": "PATIENT",
+        "name": "Sairam Kumar"
+      },
+      "targetPatientId": "usr_1795761168244_3955",
+      "targetId": "usr_1795761168244_3955",
+      "resource": "profile-primary",
+      "action": "UPDATE",
+      "decision": "GRANTED",
+      "reason": "Updated personal health profile for Sairam Kumar",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168293_4729",
+      "timestamp": "2026-11-27T06:32:48.293Z",
+      "eventType": "FAMILY_MEMBER_CREATED",
+      "actor": {
+        "id": "usr_1795761168244_3955",
+        "role": "PATIENT",
+        "name": "sairam"
+      },
+      "targetPatientId": "MV-FAM-4500",
+      "targetId": "MV-FAM-4500",
+      "resource": "family-management",
+      "action": "CREATE",
+      "decision": "GRANTED",
+      "reason": "Added family member Lakshmi (Spouse) with ID MV-FAM-4500",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168255_290",
+      "timestamp": "2026-11-27T06:32:48.255Z",
+      "eventType": "SESSION_CREATED",
+      "actor": {
+        "id": "usr_1795761168244_3955",
+        "role": "PATIENT",
+        "name": "sairam"
+      },
+      "targetPatientId": "MV-50319",
+      "targetId": "MV-50319",
+      "resource": "auth-session",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Session created immediately after successful registration",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761168255_2889",
+      "timestamp": "2026-11-27T06:32:48.255Z",
+      "eventType": "USER_REGISTERED",
+      "actor": {
+        "id": "usr_1795761168244_3955",
+        "role": "PATIENT",
+        "name": "sairam"
+      },
+      "targetPatientId": "MV-50319",
+      "targetId": "MV-50319",
+      "resource": "auth-register",
+      "action": "REGISTER",
+      "decision": "GRANTED",
+      "reason": "New patient account created. Algorithm: argon2id",
+      "clientIp": "::ffff:127.0.0.1",
+      "details": {
+        "patientId": "MV-50319",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      },
+      "metadata": {
+        "patientId": "MV-50319",
+        "algorithm": "argon2id",
+        "emailVerified": false
+      }
+    },
+    {
+      "id": "audit_1795761117788_5139",
+      "timestamp": "2026-11-27T06:31:57.788Z",
+      "eventType": "CLINICAL_RECORD_VIEW",
+      "actor": {
+        "id": "usr_demo_1795761117762",
+        "role": "PATIENT",
+        "name": "Demo Patient"
+      },
+      "targetPatientId": "MV-DEMO-PATIENT",
+      "targetId": "MV-DEMO-PATIENT",
+      "resource": "medical-records",
+      "action": "READ",
+      "decision": "GRANTED",
+      "reason": "Self-patient authorized access to personal health vault",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
+    {
+      "id": "audit_1795761117762_3297",
+      "timestamp": "2026-11-27T06:31:57.762Z",
+      "eventType": "DEMO_SESSION_CREATED",
+      "actor": {
+        "id": "usr_demo_1795761117762",
+        "role": "PATIENT",
+        "name": "Demo Patient"
+      },
+      "targetPatientId": "MV-DEMO-PATIENT",
+      "targetId": "MV-DEMO-PATIENT",
+      "resource": "demo-sandbox",
+      "action": "AUTHENTICATE",
+      "decision": "GRANTED",
+      "reason": "Instant demo access session granted for review / hackathon evaluation",
+      "clientIp": "::1",
+      "details": {},
+      "metadata": {}
+    },
     {
       "id": "audit_1795687332957_2597",
       "timestamp": "2026-11-26T10:02:12.957Z",
@@ -43964,6 +47922,23 @@
   ],
   "users": [
     {
+      "id": "fb_aarav_1795761451529",
+      "name": "Aarav Sharma",
+      "email": "aarav.sharma@email.com",
+      "phone": "+91 98765 43210",
+      "role": "PATIENT",
+      "status": "ACTIVE",
+      "patientId": "MV-DEMO-001",
+      "isDemo": true,
+      "age": 68,
+      "gender": "Male",
+      "bloodGroup": "O +ve",
+      "address": "402, Green Glen Layout, Bellandur, Bengaluru",
+      "firebaseUid": "fb_aarav_1795761451529",
+      "emailVerified": true,
+      "updatedAt": "2026-11-27T06:37:31.539Z"
+    },
+    {
       "id": "usr_demo_pat_3",
       "patientId": "MV-DEMO-003",
       "name": "Ravi Kumar",
@@ -44004,40 +47979,6 @@
       "isDemoProfile": true,
       "demoLabel": "SYNTHETIC DEMO PATIENT - NOT A REAL INDIVIDUAL",
       "createdAt": "2026-01-10"
-    },
-    {
-      "id": "fb_aarav_1795687248405",
-      "patientId": "MV-DEMO-001",
-      "name": "Aarav Sharma",
-      "role": "PATIENT",
-      "email": "aarav.sharma@email.com",
-      "phone": "+91 98765 43210",
-      "status": "ACTIVE",
-      "age": 68,
-      "gender": "Male",
-      "bloodGroup": "O +ve",
-      "address": "402, Green Glen Layout, Bellandur, Bengaluru, Karnataka - 560103",
-      "emergencyContact": {
-        "name": "Priya Sharma (Daughter)",
-        "phone": "+91 98765 43210"
-      },
-      "isDemo": true,
-      "isDemoProfile": true,
-      "demoLabel": "SYNTHETIC DEMO PATIENT - NOT A REAL INDIVIDUAL",
-      "createdAt": "2026-01-05",
-      "firebaseUid": "fb_aarav_1795687248405",
-      "emailVerified": true,
-      "updatedAt": "2026-11-26T10:00:48.416Z"
-    },
-    {
-      "id": "usr_pat_1",
-      "name": "Aarav Sharma",
-      "role": "PATIENT",
-      "email": "aarav.sharma@email.com",
-      "phone": "+91 98765 43210",
-      "status": "ACTIVE",
-      "hospitalId": null,
-      "createdAt": "2026-01-05"
     },
     {
       "id": "usr_doc_1",
@@ -44542,376 +48483,6 @@
       "isDemo": false
     },
     {
-      "id": "fb_unverified_1795416226797",
-      "firebaseUid": "fb_unverified_1795416226797",
-      "patientId": "MV-60351",
-      "name": "Imposter Unverified",
-      "role": "PATIENT",
-      "status": "ACTIVE",
-      "roleApproved": true,
-      "requestedRole": null,
-      "email": "aarav.sharma@email.com",
-      "phone": "",
-      "dateOfBirth": null,
-      "gender": null,
-      "emailVerified": false,
-      "onboarding": {
-        "percentage": 25,
-        "completedSteps": [
-          "basic_registration"
-        ],
-        "nextStep": "health_profile"
-      },
-      "consents": {
-        "termsOfService": {
-          "accepted": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-23T06:43:46.804Z",
-          "ip": "::1"
-        },
-        "privacyNotice": {
-          "acknowledged": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-23T06:43:46.804Z",
-          "ip": "::1"
-        },
-        "healthDataProcessing": {
-          "consented": true,
-          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
-          "version": "v2.1",
-          "timestamp": "2026-11-23T06:43:46.804Z",
-          "ip": "::1"
-        }
-      },
-      "createdAt": "2026-11-23T06:43:46.804Z",
-      "updatedAt": "2026-11-23T06:43:46.804Z",
-      "isDemo": false
-    },
-    {
-      "id": "fb_unverified_1795416454374",
-      "firebaseUid": "fb_unverified_1795416454374",
-      "patientId": "MV-54278",
-      "name": "Imposter Unverified",
-      "role": "PATIENT",
-      "status": "ACTIVE",
-      "roleApproved": true,
-      "requestedRole": null,
-      "email": "aarav.sharma@email.com",
-      "phone": "",
-      "dateOfBirth": null,
-      "gender": null,
-      "emailVerified": false,
-      "onboarding": {
-        "percentage": 25,
-        "completedSteps": [
-          "basic_registration"
-        ],
-        "nextStep": "health_profile"
-      },
-      "consents": {
-        "termsOfService": {
-          "accepted": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-23T06:47:34.376Z",
-          "ip": "::1"
-        },
-        "privacyNotice": {
-          "acknowledged": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-23T06:47:34.376Z",
-          "ip": "::1"
-        },
-        "healthDataProcessing": {
-          "consented": true,
-          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
-          "version": "v2.1",
-          "timestamp": "2026-11-23T06:47:34.376Z",
-          "ip": "::1"
-        }
-      },
-      "createdAt": "2026-11-23T06:47:34.376Z",
-      "updatedAt": "2026-11-23T06:47:34.376Z",
-      "isDemo": false
-    },
-    {
-      "id": "fb_unverified_1795416656233",
-      "firebaseUid": "fb_unverified_1795416656233",
-      "patientId": "MV-90099",
-      "name": "Imposter Unverified",
-      "role": "PATIENT",
-      "status": "ACTIVE",
-      "roleApproved": true,
-      "requestedRole": null,
-      "email": "aarav.sharma@email.com",
-      "phone": "",
-      "dateOfBirth": null,
-      "gender": null,
-      "emailVerified": false,
-      "onboarding": {
-        "percentage": 25,
-        "completedSteps": [
-          "basic_registration"
-        ],
-        "nextStep": "health_profile"
-      },
-      "consents": {
-        "termsOfService": {
-          "accepted": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-23T06:50:56.234Z",
-          "ip": "::1"
-        },
-        "privacyNotice": {
-          "acknowledged": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-23T06:50:56.234Z",
-          "ip": "::1"
-        },
-        "healthDataProcessing": {
-          "consented": true,
-          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
-          "version": "v2.1",
-          "timestamp": "2026-11-23T06:50:56.234Z",
-          "ip": "::1"
-        }
-      },
-      "createdAt": "2026-11-23T06:50:56.234Z",
-      "updatedAt": "2026-11-23T06:50:56.234Z",
-      "isDemo": false
-    },
-    {
-      "id": "fb_unverified_1795687107393",
-      "firebaseUid": "fb_unverified_1795687107393",
-      "patientId": "MV-21844",
-      "name": "Imposter Unverified",
-      "role": "PATIENT",
-      "status": "ACTIVE",
-      "roleApproved": true,
-      "requestedRole": null,
-      "email": "aarav.sharma@email.com",
-      "phone": "",
-      "dateOfBirth": null,
-      "gender": null,
-      "emailVerified": false,
-      "onboarding": {
-        "percentage": 25,
-        "completedSteps": [
-          "basic_registration"
-        ],
-        "nextStep": "health_profile"
-      },
-      "consents": {
-        "termsOfService": {
-          "accepted": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-26T09:58:27.406Z",
-          "ip": "::1"
-        },
-        "privacyNotice": {
-          "acknowledged": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-26T09:58:27.406Z",
-          "ip": "::1"
-        },
-        "healthDataProcessing": {
-          "consented": true,
-          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
-          "version": "v2.1",
-          "timestamp": "2026-11-26T09:58:27.406Z",
-          "ip": "::1"
-        }
-      },
-      "createdAt": "2026-11-26T09:58:27.406Z",
-      "updatedAt": "2026-11-26T09:58:27.406Z",
-      "isDemo": false
-    },
-    {
-      "id": "fb_patient_1795687248161",
-      "firebaseUid": "fb_patient_1795687248161",
-      "patientId": "MV-60793",
-      "name": "Firebase Test Patient",
-      "role": "PATIENT",
-      "status": "ACTIVE",
-      "roleApproved": true,
-      "requestedRole": null,
-      "email": "patient_1795687248161@mediverse.test",
-      "phone": "+919111222333",
-      "dateOfBirth": null,
-      "gender": null,
-      "emailVerified": true,
-      "onboarding": {
-        "percentage": 25,
-        "completedSteps": [
-          "basic_registration"
-        ],
-        "nextStep": "health_profile"
-      },
-      "consents": {
-        "termsOfService": {
-          "accepted": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-26T10:00:48.163Z",
-          "ip": "::1"
-        },
-        "privacyNotice": {
-          "acknowledged": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-26T10:00:48.163Z",
-          "ip": "::1"
-        },
-        "healthDataProcessing": {
-          "consented": true,
-          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
-          "version": "v2.1",
-          "timestamp": "2026-11-26T10:00:48.163Z",
-          "ip": "::1"
-        }
-      },
-      "createdAt": "2026-11-26T10:00:48.163Z",
-      "updatedAt": "2026-11-26T10:00:48.163Z",
-      "isDemo": false
-    },
-    {
-      "id": "fb_doc_1795687248196",
-      "firebaseUid": "fb_doc_1795687248196",
-      "patientId": "MV-90345",
-      "name": "Dr. Test Candidate",
-      "role": "DOCTOR",
-      "status": "ACTIVE",
-      "roleApproved": true,
-      "requestedRole": "DOCTOR",
-      "email": "doctor_1795687248196@mediverse.test",
-      "phone": "+919123456789",
-      "dateOfBirth": null,
-      "gender": null,
-      "emailVerified": true,
-      "onboarding": {
-        "percentage": 25,
-        "completedSteps": [
-          "basic_registration"
-        ],
-        "nextStep": "health_profile"
-      },
-      "consents": {
-        "termsOfService": {
-          "accepted": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-26T10:00:48.197Z",
-          "ip": "::1"
-        },
-        "privacyNotice": {
-          "acknowledged": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-26T10:00:48.197Z",
-          "ip": "::1"
-        },
-        "healthDataProcessing": {
-          "consented": true,
-          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
-          "version": "v2.1",
-          "timestamp": "2026-11-26T10:00:48.197Z",
-          "ip": "::1"
-        }
-      },
-      "createdAt": "2026-11-26T10:00:48.197Z",
-      "updatedAt": "2026-11-26T10:00:48.277Z",
-      "isDemo": false,
-      "approvedBy": "System Administrator",
-      "approvedAt": "2026-11-26T10:00:48.277Z"
-    },
-    {
-      "id": "fb_admin_1795687248226",
-      "firebaseUid": "fb_admin_1795687248226",
-      "patientId": "MV-98981",
-      "name": "System Administrator",
-      "role": "ADMIN",
-      "status": "ACTIVE",
-      "roleApproved": true,
-      "requestedRole": null,
-      "email": "admin_1795687248226@mediverse.test",
-      "phone": "+919999988888",
-      "dateOfBirth": null,
-      "gender": null,
-      "emailVerified": true,
-      "onboarding": {
-        "percentage": 25,
-        "completedSteps": [
-          "basic_registration"
-        ],
-        "nextStep": "health_profile"
-      },
-      "consents": {
-        "termsOfService": {
-          "accepted": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-26T10:00:48.228Z",
-          "ip": "::1"
-        },
-        "privacyNotice": {
-          "acknowledged": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-26T10:00:48.228Z",
-          "ip": "::1"
-        },
-        "healthDataProcessing": {
-          "consented": true,
-          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
-          "version": "v2.1",
-          "timestamp": "2026-11-26T10:00:48.228Z",
-          "ip": "::1"
-        }
-      },
-      "createdAt": "2026-11-26T10:00:48.228Z",
-      "updatedAt": "2026-11-26T10:00:48.228Z",
-      "isDemo": false
-    },
-    {
-      "id": "fb_unverified_1795687248330",
-      "firebaseUid": "fb_unverified_1795687248330",
-      "patientId": "MV-52536",
-      "name": "Imposter Unverified",
-      "role": "PATIENT",
-      "status": "ACTIVE",
-      "roleApproved": true,
-      "requestedRole": null,
-      "email": "aarav.sharma@email.com",
-      "phone": "",
-      "dateOfBirth": null,
-      "gender": null,
-      "emailVerified": false,
-      "onboarding": {
-        "percentage": 25,
-        "completedSteps": [
-          "basic_registration"
-        ],
-        "nextStep": "health_profile"
-      },
-      "consents": {
-        "termsOfService": {
-          "accepted": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-26T10:00:48.342Z",
-          "ip": "::1"
-        },
-        "privacyNotice": {
-          "acknowledged": true,
-          "version": "v2.1",
-          "timestamp": "2026-11-26T10:00:48.342Z",
-          "ip": "::1"
-        },
-        "healthDataProcessing": {
-          "consented": true,
-          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
-          "version": "v2.1",
-          "timestamp": "2026-11-26T10:00:48.342Z",
-          "ip": "::1"
-        }
-      },
-      "createdAt": "2026-11-26T10:00:48.342Z",
-      "updatedAt": "2026-11-26T10:00:48.342Z",
-      "isDemo": false
-    },
-    {
       "id": "usr_1795687268229_5611",
       "patientId": "MV-15206",
       "name": "Sairam Kumar",
@@ -45174,6 +48745,457 @@
       },
       "createdAt": "2026-11-26T10:01:28.867Z",
       "updatedAt": "2026-11-26T10:01:28.867Z",
+      "isDemo": false
+    },
+    {
+      "id": "usr_1795761451056_3868",
+      "patientId": "MV-16679",
+      "name": "Sairam Kumar",
+      "role": "PATIENT",
+      "email": "sairam.test.1795761450982@example.com",
+      "phone": "+91 9735123147",
+      "dateOfBirth": "1990-01-01",
+      "gender": "Male",
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$t2WxMm1DDhH60IX3CcWtAw$i8ZTZisav6jcgx6LdwdW4x5ufe5kA877xJ4BRbFi9hM",
+      "status": "ACTIVE",
+      "emailVerified": false,
+      "onboarding": {
+        "percentage": 25,
+        "completedSteps": [
+          "basic_registration"
+        ],
+        "nextStep": "health_profile"
+      },
+      "consents": {
+        "termsOfService": {
+          "accepted": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:31.056Z",
+          "ip": "::ffff:127.0.0.1"
+        },
+        "privacyNotice": {
+          "acknowledged": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:31.056Z",
+          "ip": "::ffff:127.0.0.1"
+        },
+        "healthDataProcessing": {
+          "consented": true,
+          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:31.056Z",
+          "ip": "::ffff:127.0.0.1"
+        }
+      },
+      "createdAt": "2026-11-27T06:37:31.056Z",
+      "updatedAt": "2026-11-27T06:37:31.116Z",
+      "isDemo": false,
+      "bloodGroup": "A +ve"
+    },
+    {
+      "id": "fb_patient_1795761451314",
+      "firebaseUid": "fb_patient_1795761451314",
+      "patientId": "MV-43298",
+      "name": "Firebase Test Patient",
+      "role": "PATIENT",
+      "status": "ACTIVE",
+      "roleApproved": true,
+      "requestedRole": null,
+      "email": "patient_1795761451314@mediverse.test",
+      "phone": "+919209051329",
+      "dateOfBirth": null,
+      "gender": null,
+      "emailVerified": true,
+      "onboarding": {
+        "percentage": 25,
+        "completedSteps": [
+          "basic_registration"
+        ],
+        "nextStep": "health_profile"
+      },
+      "consents": {
+        "termsOfService": {
+          "accepted": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:31.315Z",
+          "ip": "::1"
+        },
+        "privacyNotice": {
+          "acknowledged": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:31.315Z",
+          "ip": "::1"
+        },
+        "healthDataProcessing": {
+          "consented": true,
+          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:31.315Z",
+          "ip": "::1"
+        }
+      },
+      "createdAt": "2026-11-27T06:37:31.315Z",
+      "updatedAt": "2026-11-27T06:37:31.315Z",
+      "isDemo": false
+    },
+    {
+      "id": "fb_doc_1795761451342",
+      "firebaseUid": "fb_doc_1795761451342",
+      "patientId": "MV-20673",
+      "name": "Dr. Test Candidate",
+      "role": "DOCTOR",
+      "status": "ACTIVE",
+      "roleApproved": true,
+      "requestedRole": "DOCTOR",
+      "email": "doctor_1795761451342@mediverse.test",
+      "phone": "+919205098981",
+      "dateOfBirth": null,
+      "gender": null,
+      "emailVerified": true,
+      "onboarding": {
+        "percentage": 25,
+        "completedSteps": [
+          "basic_registration"
+        ],
+        "nextStep": "health_profile"
+      },
+      "consents": {
+        "termsOfService": {
+          "accepted": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:31.342Z",
+          "ip": "::1"
+        },
+        "privacyNotice": {
+          "acknowledged": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:31.342Z",
+          "ip": "::1"
+        },
+        "healthDataProcessing": {
+          "consented": true,
+          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:31.342Z",
+          "ip": "::1"
+        }
+      },
+      "createdAt": "2026-11-27T06:37:31.342Z",
+      "updatedAt": "2026-11-27T06:37:31.409Z",
+      "isDemo": false,
+      "approvedBy": "System Administrator",
+      "approvedAt": "2026-11-27T06:37:31.409Z"
+    },
+    {
+      "id": "fb_admin_1795761451365",
+      "firebaseUid": "fb_admin_1795761451365",
+      "patientId": "MV-76518",
+      "name": "System Administrator",
+      "role": "ADMIN",
+      "status": "ACTIVE",
+      "roleApproved": true,
+      "requestedRole": null,
+      "email": "admin_1795761451365@mediverse.test",
+      "phone": "+919999988888",
+      "dateOfBirth": null,
+      "gender": null,
+      "emailVerified": true,
+      "onboarding": {
+        "percentage": 25,
+        "completedSteps": [
+          "basic_registration"
+        ],
+        "nextStep": "health_profile"
+      },
+      "consents": {
+        "termsOfService": {
+          "accepted": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:31.366Z",
+          "ip": "::1"
+        },
+        "privacyNotice": {
+          "acknowledged": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:31.366Z",
+          "ip": "::1"
+        },
+        "healthDataProcessing": {
+          "consented": true,
+          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:31.366Z",
+          "ip": "::1"
+        }
+      },
+      "createdAt": "2026-11-27T06:37:31.366Z",
+      "updatedAt": "2026-11-27T06:37:31.366Z",
+      "isDemo": false
+    },
+    {
+      "id": "fb_unverified_1795761451453",
+      "firebaseUid": "fb_unverified_1795761451453",
+      "patientId": "MV-79279",
+      "name": "Imposter Unverified",
+      "role": "PATIENT",
+      "status": "ACTIVE",
+      "roleApproved": true,
+      "requestedRole": null,
+      "email": "aarav.sharma@email.com",
+      "phone": "",
+      "dateOfBirth": null,
+      "gender": null,
+      "emailVerified": false,
+      "onboarding": {
+        "percentage": 25,
+        "completedSteps": [
+          "basic_registration"
+        ],
+        "nextStep": "health_profile"
+      },
+      "consents": {
+        "termsOfService": {
+          "accepted": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:31.453Z",
+          "ip": "::1"
+        },
+        "privacyNotice": {
+          "acknowledged": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:31.453Z",
+          "ip": "::1"
+        },
+        "healthDataProcessing": {
+          "consented": true,
+          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:31.453Z",
+          "ip": "::1"
+        }
+      },
+      "createdAt": "2026-11-27T06:37:31.453Z",
+      "updatedAt": "2026-11-27T06:37:31.453Z",
+      "isDemo": false
+    },
+    {
+      "id": "usr_1795761452858_1059",
+      "patientId": "MV-41079",
+      "name": "Test User 1795761452783",
+      "role": "PATIENT",
+      "email": "test_1795761452783@mediverse.test",
+      "phone": "+919761452783",
+      "dateOfBirth": "1990-05-15",
+      "gender": "Male",
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$hqHLOP+7DErTKZDL02/9Mw$YI+e4EaJMayVMxWzaAoi+eCYbn4QQzFTQ7k7IIpW7ok",
+      "status": "ACTIVE",
+      "emailVerified": false,
+      "onboarding": {
+        "percentage": 25,
+        "completedSteps": [
+          "basic_registration"
+        ],
+        "nextStep": "health_profile"
+      },
+      "consents": {
+        "termsOfService": {
+          "accepted": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:32.858Z",
+          "ip": "::1"
+        },
+        "privacyNotice": {
+          "acknowledged": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:32.858Z",
+          "ip": "::1"
+        },
+        "healthDataProcessing": {
+          "consented": true,
+          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:32.858Z",
+          "ip": "::1"
+        }
+      },
+      "createdAt": "2026-11-27T06:37:32.858Z",
+      "updatedAt": "2026-11-27T06:37:32.858Z",
+      "isDemo": false
+    },
+    {
+      "id": "usr_1795761452954_892",
+      "patientId": "MV-35516",
+      "name": "Test User 1795761452888",
+      "role": "PATIENT",
+      "email": "test_1795761452888@mediverse.test",
+      "phone": "+919761452888",
+      "dateOfBirth": "1990-05-15",
+      "gender": "Male",
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$Zg7Nlqb6iyiqIDUrvBX1aQ$apCQMYfikmqyXQwlMlMGAxQ2TL8D6A+I9ZNZRaL8rwE",
+      "status": "ACTIVE",
+      "emailVerified": false,
+      "onboarding": {
+        "percentage": 25,
+        "completedSteps": [
+          "basic_registration"
+        ],
+        "nextStep": "health_profile"
+      },
+      "consents": {
+        "termsOfService": {
+          "accepted": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:32.954Z",
+          "ip": "::1"
+        },
+        "privacyNotice": {
+          "acknowledged": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:32.954Z",
+          "ip": "::1"
+        },
+        "healthDataProcessing": {
+          "consented": true,
+          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:32.954Z",
+          "ip": "::1"
+        }
+      },
+      "createdAt": "2026-11-27T06:37:32.954Z",
+      "updatedAt": "2026-11-27T06:37:32.954Z",
+      "isDemo": false
+    },
+    {
+      "id": "usr_1795761453039_1803",
+      "patientId": "MV-32435",
+      "name": "Test User 1795761452979",
+      "role": "PATIENT",
+      "email": "test_1795761452979@mediverse.test",
+      "phone": "+919761452979",
+      "dateOfBirth": "1990-05-15",
+      "gender": "Male",
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$UeLQdFHcwiOp19xRJpHsMw$v1xgOoRTsXYzKByDIv3qs0XhFZBsRh7DQ1gjyXrQ1KY",
+      "status": "ACTIVE",
+      "emailVerified": false,
+      "onboarding": {
+        "percentage": 25,
+        "completedSteps": [
+          "basic_registration"
+        ],
+        "nextStep": "health_profile"
+      },
+      "consents": {
+        "termsOfService": {
+          "accepted": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:33.039Z",
+          "ip": "::1"
+        },
+        "privacyNotice": {
+          "acknowledged": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:33.039Z",
+          "ip": "::1"
+        },
+        "healthDataProcessing": {
+          "consented": true,
+          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:33.039Z",
+          "ip": "::1"
+        }
+      },
+      "createdAt": "2026-11-27T06:37:33.039Z",
+      "updatedAt": "2026-11-27T06:37:33.039Z",
+      "isDemo": false
+    },
+    {
+      "id": "usr_1795761453156_9100",
+      "patientId": "MV-68314",
+      "name": "Test User 1795761453099",
+      "role": "PATIENT",
+      "email": "test_1795761453099@mediverse.test",
+      "phone": "+919761453099",
+      "dateOfBirth": "1990-05-15",
+      "gender": "Male",
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$fMlPGMsYbxpm+UQeEIrZiQ$JiHrFW36dAJBeeez3wgvR3WwH5uuLFdydmR/leVVnuc",
+      "status": "ACTIVE",
+      "emailVerified": false,
+      "onboarding": {
+        "percentage": 25,
+        "completedSteps": [
+          "basic_registration"
+        ],
+        "nextStep": "health_profile"
+      },
+      "consents": {
+        "termsOfService": {
+          "accepted": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:33.157Z",
+          "ip": "::1"
+        },
+        "privacyNotice": {
+          "acknowledged": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:33.157Z",
+          "ip": "::1"
+        },
+        "healthDataProcessing": {
+          "consented": true,
+          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:33.157Z",
+          "ip": "::1"
+        }
+      },
+      "createdAt": "2026-11-27T06:37:33.156Z",
+      "updatedAt": "2026-11-27T06:37:33.156Z",
+      "isDemo": false
+    },
+    {
+      "id": "usr_1795761453303_4853",
+      "patientId": "MV-22365",
+      "name": "Test User 1795761453238",
+      "role": "PATIENT",
+      "email": "test_1795761453238@mediverse.test",
+      "phone": "+919761453238",
+      "dateOfBirth": "1990-05-15",
+      "gender": "Male",
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$OXNXSTdjT8gNrhE39Q4pWA$JP4t4hxDKOwCPDPi8u7jrlysDb7r6Xs3hMpfyr6tPHs",
+      "status": "ACTIVE",
+      "emailVerified": false,
+      "onboarding": {
+        "percentage": 25,
+        "completedSteps": [
+          "basic_registration"
+        ],
+        "nextStep": "health_profile"
+      },
+      "consents": {
+        "termsOfService": {
+          "accepted": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:33.303Z",
+          "ip": "::1"
+        },
+        "privacyNotice": {
+          "acknowledged": true,
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:33.303Z",
+          "ip": "::1"
+        },
+        "healthDataProcessing": {
+          "consented": true,
+          "purpose": "CLINICAL_CARE_AND_DIGITAL_HEALTH_LOCKER",
+          "version": "v2.1",
+          "timestamp": "2026-11-27T06:37:33.303Z",
+          "ip": "::1"
+        }
+      },
+      "createdAt": "2026-11-27T06:37:33.303Z",
+      "updatedAt": "2026-11-27T06:37:33.303Z",
       "isDemo": false
     }
   ],
@@ -52475,6 +56497,122 @@
       "id": "usr_1795687268229_5611",
       "patientId": "usr_1795687268229_5611",
       "updatedAt": "2026-11-26T10:01:08.308Z"
+    },
+    {
+      "name": "Sairam Kumar",
+      "phone": "+91 9915443355",
+      "dob": "1982-10-20",
+      "gender": "Male",
+      "bloodGroup": "A +ve",
+      "height": "178 cm",
+      "weight": "75 kg",
+      "address": "Flat 302, Prestige Palms, Whitefield, Bengaluru",
+      "emergencyContact": {
+        "name": "Lakshmi",
+        "phone": "+91 9876543211"
+      },
+      "allergies": [
+        "Penicillin"
+      ],
+      "chronicConditions": [
+        "None"
+      ],
+      "medications": [
+        "None"
+      ],
+      "dateOfBirth": "1982-10-20",
+      "age": 44,
+      "ownerUid": "usr_1795761168244_3955",
+      "id": "usr_1795761168244_3955",
+      "patientId": "usr_1795761168244_3955",
+      "updatedAt": "2026-11-27T06:32:48.304Z"
+    },
+    {
+      "name": "Sairam Kumar",
+      "phone": "+91 9217032281",
+      "dob": "1982-10-20",
+      "gender": "Male",
+      "bloodGroup": "A +ve",
+      "height": "178 cm",
+      "weight": "75 kg",
+      "address": "Flat 302, Prestige Palms, Whitefield, Bengaluru",
+      "emergencyContact": {
+        "name": "Lakshmi",
+        "phone": "+91 9876543211"
+      },
+      "allergies": [
+        "Penicillin"
+      ],
+      "chronicConditions": [
+        "None"
+      ],
+      "medications": [
+        "None"
+      ],
+      "dateOfBirth": "1982-10-20",
+      "age": 44,
+      "ownerUid": "usr_1795761265877_8079",
+      "id": "usr_1795761265877_8079",
+      "patientId": "usr_1795761265877_8079",
+      "updatedAt": "2026-11-27T06:34:25.937Z"
+    },
+    {
+      "name": "Sairam Kumar",
+      "phone": "+91 9762133673",
+      "dob": "1982-10-20",
+      "gender": "Male",
+      "bloodGroup": "A +ve",
+      "height": "178 cm",
+      "weight": "75 kg",
+      "address": "Flat 302, Prestige Palms, Whitefield, Bengaluru",
+      "emergencyContact": {
+        "name": "Lakshmi",
+        "phone": "+91 9876543211"
+      },
+      "allergies": [
+        "Penicillin"
+      ],
+      "chronicConditions": [
+        "None"
+      ],
+      "medications": [
+        "None"
+      ],
+      "dateOfBirth": "1982-10-20",
+      "age": 44,
+      "ownerUid": "usr_1795761366963_567",
+      "id": "usr_1795761366963_567",
+      "patientId": "usr_1795761366963_567",
+      "updatedAt": "2026-11-27T06:36:07.049Z"
+    },
+    {
+      "name": "Sairam Kumar",
+      "phone": "+91 9735123147",
+      "dob": "1982-10-20",
+      "gender": "Male",
+      "bloodGroup": "A +ve",
+      "height": "178 cm",
+      "weight": "75 kg",
+      "address": "Flat 302, Prestige Palms, Whitefield, Bengaluru",
+      "emergencyContact": {
+        "name": "Lakshmi",
+        "phone": "+91 9876543211"
+      },
+      "allergies": [
+        "Penicillin"
+      ],
+      "chronicConditions": [
+        "None"
+      ],
+      "medications": [
+        "None"
+      ],
+      "dateOfBirth": "1982-10-20",
+      "age": 44,
+      "ownerUid": "usr_1795761451056_3868",
+      "id": "usr_1795761451056_3868",
+      "patientId": "usr_1795761451056_3868",
+      "updatedAt": "2026-11-27T06:37:31.116Z"
     }
   ],
   "familyHealthHistory": [
@@ -52561,6 +56699,62 @@
       "notes": "Controlled on amlodipine",
       "source": "user-reported",
       "recordedAt": "2026-11-26T10:01:08.347Z"
+    },
+    {
+      "id": "fhh_1795761168327_631",
+      "ownerUid": "usr_1795761168244_3955",
+      "relatedMemberId": null,
+      "relationship": "Father",
+      "relative": "Father",
+      "condition": "Hypertension",
+      "ageAtDiagnosis": 55,
+      "ageOfOnset": 55,
+      "status": "Managed",
+      "notes": "Controlled on amlodipine",
+      "source": "user-reported",
+      "recordedAt": "2026-11-27T06:32:48.327Z"
+    },
+    {
+      "id": "fhh_1795761265960_652",
+      "ownerUid": "usr_1795761265877_8079",
+      "relatedMemberId": null,
+      "relationship": "Father",
+      "relative": "Father",
+      "condition": "Hypertension",
+      "ageAtDiagnosis": 55,
+      "ageOfOnset": 55,
+      "status": "Managed",
+      "notes": "Controlled on amlodipine",
+      "source": "user-reported",
+      "recordedAt": "2026-11-27T06:34:25.960Z"
+    },
+    {
+      "id": "fhh_1795761367078_602",
+      "ownerUid": "usr_1795761366963_567",
+      "relatedMemberId": null,
+      "relationship": "Father",
+      "relative": "Father",
+      "condition": "Hypertension",
+      "ageAtDiagnosis": 55,
+      "ageOfOnset": 55,
+      "status": "Managed",
+      "notes": "Controlled on amlodipine",
+      "source": "user-reported",
+      "recordedAt": "2026-11-27T06:36:07.078Z"
+    },
+    {
+      "id": "fhh_1795761451140_934",
+      "ownerUid": "usr_1795761451056_3868",
+      "relatedMemberId": null,
+      "relationship": "Father",
+      "relative": "Father",
+      "condition": "Hypertension",
+      "ageAtDiagnosis": 55,
+      "ageOfOnset": 55,
+      "status": "Managed",
+      "notes": "Controlled on amlodipine",
+      "source": "user-reported",
+      "recordedAt": "2026-11-27T06:37:31.140Z"
     }
   ]
 }

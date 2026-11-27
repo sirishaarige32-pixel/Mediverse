@@ -119,6 +119,25 @@
             </button>
           </div>
         </div>
+
+        <!-- Instant Demo Access for Judges & Evaluators (TASK 4) -->
+        <div style="margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.08);">
+          <button type="button" id="btn-demo-instant-access" class="btn-demo-access" onclick="startInstantDemoLogin()">
+            <div style="width:40px; height:40px; border-radius:10px; background:rgba(6,182,212,0.15); display:flex; align-items:center; justify-content:center; color:var(--primary); flex-shrink:0;">
+              <i data-lucide="zap" style="width:20px;height:20px;"></i>
+            </div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="font-size:0.92rem; font-weight:700; color:#fff;">Try Demo — Instant Access</span>
+                <span class="badge badge-cyan" style="font-size:0.65rem; padding:1px 6px;">EVALUATOR</span>
+              </div>
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
+                Instant walkthrough with synthetic data. No email or password needed.
+              </div>
+            </div>
+            <i data-lucide="chevron-right" style="width:16px;height:16px; color:var(--primary);"></i>
+          </button>
+        </div>
       </div>
 
       <!-- FORGOT PASSWORD VIEW -->
@@ -431,6 +450,17 @@
             </div>
           </div>
 
+          <!-- Demo Mode Badge & Exit Button (TASK 4) -->
+          <div id="demo-mode-indicator" class="hidden" style="display:none; align-items:center; gap:8px;">
+            <div class="demo-mode-pill">
+              <span class="demo-pulse-dot"></span>
+              <span>🧪 Demo Mode</span>
+            </div>
+            <button type="button" class="btn-sm demo-exit-btn" onclick="exitDemoMode()" title="Exit Demo Mode and Return to Sign In">
+              Exit Demo
+            </button>
+          </div>
+
           <!-- Patient Profile Dropdown Component -->
           <div class="profile-dropdown-wrap" id="header-profile-dropdown-wrap">
             <div class="profile-pill" id="header-profile-pill" onclick="toggleProfileDropdown(event)" title="Patient Profile & Settings">
@@ -639,7 +669,7 @@
               </div>
               <div>
                 <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--primary); font-weight:700;">Viewing Dependent Family Member</span>
-                <div style="font-size:0.95rem; font-weight:700; color:#fff;" id="dashboard-banner-text">Kanta Sharma (Spouse • ID: MV-FAM-001)</div>
+                <div style="font-size:0.95rem; font-weight:700; color:#fff;" id="dashboard-banner-text">Family Dependent</div>
               </div>
             </div>
             <button class="btn-sm btn-primary" onclick="switchToSelfProfile()" style="background:var(--primary); color:#000; font-weight:600; border:none; padding:6px 14px; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:6px; font-size:0.8rem;">
@@ -3138,7 +3168,7 @@
       </div>
       <div class="modal-body" style="max-height:500px; overflow-y:auto; display:flex; flex-direction:column; gap:16px;">
         <div class="patient-vitals-strip">
-          <div class="vital-metric"><span>Patient</span><strong>Aarav Sharma (68y)</strong></div>
+          <div class="vital-metric"><span>Patient</span><strong id="vault-modal-patient-name">Patient Health Record</strong></div>
           <div class="vital-metric"><span>Blood Group</span><strong style="color:var(--error);">O +ve</strong></div>
           <div class="vital-metric"><span>Chronic Conditions</span><strong style="font-size:0.8rem;">Hypertension, Type 2 DM</strong></div>
           <div class="vital-metric"><span>Allergies</span><strong style="color:var(--warning); font-size:0.8rem;">Penicillin, Peanuts</strong></div>
